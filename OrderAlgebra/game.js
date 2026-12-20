@@ -5119,8 +5119,8 @@
 
   // ---------------------------------------------------------------- the lexicon
 
-  // Every building block of the circuits (with its picture), and every tactic and rule that a level
-  // brings; the same texts as in the tips.
+  // Every tactic and rule that a level brings; the same texts as in the tips. (This game has no
+  // circuits, so none of the probability game's building blocks.)
   Object.assign(DE, {
     'Building blocks of the circuits': 'Bausteine der Schaltpläne', 'Tactics and rules': 'Taktiken und Regeln',
     'Rules': 'Regeln', 'Your lemmas': 'Deine Lemmas',
@@ -5129,10 +5129,6 @@
     const box = document.querySelector('.pg-lexicon')
     if (!box) return
     const parts = []
-    const group = (title, cards) => { if (cards.length) parts.push(el('h2', '', title), ...cards.map(moveCard)) }
-    // the gates of the circuits (all worlds of coins and circuits are played as circuits)
-    group(tr('Building blocks of the circuits'), ['not', 'and', 'or', 'xor', 'alwaysT', 'alwaysF', 'toNat', 'plus', 'f']
-      .filter(g => GATES[g]).map(g => ['circuit:' + g, tr(GATES[g].label), gateIcon(g)]))
     {
       parts.push(el('h2', '', tr('Tactics and rules')))
       // what the levels bring (OrderAlgebra/Level.lean)
