@@ -1,0 +1,358 @@
+import VersoManual
+import OrderAlgebra.Level
+
+open Verso.Genre Manual
+open OrderAlgebra
+
+#doc (Manual) "Complete Lattices" =>
+
+%%%
+htmlSplit := .never
+number := false
+file := "Complete"
+%%%
+
+::::hint (anchor := "intro")
+:::en
+In a complete lattice every set `s` has a supremum `sSup s` and an infimum `sInf s`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point.
+:::
+
+:::de
+In einem vollständigen Verband hat jede Menge `s` ein Supremum `sSup s` und ein Infimum `sInf s`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt.
+:::
+
+```
+le_sSup : a ∈ s → a ≤ sSup s       sInf_le : a ∈ s → sInf s ≤ a
+sSup_le : (∀ b ∈ s, b ≤ a) → sSup s ≤ a
+le_sInf : (∀ b ∈ s, a ≤ b) → a ≤ sInf s
+bot_le  : ⊥ ≤ a                    le_top  : a ≤ ⊤
+lfp_def : lfp f = sInf {a | f a ≤ a}
+OrderHom.monotone f : a ≤ b → f a ≤ f b
+```
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (a : α) : ⊥ ≤ a ∧ a ≤ ⊤") (new := "bot_le, le_top") (uses := "bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, constructor, exact")
+:::en
+*Bottom and top.*
+
+Source: Lean course, sheet 2.4-a, exercise 11 and 12; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
+:::
+
+:::de
+*Unten und oben.*
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 11 and 12; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
+:::
+
+:::solution
+```
+constructor
+exact bot_le
+exact le_top
+```
+:::
+:::solution
+```
+exact ⟨bot_le, le_top⟩
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (s : Set α) (a : α) (ha : a ∈ s) : a ≤ sSup s") (new := "le_sSup") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, apply, exact")
+:::en
+*Below the supremum.*
+
+Source: Lean course, sheet 2.4-a, exercise 13.
+:::
+
+:::de
+*Unter dem Supremum.*
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 13.
+:::
+
+:::solution
+```
+exact le_sSup ha
+```
+:::
+:::solution
+```
+apply le_sSup
+exact ha
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] {a : α} : a ≤ ⊥ ↔ a = ⊥") (lemma := "le_bot_iff") (new := "") (uses := "le_antisymm, bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, apply, constructor, exact, intro, rw")
+:::en
+*Below the bottom.*
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
+:::
+
+:::de
+*Unter dem Boden.*
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
+:::
+
+:::solution
+```
+constructor
+intro h
+exact le_antisymm h bot_le
+intro h
+rw [h]
+```
+:::
+:::solution
+```
+constructor
+intro h
+apply le_antisymm
+exact h
+exact bot_le
+intro h
+rw [h]
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] {S T : Set α} (h : S ⊆ T) : sSup S ≤ sSup T") (lemma := "sSup_le_sSup") (new := "sSup_le") (uses := "sSup_le, le_sSup, le_bot_iff, sup_inf_self, inf_sup_self, sup_assoc, apply, exact, intro")
+:::en
+*A larger set, a larger supremum.*
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
+:::
+
+:::de
+*Größere Menge, größeres Supremum.*
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
+:::
+
+:::solution
+```
+apply sSup_le
+intro b hb
+exact le_sSup (h hb)
+```
+:::
+:::solution
+```
+apply sSup_le
+intro b hb
+apply le_sSup
+exact h hb
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] : sSup (∅ : Set α) = ⊥") (lemma := "sSup_empty") (new := "Set.notMem_empty, exfalso") (uses := "le_bot_iff, sSup_le, Set.notMem_empty, le_antisymm, bot_le, le_sSup, le_top, sup_inf_self, inf_sup_self, sup_assoc, sSup_le_sSup, apply, exact, exfalso, intro, rw")
+:::en
+*The empty set.* `Set.notMem_empty x : x ∉ ∅`.
+
+Source: Lean course, sheet 2.4-a, exercise 14.
+:::
+
+:::de
+*Die leere Menge.* `Set.notMem_empty x : x ∉ ∅`.
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 14.
+:::
+
+:::solution
+```
+rw [← le_bot_iff]
+apply sSup_le
+intro b hb
+exfalso
+exact Set.notMem_empty b hb
+```
+:::
+:::solution
+```
+apply le_antisymm
+apply sSup_le
+intro b hb
+exfalso
+exact Set.notMem_empty b hb
+exact bot_le
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) : lfp f ≤ a") (lemma := "OrderHom.lfp_le") (new := "lfp_def, sInf_le") (uses := "lfp_def, sInf_le, sSup_empty, sSup_le_sSup, inf_le_inf_left, inf_le_left, apply, exact, rw")
+:::en
+*Below every point that `f` moves down.*
+
+Source: Lean course, sheet 2.4-a, exercise 16.
+:::
+
+:::de
+*Unter jedem Punkt, den `f` nach unten schiebt.*
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 16.
+:::
+
+:::solution
+```
+rw [lfp_def]
+apply sInf_le
+exact h
+```
+:::
+:::solution
+```
+rw [lfp_def]
+exact sInf_le h
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : ∀ b, f b ≤ b → a ≤ b) : a ≤ lfp f") (lemma := "OrderHom.le_lfp") (new := "le_sInf") (uses := "lfp_def, le_sInf, sInf_le, inf_le_inf_left, inf_le_left, OrderHom.lfp_le, sSup_empty, apply, exact, intro, rw")
+:::en
+*Above it.*
+
+Source: Lean course, notes chapter 2.4.
+:::
+
+:::de
+*Darüber.*
+
+Quelle: Lean-Kurs, Skript Kapitel 2.4.
+:::
+
+:::solution
+```
+rw [lfp_def]
+apply le_sInf
+intro b hb
+exact h b hb
+```
+:::
+:::solution
+```
+rw [lfp_def]
+apply le_sInf
+exact h
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a = a) : lfp f ≤ a") (lemma := "OrderHom.lfp_le_fixed") (new := "") (uses := "OrderHom.lfp_le, lfp_def, OrderHom.le_lfp, le_sInf, sInf_le, apply, rw")
+:::en
+*Below every fixed point.*
+
+Source: Lean course, sheet 2.4-a, exercise 17.
+:::
+
+:::de
+*Unter jedem Fixpunkt.*
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 17.
+:::
+
+:::solution
+```
+apply OrderHom.lfp_le
+rw [h]
+```
+:::
+:::solution
+```
+apply OrderHom.lfp_le f
+rw [h]
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, le_top, OrderHom.le_lfp, lfp_def, OrderHom.lfp_le_fixed, Antitone.comp, apply, exact, rw")
+:::en
+*The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
+
+Source: Lean course, sheet 2.4-a, exercise 21.
+:::
+
+:::de
+*Die Identität.* Jeder Punkt ist ein Fixpunkt von `OrderHom.id`, und `OrderHom.id a` ist `a`.
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 21.
+:::
+
+:::solution
+```
+rw [← le_bot_iff]
+apply OrderHom.lfp_le
+exact le_refl ⊥
+```
+:::
+:::solution
+```
+apply le_antisymm
+apply OrderHom.lfp_le
+exact bot_le
+exact bot_le
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_succ_apply', OrderHom.monotone") (uses := "le_refl, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_bot_iff, le_top, Antitone.comp, le_antisymm, apply, exact, induction', rw")
+:::en
+*Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+
+Source: Lean course, sheet 2.4-a, exercise 24.
+:::
+
+:::de
+*Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 24.
+:::
+
+:::solution
+```
+induction' n with n ih
+exact le_refl a
+rw [Function.iterate_succ_apply']
+exact le_trans (OrderHom.monotone f ih) h
+```
+:::
+:::solution
+```
+induction' n with n ih
+exact le_refl a
+rw [Function.iterate_succ_apply']
+apply le_trans (OrderHom.monotone f ih)
+exact h
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "have") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, le_refl, apply, exact, have, intro")
+:::en
+*Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
+
+Source: Lean course, sheet 2.4-a, exercise 15; Lean course, notes chapter 2.4.
+:::
+
+:::de
+*Boss: Knaster–Tarski.* Zuerst `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` macht daraus ein eigenes Ziel. Die andere Ungleichung folgt dann daraus.
+
+Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 15; Lean-Kurs, Skript Kapitel 2.4.
+:::
+
+:::solution
+```
+have h : f (lfp f) ≤ lfp f
+apply OrderHom.le_lfp
+intro b hb
+exact le_trans (OrderHom.monotone f (OrderHom.lfp_le f hb)) hb
+apply le_antisymm
+exact h
+apply OrderHom.lfp_le
+exact OrderHom.monotone f h
+```
+:::
+::::

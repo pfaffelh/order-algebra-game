@@ -1,0 +1,312 @@
+import VersoManual
+import OrderAlgebra.Level
+
+open Verso.Genre Manual
+open OrderAlgebra
+
+#doc (Manual) "Rings" =>
+
+%%%
+htmlSplit := .never
+number := false
+file := "Rings"
+%%%
+
+::::hint (anchor := "intro")
+:::en
+A ring has an addition that makes it a commutative group, and a multiplication that is associative, with `1`, and distributive over the addition. As for groups, the axioms are the rules, and everything else is yours: even `a * 0 = 0` needs a proof.
+:::
+
+:::de
+Ein Ring hat eine Addition, die ihn zu einer kommutativen Gruppe macht, und eine Multiplikation, die assoziativ ist, mit `1`, und distributiv über der Addition. Wie bei Gruppen sind die Axiome die Regeln, und alles Weitere ist deins: Sogar `a * 0 = 0` braucht einen Beweis.
+:::
+
+```
+add_assoc      : a + b + c = a + (b + c)
+add_comm       : a + b = b + a
+zero_add       : 0 + a = a
+neg_add_cancel : -a + a = 0
+mul_assoc      : a * b * c = a * (b * c)
+one_mul        : 1 * a = a
+mul_one        : a * 1 = a
+mul_add        : a * (b + c) = a * b + a * c
+add_mul        : (a + b) * c = a * c + b * c
+sub_eq_add_neg : a - b = a + -b
+```
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a + 0 = a") (lemma := "add_zero") (new := "add_comm, zero_add") (uses := "add_comm, zero_add, pow_zero, rw")
+:::en
+*Zero on the right.*
+
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Null von rechts.*
+
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+rw [add_comm, zero_add]
+```
+:::
+:::solution
+```
+rw [add_comm]
+rw [zero_add]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, exact, have, rw")
+:::en
+*Cancelling.* `b` is `-a + a + b`.
+
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Kürzen.* `b` ist `-a + a + b`.
+
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+rw [← zero_add b, ← neg_add_cancel a, add_assoc, h, ← add_assoc, neg_add_cancel, zero_add]
+```
+:::
+:::solution
+```
+have h2 : -a + (a + b) = -a + (a + c)
+rw [h]
+rw [← add_assoc, ← add_assoc, neg_add_cancel, zero_add, zero_add] at h2
+exact h2
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a * 0 = 0") (lemma := "mul_zero") (new := "mul_add") (uses := "add_left_cancel, mul_add, zero_add, add_zero, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, rw")
+:::en
+*Times zero.* `a * 0 + a * 0 = a * 0 + 0`, then cancel.
+
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Mal null.* `a * 0 + a * 0 = a * 0 + 0`, dann kürzen.
+
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+apply add_left_cancel (a := a * 0)
+rw [← mul_add, zero_add, add_zero]
+```
+:::
+:::solution
+```
+apply add_left_cancel (a := a * 0)
+rw [← mul_add]
+rw [zero_add]
+rw [add_zero]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : 0 * a = 0") (lemma := "zero_mul") (new := "add_mul") (uses := "add_left_cancel, add_mul, zero_add, add_zero, mul_add, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, rw")
+:::en
+*Zero times.*
+
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Null mal.*
+
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+apply add_left_cancel (a := 0 * a)
+rw [← add_mul, zero_add, add_zero]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] {a b : R} (h : a + b = 0) : -a = b") (lemma := "neg_eq_of_add_eq_zero_right") (new := "") (uses := "add_zero, add_assoc, neg_add_cancel, zero_add, add_mul, mul_add, add_left_cancel, add_comm, rw")
+:::en
+*The negative is unique.*
+
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Das Negative ist eindeutig.*
+
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+rw [← add_zero (-a), ← h, ← add_assoc, neg_add_cancel, zero_add]
+```
+:::
+:::solution
+```
+rw [← add_zero (-a)]
+rw [← h]
+rw [← add_assoc, neg_add_cancel, zero_add]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : - -a = a") (lemma := "neg_neg") (new := "") (uses := "neg_eq_of_add_eq_zero_right, neg_add_cancel, add_mul, mul_add, add_assoc, add_left_cancel, apply, rw")
+:::en
+*Twice negated.*
+
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Zweimal negiert.*
+
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+apply neg_eq_of_add_eq_zero_right
+rw [neg_add_cancel]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : -a * b = -(a * b)") (lemma := "neg_mul") (new := "") (uses := "neg_eq_of_add_eq_zero_right, add_mul, add_comm, neg_add_cancel, zero_mul, mul_add, mul_zero, add_assoc, add_left_cancel, neg_neg, zero_add, apply, rw, symm")
+:::en
+*A sign in front.*
+
+Source: Lean course, sheet 2.5-a, exercise 5.
+:::
+
+:::de
+*Ein Vorzeichen vorne.*
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 5.
+:::
+
+:::solution
+```
+symm
+apply neg_eq_of_add_eq_zero_right
+rw [← add_mul, add_comm a (-a), neg_add_cancel, zero_mul]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_neg, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, rw")
+:::en
+*Subtracting.* This holds in every commutative group, written with `+`.
+
+Source: Lean course, sheet 2.5-a, exercise 3.
+:::
+
+:::de
+*Abziehen.* Das gilt in jeder kommutativen Gruppe, mit `+` geschrieben.
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 3.
+:::
+
+:::solution
+```
+rw [sub_eq_add_neg, add_comm a b, add_assoc, add_comm a (-a), neg_add_cancel, add_zero]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a ^ 2 - b ^ 2") (new := "ring") (uses := "neg_mul, neg_neg, sub_eq_add_neg, neg_eq_of_add_eq_zero_right, ring")
+:::en
+*Your reward: the tactic `ring`.* In a commutative ring it proves every equation that follows from the axioms by computing. From now on it is in your inventory.
+
+Source: Lean course, sheet 2.5-a, exercise 6; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+:::
+
+:::de
+*Deine Belohnung: die Taktik `ring`.* In einem kommutativen Ring beweist sie jede Gleichung, die durch Rechnen aus den Axiomen folgt. Ab jetzt ist sie in deinem Inventar.
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 6; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+:::
+
+:::solution
+```
+ring
+```
+:::
+::::
+
+::::leanonly (proof := "{R S : Type} [Ring R] [Ring S] (f : R →+* S) : f 0 = 0") (lemma := "map_zero") (new := "map_add") (uses := "add_left_cancel, map_add, add_zero, zero_add, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, apply, rw")
+:::en
+*Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
+
+Source: Lean course, sheet 2.5-a, exercise 10 and 11.
+:::
+
+:::de
+*Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`: `map_add f a b : f (a + b) = f a + f b`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 10 and 11.
+:::
+
+:::solution
+```
+apply add_left_cancel (a := f 0)
+rw [← map_add, add_zero, add_zero]
+```
+:::
+:::solution
+```
+apply add_left_cancel (a := f 0)
+rw [← map_add, zero_add, add_zero]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "add_right_cancel") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, sub_eq_add_neg, neg_mul, neg_neg, map_zero, apply, constructor, exact, have, intro, rw")
+:::en
+*Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
+
+Source: a classic of algebra.
+:::
+
+:::de
+*Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
+
+Quelle: ein Klassiker der Algebra.
+:::
+
+:::solution
+```
+have two : ∀ x : R, x + x = 0
+intro x
+have h1 := hsq (x + x)
+rw [add_mul, mul_add, hsq x] at h1
+apply add_left_cancel (a := x + x)
+rw [h1, add_zero]
+constructor
+exact two
+intro a b
+have h1 := hsq (a + b)
+rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
+have h2 : a * b + b * a = 0
+apply add_left_cancel (a := a)
+apply add_right_cancel (b := b)
+rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
+rw [← neg_eq_of_add_eq_zero_right h2, neg_eq_of_add_eq_zero_right (two (a * b))]
+```
+:::
+::::

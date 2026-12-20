@@ -1,0 +1,380 @@
+import VersoManual
+import OrderAlgebra.Level
+
+open Verso.Genre Manual
+open OrderAlgebra
+
+#doc (Manual) "Subgroups" =>
+
+%%%
+htmlSplit := .never
+number := false
+file := "Subgroups"
+%%%
+
+::::hint (anchor := "intro")
+:::en
+A subgroup `H : Subgroup G` contains `1` and is closed under multiplication and inverses: `one_mem H`, `mul_mem`, `inv_mem`. The subgroups of `G` form a complete lattice: `H ≤ K` means `H ⊆ K` (so `intro x hx` works), `⊥` is `{1}`, `⊤` is all of `G`. Image and preimage under a homomorphism are a Galois connection, as for sets.
+:::
+
+:::de
+Eine Untergruppe `H : Subgroup G` enthält `1` und ist abgeschlossen unter Multiplikation und Inversen: `one_mem H`, `mul_mem`, `inv_mem`. Die Untergruppen von `G` bilden einen vollständigen Verband: `H ≤ K` heißt `H ⊆ K` (also geht `intro x hx`), `⊥` ist `{1}`, `⊤` ist ganz `G`. Bild und Urbild unter einem Homomorphismus sind eine Galois-Verbindung, wie bei Mengen.
+:::
+
+```
+one_mem H : 1 ∈ H
+mul_mem   : a ∈ H → b ∈ H → a * b ∈ H
+inv_mem   : a ∈ H → a⁻¹ ∈ H
+```
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (a : G) (ha : a ∈ (⊥ : Subgroup G)) : a = 1 ∧ a ∈ (⊤ : Subgroup G)") (new := "Subgroup.mem_bot, Subgroup.mem_top") (uses := "Subgroup.mem_bot, Subgroup.mem_top, constructor, exact, rw")
+:::en
+*The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
+
+Source: Lean course, sheet 2.5-a, exercise 14 and 15; *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
+:::
+
+:::de
+*Die kleinste und die größte Untergruppe.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 14 and 15; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
+:::
+
+:::solution
+```
+constructor
+rw [Subgroup.mem_bot] at ha
+exact ha
+exact Subgroup.mem_top a
+```
+:::
+:::solution
+```
+exact ⟨Subgroup.mem_bot.mp ha, Subgroup.mem_top a⟩
+```
+:::
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) (hb : b ∈ H) : a * b⁻¹ ∈ H") (new := "mul_mem, inv_mem") (uses := "mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, apply, exact")
+:::en
+*Closed.*
+
+Source: Lean course, sheet 2.5-a, exercise 16 and 17; *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
+:::
+
+:::de
+*Abgeschlossen.*
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 16 and 17; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
+:::
+
+:::solution
+```
+exact mul_mem ha (inv_mem hb)
+```
+:::
+:::solution
+```
+apply mul_mem
+exact ha
+apply inv_mem
+exact hb
+```
+:::
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a : G} : a⁻¹ ∈ H ↔ a ∈ H") (lemma := "inv_mem_iff") (new := "") (uses := "inv_inv, inv_mem, mul_mem, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, mul_inv_rev, constructor, exact, have, intro, rw")
+:::en
+*The inverse is in `H` exactly when the element is.*
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
+:::
+
+:::de
+*Das Inverse liegt genau dann in `H`, wenn das Element es tut.*
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
+:::
+
+:::solution
+```
+constructor
+intro h
+rw [← inv_inv a]
+exact inv_mem h
+intro h
+exact inv_mem h
+```
+:::
+:::solution
+```
+constructor
+intro h
+have h2 := inv_mem h
+rw [inv_inv] at h2
+exact h2
+intro h
+exact inv_mem h
+```
+:::
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) : a * b ∈ H ↔ b ∈ H") (lemma := "Subgroup.mul_mem_cancel_left") (new := "") (uses := "mul_mem, inv_mem, inv_mul_cancel_left, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, mul_inv_rev, constructor, exact, have, intro, rw")
+:::en
+*Cancelling in a subgroup.*
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
+:::
+
+:::de
+*Kürzen in einer Untergruppe.*
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
+:::
+
+:::solution
+```
+constructor
+intro h
+have h2 := mul_mem (inv_mem ha) h
+rw [inv_mul_cancel_left] at h2
+exact h2
+intro h
+exact mul_mem ha h
+```
+:::
+:::solution
+```
+constructor
+intro h
+rw [← inv_mul_cancel_left a b]
+exact mul_mem (inv_mem ha) h
+intro h
+exact mul_mem ha h
+```
+:::
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a, a ∈ H ↔ a ∈ K) : H = K") (new := "Subgroup.ext") (uses := "Subgroup.ext, mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, exact, ext")
+:::en
+*The same elements, the same subgroup.*
+
+Source: Lean course, sheet 2.5-a, exercise 18.
+:::
+
+:::de
+*Dieselben Elemente, dieselbe Untergruppe.*
+
+Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 18.
+:::
+
+:::solution
+```
+exact Subgroup.ext h
+```
+:::
+:::solution
+```
+ext a
+exact h a
+```
+:::
+::::
+
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a b : G} (ha : f a = 1) (hb : f b = 1) : f (a * b) = 1") (lemma := "ker_mul_mem") (new := "") (uses := "map_mul, one_mul, mul_one, Subgroup.mul_mem_cancel_left, inv_mem_iff, injective_iff_map_eq_one, MonoidHom.comp_apply, rw")
+:::en
+*The kernel, closed under multiplication.*
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
+:::
+
+:::de
+*Der Kern, abgeschlossen unter Multiplikation.*
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
+:::
+
+:::solution
+```
+rw [map_mul, ha, hb, one_mul]
+```
+:::
+:::solution
+```
+rw [map_mul, ha, hb, mul_one]
+```
+:::
+::::
+
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1") (lemma := "ker_inv_mem") (new := "") (uses := "map_inv, inv_one, injective_iff_map_eq_one, MonoidHom.comp_apply, map_mul, mul_one, rw")
+:::en
+*The kernel, closed under inverses.*
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
+:::
+
+:::de
+*Der Kern, abgeschlossen unter Inversen.*
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
+:::
+
+:::solution
+```
+rw [map_inv, ha, inv_one]
+```
+:::
+::::
+
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : Subgroup G") (new := "") (uses := "ker_mul_mem, map_one, ker_inv_mem, MonoidHom.comp_apply, map_inv, map_mul, Subgroup.ext, exact")
+:::en
+*Build the kernel.* A subgroup is its set (`carrier`) with three proofs. `{a | f a = 1}` is the set of the `a` with `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib calls it `f.ker`.
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
+:::
+
+:::de
+*Bau den Kern.* Eine Untergruppe ist ihre Menge (`carrier`) mit drei Beweisen. `{a | f a = 1}` ist die Menge der `a` mit `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib nennt ihn `f.ker`.
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
+:::
+
+:::solution
+```
+exact { carrier := {a | f a = 1}, mul_mem' := ker_mul_mem f, one_mem' := map_one f, inv_mem' := ker_inv_mem f }
+```
+:::
+::::
+
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {S T : Subgroup N} (h : S ≤ T) : S.comap f ≤ T.comap f") (lemma := "Subgroup.comap_mono") (new := "Subgroup.mem_comap") (uses := "Subgroup.mem_comap, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, exact, intro, rw")
+:::en
+*The preimage is monotone.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 9.1.
+:::
+
+:::de
+*Das Urbild ist monoton.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 9.1.
+:::
+
+:::solution
+```
+intro x hx
+rw [Subgroup.mem_comap] at hx ⊢
+exact h hx
+```
+:::
+:::solution
+```
+intro x hx
+rw [Subgroup.mem_comap] at hx
+rw [Subgroup.mem_comap]
+apply h
+exact hx
+```
+:::
+::::
+
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rw")
+:::en
+*Image and preimage of subgroups.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
+
+Source: Lean course, notes chapter 2.4.
+:::
+
+:::de
+*Bild und Urbild von Untergruppen.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
+
+Quelle: Lean-Kurs, Skript Kapitel 2.4.
+:::
+
+:::solution
+```
+rw [gc_def]
+intro H K
+constructor
+intro h x hx
+rw [Subgroup.mem_comap]
+apply h
+rw [Subgroup.mem_map]
+exact ⟨x, hx, rfl⟩
+intro h y hy
+rw [Subgroup.mem_map] at hy
+obtain ⟨x, hx, rfl⟩ := hy
+have h2 := h hx
+rw [Subgroup.mem_comap] at h2
+exact h2
+```
+:::
+:::solution
+```
+rw [gc_def]
+intro H K
+constructor
+intro h x hx
+exact h (Subgroup.mem_map.mpr ⟨x, hx, rfl⟩)
+intro h y hy
+obtain ⟨x, hx, rfl⟩ := Subgroup.mem_map.mp hy
+exact h hx
+```
+:::
+::::
+
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.mem_image, Set.mem_preimage, apply, exact")
+:::en
+*The image of a supremum.* Boss 1 of *Galois Connections* once more.
+:::
+
+:::de
+*Das Bild eines Supremums.* Noch einmal Boss 1 aus *Galois-Verbindungen*.
+:::
+
+:::solution
+```
+exact GaloisConnection.l_sup (Subgroup.gc_map_comap f)
+```
+:::
+:::solution
+```
+apply GaloisConnection.l_sup
+exact Subgroup.gc_map_comap f
+```
+:::
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "by_cases, left, right, exists_of_not_le, Or.inl, Or.inr") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
+:::en
+*Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+
+Source: a classic of algebra.
+:::
+
+:::de
+*Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+
+Quelle: ein Klassiker der Algebra.
+:::
+
+:::solution
+```
+by_cases hHK : H ≤ K
+left
+exact hHK
+right
+obtain ⟨a, haH, haK⟩ := exists_of_not_le hHK
+intro b hb
+obtain hab | hab := h a b (Or.inl haH) (Or.inr hb)
+have h2 := mul_mem (inv_mem haH) hab
+rw [inv_mul_cancel_left] at h2
+exact h2
+exfalso
+apply haK
+have h3 := mul_mem hab (inv_mem hb)
+rw [mul_assoc, mul_inv_cancel, mul_one] at h3
+exact h3
+```
+:::
+::::
