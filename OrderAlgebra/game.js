@@ -18,7 +18,7 @@
 
   // English, unless the player chose German with the switch EN | DE (not the browser's language).
   let LANG = 'en'
-  try { LANG = (['ag:lang', 'home:lang', 'pg:lang', 'ag:lang', 'nng:lang'].map(k => localStorage.getItem(k)).find(v => v === 'de' || v === 'en') ?? ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en')) } catch {}
+  try { LANG = (['ag:lang', 'home:lang', 'pg:lang', 'fg:lang', 'ag:lang', 'nng:lang'].map(k => localStorage.getItem(k)).find(v => v === 'de' || v === 'en') ?? ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en')) } catch {}
   // (the width of the inventory column beside the proof, as the player dragged the line; the user)
   try { const w = localStorage.getItem('ag:sidew'); if (w) document.documentElement.style.setProperty('--pg-sidew', w + 'px') } catch {}
   const DE = {     Moves: 'Züge', Undo: 'Zurück', 'Add a gate': 'Baustein hinzufügen', Gate: 'Baustein', 'Start over': 'Neu anfangen', 'Next level ›': 'Nächstes Level ›',
@@ -91,7 +91,7 @@
       b.setAttribute('aria-pressed', l === LANG)
       b.addEventListener('click', () => {
         if (l === LANG) return
-        try { for (const k of ['home:lang', 'pg:lang', 'ag:lang', 'nng:lang']) localStorage.setItem(k, l) } catch {}
+        try { for (const k of ['home:lang', 'pg:lang', 'fg:lang', 'ag:lang', 'nng:lang']) localStorage.setItem(k, l) } catch {}
         location.reload()
       })
       box.append(b)
