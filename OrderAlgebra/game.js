@@ -1400,7 +1400,8 @@
       return outs.every((o, k) => this.rowOk(k, outs))
     }
     // (the circuit of the statement: brackets around a single !x do not count)
-    get shapeOk() { const n = s => s.replace(/\s+/g, ' ').replace(/\((!\w+)\)/g, '$1'); return !this.shape || n(this.leanExpr()) === n(this.shape) }
+    // (up to the order of the inputs of and, or: the board stays as the player wired it, a user report 2026-12-21)
+    get shapeOk() { return !this.shape || this.commuted() }
     get done() {
       const outs = this.outputs()
       if (outs.some(o => o === null)) return false
@@ -1507,24 +1508,24 @@
     }
     check() {
       if (!this.done) return
-      if (this.shape && !this.shapeOk) this.commute()
       const first = !this.solved
       try { localStorage.setItem(this.key, '1') } catch {}
       this.render()
       this.onSolved?.(first)
     }
-    // (the circuit of the statement up to the order of the inputs of and, or, xor, `!x && x` for
-    // `x && !x`: their wires swapped, so that the board is the statement as it stands)
-    commute() {
-      const sym = this.gatesOn.filter(g => ['and', 'or', 'xor'].includes(g.kind) && ![0, 1].some(i => this.wireTo(g.id, i)?.fixed))
-      if (!sym.length || sym.length > 8) return
-      const n = s => s.replace(/\s+/g, ' ').replace(/\((!\w+)\)/g, '$1')
+    // (the circuit of the statement up to the order of the inputs of and, or, `!x && x` for `x && !x`:
+    // their wires are swapped for the comparison and swapped back; brackets around a single !x do not count)
+    commuted() {
+      const n = s => s.replace(/\s+/g, ' ').replace(/\((!\w+)\)/g, '$1'), want = n(this.shape)
+      if (n(this.leanExpr()) === want) return true
+      const sym = this.gatesOn.filter(g => ['and', 'or'].includes(g.kind))
+      if (!sym.length || sym.length > 8) return false
       const flip = m => sym.forEach((g, j) => { if (m >> j & 1) this.wires.forEach(w => { if (w.to === g.id && w.i < 2) w.i = 1 - w.i }) })
       for (let m = 1; m < 1 << sym.length; m++) {
-        flip(m)
-        if (n(this.leanExpr()) === n(this.shape)) { this.save(); this.render(); return }
-        flip(m)
+        flip(m); const same = n(this.leanExpr()) === want; flip(m)
+        if (same) return true
       }
+      return false
     }
     // (kept for the redraw that follows a refused wire: it builds a new info line)
     flash(text, again = false) { if (!again) this.flashed = { text, at: Date.now() }; if (!this.info) return; this.info.textContent = text; this.info.classList.add('pg-warn'); setTimeout(() => this.info.classList.remove('pg-warn'), 1500) }
