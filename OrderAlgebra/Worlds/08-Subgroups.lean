@@ -28,7 +28,7 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 ```
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a : G) (ha : a ∈ (⊥ : Subgroup G)) : a = 1 ∧ a ∈ (⊤ : Subgroup G)") (new := "Subgroup.mem_bot, Subgroup.mem_top") (uses := "Subgroup.mem_bot, Subgroup.mem_top, constructor, exact, rw")
+::::leanonly (proof := "{G : Type} [Group G] (a : G) (ha : a ∈ (⊥ : Subgroup G)) : a = 1 ∧ a ∈ (⊤ : Subgroup G)") (new := "Subgroup.mem_bot, Subgroup.mem_top") (uses := "Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, constructor, exact, rw")
 :::en
 *The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
 
@@ -56,7 +56,7 @@ exact ⟨Subgroup.mem_bot.mp ha, Subgroup.mem_top a⟩
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) (hb : b ∈ H) : a * b⁻¹ ∈ H") (new := "mul_mem, inv_mem") (uses := "mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, apply, exact")
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) (hb : b ∈ H) : a * b⁻¹ ∈ H") (new := "mul_mem, inv_mem") (uses := "mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, apply, exact")
 :::en
 *Closed.*
 
@@ -84,7 +84,7 @@ exact hb
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a : G} : a⁻¹ ∈ H ↔ a ∈ H") (lemma := "inv_mem_iff") (new := "") (uses := "inv_inv, inv_mem, mul_mem, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, mul_inv_rev, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a : G} : a⁻¹ ∈ H ↔ a ∈ H") (lemma := "inv_mem_iff") (new := "") (uses := "inv_inv, inv_mem, mul_mem, Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, injective_iff_map_eq_one, constructor, exact, have, intro, rw")
 :::en
 *The inverse is in `H` exactly when the element is.*
 
@@ -120,7 +120,7 @@ exact inv_mem h
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) : a * b ∈ H ↔ b ∈ H") (lemma := "Subgroup.mul_mem_cancel_left") (new := "") (uses := "mul_mem, inv_mem, inv_mul_cancel_left, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, mul_inv_rev, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) : a * b ∈ H ↔ b ∈ H") (lemma := "Subgroup.mul_mem_cancel_left") (new := "") (uses := "mul_mem, inv_mem, inv_mul_cancel_left, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, inv_inv, constructor, exact, have, intro, rw")
 :::en
 *Cancelling in a subgroup.*
 
@@ -323,7 +323,7 @@ exact h hx
 :::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.mem_image, Set.mem_preimage, apply, exact")
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.monotone_u, apply, exact")
 :::en
 *The image of a supremum.* Boss 1 of *Galois Connections* once more.
 :::
@@ -345,7 +345,7 @@ exact Subgroup.gc_map_comap f
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "by_cases, left, right, exists_of_not_le, Or.inl, Or.inr") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
 :::en
 *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
 

@@ -35,7 +35,7 @@ sub_eq_add_neg : a - b = a + -b
 ```
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a + 0 = a") (lemma := "add_zero") (new := "add_comm, zero_add") (uses := "add_comm, zero_add, pow_zero, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a + 0 = a") (lemma := "add_zero") (new := "add_comm, zero_add") (uses := "add_comm, zero_add, pow_zero, Nat.add_right_cancel, Nat.succ_ne_zero, rw")
 :::en
 *Zero on the right.*
 
@@ -61,7 +61,7 @@ rw [zero_add]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, exact, have, rw")
+::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, Nat.add_right_cancel, Nat.succ_ne_zero, exact, have, rw")
 :::en
 *Cancelling.* `b` is `-a + a + b`.
 
@@ -249,7 +249,31 @@ ring
 :::
 ::::
 
-::::leanonly (proof := "{R S : Type} [Ring R] [Ring S] (f : R →+* S) : f 0 = 0") (lemma := "map_zero") (new := "map_add") (uses := "add_left_cancel, map_add, add_zero, zero_add, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, apply, rw")
+::::leanonly (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', ring, rw")
+:::en
+*A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
+
+Source: Lean course, sheet 2.3-a, exercise 12.
+:::
+
+:::de
+*Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; dann `ring`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 12.
+:::
+
+:::solution
+```
+induction' n with n ih
+rw [Finset.sum_range_zero]
+ring
+rw [Finset.sum_range_succ, ih]
+ring
+```
+:::
+::::
+
+::::leanonly (proof := "{R S : Type} [Ring R] [Ring S] (f : R →+* S) : f 0 = 0") (lemma := "map_zero") (new := "map_add") (uses := "add_left_cancel, map_add, add_zero, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, rw")
 :::en
 *Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
 
@@ -276,7 +300,7 @@ rw [← map_add, zero_add, add_zero]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "add_right_cancel") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, sub_eq_add_neg, neg_mul, neg_neg, map_zero, apply, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "add_right_cancel") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
 :::en
 *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 

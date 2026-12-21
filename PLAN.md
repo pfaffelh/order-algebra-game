@@ -6,7 +6,7 @@ after a review of that plan. This file records the plan and where the game diffe
 ## Purpose
 
 The game replaces the sheets 2.4-a and 2.5-a of the Lean course (week 13, notes chapters 2.4 and 2.5,
-test 4). Every exercise of the two sheets comes back as a level. In week 14 the Filter Game follows;
+test 4), and since 21 December 2026 with its first two worlds also 2.3-a, 2.3-b, 2.3-c (week 12). Every exercise of the two sheets comes back as a level. In week 14 the Filter Game follows;
 its world *Order* (≤, ⊔, ⊤, ⊥ on filters) is then an application instead of new material.
 
 Why a game instead of a sheet: both chapters are axiomatic. Few rules are given, everything else is
@@ -34,7 +34,23 @@ theorem in general, Gaussian integers. The proofs there consist of Mathlib API, 
 
 ## Worlds as built
 
-Ten worlds and an extra world, 100 levels. Each world ends with a boss.
+Twelve worlds and an extra world, 143 levels. Each world ends with a boss.
+
+0. **Sets** and **Functions** (added 21 December 2026, the course's plan *Ergänzung: Mengen und
+   Funktionen* in `GAME-ORDERS-ALGEBRA.md`): they replace the sheets 2.3-a, 2.3-b, 2.3-c (chapter 2.3
+   *Sets and types*; the course swapped its chapters 2.2 and 2.3 that day). Elementwise proofs:
+   `Set.Subset.refl`, `Set.Subset.trans`, `∩`, `∪`, `\`, `ᶜ`, `ext`, `compl_compl`, De Morgan,
+   distributivity, `⋃₀`; boss `⋃ n, [0, n] = [0, ∞)`. Then preimage and image, `Set.range`, injective and
+   surjective, compositions, left and right inverses; boss `Set.preimage_image_eq`. The tactics `intro`,
+   `exact`, `apply`, `rw`, `constructor`, `obtain`, `left`, `right`, `ext`, `exfalso`, `have`, `use` are
+   introduced here now (before: in Orders, Lattices, Complete Lattices, Homomorphisms, Subgroups and The
+   Greatest Fixed Point). Levels that meet the sets again: in Orders (`⊆` by `le_trans`, the preimage
+   monotone), Lattices (`s ∩ t ⊆ s` by `inf_le_left`, absorption by `inf_sup_self`), Complete Lattices
+   (`⋃₀` as `sSup`; the intro says why `Finset` is a lattice but not a complete one), Galois Connections
+   (`l_u_le`, `le_u_l` for image and preimage, `image f` injective), Rings (the sum of the first odd
+   numbers, by `Finset.sum_range_succ`, induction and `ring`). Deviation from that plan: Lattices has
+   absorption for sets instead of the second distributive law (the boss there has no lemma to cite), and
+   Functions ends with two levels, `Set.image_preimage_eq` and the boss `Set.preimage_image_eq`.
 
 1. **Orders**: `le_trans`, `le_antisymm`, `eq_of_forall_ge_iff`, `monotone_id`, `monotone_const`,
    `Monotone.comp`, `2 * n` monotone, `compl_antitone`, `Antitone.comp`; boss: `fun s ↦ sᶜᶜ` monotone.
@@ -87,14 +103,17 @@ Ten worlds and an extra world, 100 levels. Each world ends with a boss.
 
 ## Coverage of the sheets
 
-| Sheet | Exercise → world.level |
+| Sheet | Exercise → world.level (S: Sets, F: Functions) |
 |---|---|
-| 2.4-a | 1→2.2 · 2→2.3 · 3→2.1 · 4→2.7 · 5→2.4 · 6→1.4 · 7→1.7 · 8→1.6 · 9→1.5 · 10→1.8 · 11, 12→3.1 · 13→3.2 · 14→3.5 · 15→3.11 · 16→3.6 · 17→3.8 · 18→11.3 · 19→11.1 · 20→11.5 · 21→3.9 · 22→11.4 · 23→11.6 · 24→3.10 · 25→4.7 · 26→4.9 · 27→4.8 · 28→4.5 |
-| 2.5-a | 1→6.6 · 2→5.2 · 3→9.8 · 4→6.3 · 5→9.7 · 6→9.9 · 7→10.1 · 8→10.2 · 9→10.3 · 10, 11→9.10 · 12→7.4 · 13→7.5 · 14, 15→8.1 · 16, 17→8.2 · 18→8.5 · 19→10.5 · 20→10.6 · 21→10.7 · 22: left out |
+| 2.3-a | 1→S.1 · 2→S.3, 2.4 · 3→S.4 · 4→S.2, 1.2 · 5→S.7 · 6→S.8 · 7→S.14 · 8→S.9 · 9→S.10 · 10→S.11 · 11→S.16 · 12→9.10 |
+| 2.3-b | 1→F.8 · 4→F.4 · 5→F.7 · 6→F.2 · 7→F.1 · 8→4.12 · 9→F.6 · 10→F.5 · 11→F.3 · the worked examples→4.8, 4.9 · 2, 3, 12, 13: left out |
+| 2.3-c | 1→F.9 · 2→F.10 · 5→F.11 · 6→F.12 · 7→F.13 · 8→F.14 · 9, 10→F.15 · 3, 4, 11–13: left out |
+| 2.4-a | 1→2.2 · 2→2.3 · 3→2.1 · 4→2.8 · 5→2.5 · 6→1.5 · 7→1.9 · 8→1.7 · 9→1.6 · 10→1.10, 1.12 · 11, 12→3.1 · 13→3.2 · 14→3.6 · 15→3.13 · 16→3.8 · 17→3.10 · 18→11.3 · 19→11.1 · 20→11.5 · 21→3.11 · 22→11.4 · 23→11.6 · 24→3.12 · 25→4.7 · 26→4.12 · 27→4.11 · 28→4.5 |
+| 2.5-a | 1→6.6 · 2→5.2 · 3→9.8 · 4→6.3 · 5→9.7 · 6→9.9 · 7→10.1 · 8→10.2 · 9→10.3 · 10, 11→9.11 · 12→7.4 · 13→7.5 · 14, 15→8.1 · 16, 17→8.2 · 18→8.5 · 19→10.5 · 20→10.6 · 21→10.7 · 22: left out |
 
 ## Open
 
-- Scope: 100 levels in the week of test 4. Only a playthrough with a stopwatch will tell; if it is too
+- Scope: 110 levels in the week of test 4 (Sets and Functions, 33 levels, come a week earlier). Only a playthrough with a stopwatch will tell; if it is too
   long, *Fields and Ideals* and the extra world become voluntary.
 - A short rest sheet for `class`/`extends` (chapter 2.5), perhaps on Lean Sheets (`/leancourse/`).
 - Boards (Hasse diagrams, Cayley tables).

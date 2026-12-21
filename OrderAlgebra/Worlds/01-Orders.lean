@@ -30,7 +30,7 @@ Antitone f  : ∀ a b, a ≤ b → f b ≤ f a
 ```
 ::::
 
-::::leanonly (proof := "{α : Type} [PartialOrder α] {a b c d : α} (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) : a ≤ d") (new := "le_trans, exact, apply") (uses := "le_trans, apply, exact")
+::::leanonly (proof := "{α : Type} [PartialOrder α] {a b c d : α} (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) : a ≤ d") (new := "le_trans") (uses := "le_trans, apply, exact")
 :::en
 *Three steps.* `le_trans` links two inequalities.
 
@@ -53,6 +53,26 @@ exact le_trans hab (le_trans hbc hcd)
 apply le_trans hab
 apply le_trans hbc
 exact hcd
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ t) (h2 : t ⊆ u) : s ⊆ u") (new := "") (uses := "le_trans, exact")
+:::en
+*Sets again.* On sets, `⊆` is the order `≤`: Lean reads `s ⊆ t` as `s ≤ t`. So `le_trans` proves what you proved in *Sets* with elements.
+
+Source: Lean course, sheet 2.3-a, exercise 4; world *Sets*.
+:::
+
+:::de
+*Wieder Mengen.* Auf Mengen ist `⊆` die Ordnung `≤`: Lean liest `s ⊆ t` als `s ≤ t`. Also beweist `le_trans`, was du in *Mengen* mit Elementen bewiesen hast.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 4; Welt *Mengen*.
+:::
+
+:::solution
+```
+exact le_trans h1 h2
 ```
 :::
 ::::
@@ -84,7 +104,7 @@ exact le_antisymm hab (le_trans hbc hca)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [PartialOrder α] {a b : α} (h : ∀ c, a ≤ c ↔ b ≤ c) : a = b") (lemma := "eq_of_forall_ge_iff") (new := "le_refl, rw") (uses := "le_antisymm, le_refl, le_trans, apply, exact, rw")
+::::leanonly (proof := "{α : Type} [PartialOrder α] {a b : α} (h : ∀ c, a ≤ c ↔ b ≤ c) : a = b") (lemma := "eq_of_forall_ge_iff") (new := "le_refl") (uses := "le_antisymm, le_refl, le_trans, apply, exact, rw")
 :::en
 *Same upper bounds, same element.* Choose `c` well. You will need this lemma for the Galois connections.
 
@@ -113,7 +133,7 @@ exact (h a).mp (le_refl a)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [PartialOrder α] : Monotone (id : α → α)") (lemma := "monotone_id") (new := "intro") (uses := "eq_of_forall_ge_iff, le_refl, le_antisymm, le_trans, exact, intro")
+::::leanonly (proof := "{α : Type} [PartialOrder α] : Monotone (id : α → α)") (lemma := "monotone_id") (new := "") (uses := "eq_of_forall_ge_iff, le_refl, le_antisymm, le_trans, exact, intro")
 :::en
 *The identity is monotone.*
 
@@ -184,7 +204,28 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := ": Monotone (fun n : ℕ ↦ 2 * n)") (new := "Nat.mul_le_mul_left") (uses := "Nat.mul_le_mul_left, monotone_const, monotone_id, le_refl, Monotone.comp, apply, exact, intro")
+::::leanonly (proof := "{α β : Type} (f : α → β) : Monotone (Set.preimage f)") (new := "") (uses := "Set.preimage_mono, Monotone.comp, monotone_const, Set.preimage_image_eq, Set.image_preimage_eq, exact, intro")
+:::en
+*The preimage is monotone.* From *Functions*: `Set.preimage_mono : U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V`.
+
+Source: world *Functions*.
+:::
+
+:::de
+*Das Urbild ist monoton.* Aus *Funktionen*: `Set.preimage_mono : U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V`.
+
+Quelle: Welt *Funktionen*.
+:::
+
+:::solution
+```
+intro U V h
+exact Set.preimage_mono h
+```
+:::
+::::
+
+::::leanonly (proof := ": Monotone (fun n : ℕ ↦ 2 * n)") (new := "Nat.mul_le_mul_left") (uses := "Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, le_refl, apply, exact, intro")
 :::en
 *An example in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
 

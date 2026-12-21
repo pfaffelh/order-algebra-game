@@ -46,7 +46,7 @@
   // Headings of the site, which come from Verso.
   const DE_TITLES = {
     'Orders and Algebra': 'Ordnungen und Algebra', 'Lexicon': 'Lexikon',
-    'Orders': 'Ordnungen', 'Lattices': 'Verbände', 'Complete Lattices': 'Vollständige Verbände', 'Galois Connections': 'Galois-Verbindungen', 'Group Axioms': 'Gruppenaxiome', 'Groups': 'Gruppen', 'Homomorphisms': 'Homomorphismen', 'Subgroups': 'Untergruppen', 'Rings': 'Ringe', 'Fields and Ideals': 'Körper und Ideale', 'The Greatest Fixed Point': 'Der größte Fixpunkt',
+    'Sets': 'Mengen', 'Functions': 'Funktionen', 'Orders': 'Ordnungen', 'Lattices': 'Verbände', 'Complete Lattices': 'Vollständige Verbände', 'Galois Connections': 'Galois-Verbindungen', 'Group Axioms': 'Gruppenaxiome', 'Groups': 'Gruppen', 'Homomorphisms': 'Homomorphismen', 'Subgroups': 'Untergruppen', 'Rings': 'Ringe', 'Fields and Ideals': 'Körper und Ideale', 'The Greatest Fixed Point': 'Der größte Fixpunkt',
   }
   // (whole words only, the longest first: Groups is not to be replaced in Group Axioms)
   const DE_RE = new RegExp('(?<![\\w])(' + Object.keys(DE_TITLES).sort((x, y) => y.length - x.length).join('|') + ')(?![\\w])', 'g')
@@ -2223,6 +2223,52 @@
   function hoverHide() { HOVER?.remove(); HOVER = null }
   // LEAN_SIGS begin (written by tests/sigs.py)
   const LEAN_SIGS = {
+    "Set.mem_inter_iff": "theorem Set.mem_inter_iff {α : Type u} (x : α) (a b : Set α) : x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b",
+    "Set.mem_union": "theorem Set.mem_union {α : Type u} (x : α) (a b : Set α) : x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b",
+    "Set.mem_compl_iff": "theorem Set.mem_compl_iff {α : Type u} (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s",
+    "Set.mem_sdiff": "theorem Set.mem_sdiff {α : Type u} {s t : Set α} (x : α) : x ∈ s \\ t ↔ x ∈ s ∧ x ∉ t",
+    "not_not": "theorem not_not {a : Prop} : ¬¬a ↔ a",
+    "not_or": "theorem not_or {p q : Prop} : ¬(p ∨ q) ↔ ¬p ∧ ¬q",
+    "not_exists": "theorem not_exists {α : Sort u_1} {p : α → Prop} : (¬∃ x, p x) ↔ ∀ (x : α), ¬p x",
+    "Set.mem_sUnion": "theorem Set.mem_sUnion {α : Type u} {x : α} {S : Set (Set α)} : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t",
+    "Set.mem_iUnion": "theorem Set.mem_iUnion {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α} : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i",
+    "Set.mem_Icc": "theorem Set.mem_Icc {α : Type u_1} [Preorder α] {a b x : α} : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b",
+    "Set.mem_Ici": "theorem Set.mem_Ici {α : Type u_1} [Preorder α] {b x : α} : x ∈ Set.Ici b ↔ b ≤ x",
+    "exists_nat_ge": "theorem exists_nat_ge {R : Type u_1} [Semiring R] [PartialOrder R] [IsOrderedRing R] [Archimedean R] (x : R) : ∃ n, x ≤ (↑n : R)",
+    "Set.Subset.refl": "theorem Set.Subset.refl {α : Type u} (a : Set α) : a ⊆ a",
+    "Set.Subset.trans": "theorem Set.Subset.trans {α : Type u} {a b c : Set α} (ab : a ⊆ b) (bc : b ⊆ c) : a ⊆ c",
+    "Set.inter_subset_left": "theorem Set.inter_subset_left {α : Type u} {s t : Set α} : s ∩ t ⊆ s",
+    "Set.subset_union_left": "theorem Set.subset_union_left {α : Type u} {s t : Set α} : s ⊆ s ∪ t",
+    "Set.subset_inter": "theorem Set.subset_inter {α : Type u} {s t r : Set α} (rs : r ⊆ s) (rt : r ⊆ t) : r ⊆ s ∩ t",
+    "Set.union_subset": "theorem Set.union_subset {α : Type u} {s t r : Set α} (sr : s ⊆ r) (tr : t ⊆ r) : s ∪ t ⊆ r",
+    "Set.sdiff_subset": "theorem Set.sdiff_subset {α : Type u_1} {s t : Set α} : s \\ t ⊆ s",
+    "Set.Subset.antisymm_iff": "theorem Set.Subset.antisymm_iff {α : Type u} {a b : Set α} : a = b ↔ a ⊆ b ∧ b ⊆ a",
+    "compl_compl": "theorem compl_compl {α : Type u} [BooleanAlgebra α] (x : α) : xᶜᶜ = x",
+    "Set.compl_union": "theorem Set.compl_union {α : Type u_1} (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+    "Set.inter_union_distrib_left": "theorem Set.inter_union_distrib_left {α : Type u} (s t u : Set α) : s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u",
+    "Set.subset_sUnion_of_mem": "theorem Set.subset_sUnion_of_mem {α : Type u_1} {S : Set (Set α)} {t : Set α} (tS : t ∈ S) : t ⊆ ⋃₀ S",
+    "Set.mem_range": "theorem Set.mem_range {α : Type u} {ι : Sort u_1} {f : ι → α} {x : α} : x ∈ Set.range f ↔ ∃ y, f y = x",
+    "Function.comp_apply": "theorem Function.comp_apply {β : Sort u_1} {δ : Sort u_2} {α : Sort u_3} {f : β → δ} {g : α → β} {x : α} : (f ∘ g) x = f (g x)",
+    "Nat.add_right_cancel": "theorem Nat.add_right_cancel {n m k : ℕ} (h : n + m = k + m) : n = k",
+    "Nat.succ_ne_zero": "theorem Nat.succ_ne_zero (n : ℕ) : n.succ ≠ 0",
+    "Set.preimage_inter": "theorem Set.preimage_inter {α : Type u_1} {β : Type u_2} {f : α → β} {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t",
+    "Set.preimage_union": "theorem Set.preimage_union {α : Type u_1} {β : Type u_2} {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t",
+    "Set.preimage_mono": "theorem Set.preimage_mono {α : Type u_1} {β : Type u_2} {f : α → β} {s t : Set β} (h : s ⊆ t) : f ⁻¹' s ⊆ f ⁻¹' t",
+    "Set.preimage_comp": "theorem Set.preimage_comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {s : Set γ} : g ∘ f ⁻¹' s = f ⁻¹' g ⁻¹' s",
+    "Set.image_mono": "theorem Set.image_mono {α : Type u_1} {β : Type u_2} {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⊆ f '' t",
+    "Set.image_inter_subset": "theorem Set.image_inter_subset {α : Type u_1} {β : Type u_2} (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t",
+    "Set.image_comp": "theorem Set.image_comp {α : Type u_1} {β : Type u_2} {γ : Type u_3} (f : β → γ) (g : α → β) (a : Set α) : f ∘ g '' a = f '' g '' a",
+    "Set.image_preimage_eq_inter_range": "theorem Set.image_preimage_eq_inter_range {α : Type u_1} {β : Type u_2} {f : α → β} {t : Set β} : f '' f ⁻¹' t = t ∩ Set.range f",
+    "Function.Injective.comp": "theorem Function.Injective.comp {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} {g : β → γ} {f : α → β} (hg : Function.Injective g) (hf : Function.Injective f) : Function.Injective (g ∘ f)",
+    "Function.Surjective.comp": "theorem Function.Surjective.comp {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} {g : β → γ} {f : α → β} (hg : Function.Surjective g) (hf : Function.Surjective f) : Function.Surjective (g ∘ f)",
+    "Function.Injective.of_comp": "theorem Function.Injective.of_comp {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} {f : α → β} {g : γ → α} (I : Function.Injective (f ∘ g)) : Function.Injective g",
+    "Function.Surjective.of_comp": "theorem Function.Surjective.of_comp {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} {f : α → β} {g : γ → α} (S : Function.Surjective (f ∘ g)) : Function.Surjective f",
+    "Function.LeftInverse.injective": "theorem Function.LeftInverse.injective {α : Sort u_1} {β : Sort u_2} {g : β → α} {f : α → β} : Function.LeftInverse g f → Function.Injective f",
+    "Function.RightInverse.surjective": "theorem Function.RightInverse.surjective {α : Sort u_1} {β : Sort u_2} {f : α → β} {g : β → α} (h : Function.RightInverse g f) : Function.Surjective f",
+    "Set.image_preimage_eq": "theorem Set.image_preimage_eq {α : Type u_1} {β : Type u_2} {f : α → β} (s : Set β) (h : Function.Surjective f) : f '' f ⁻¹' s = s",
+    "Set.preimage_image_eq": "theorem Set.preimage_image_eq {α : Type u_1} {β : Type u_2} {f : α → β} (s : Set α) (h : Function.Injective f) : f ⁻¹' f '' s = s",
+    "Finset.sum_range_zero": "theorem Finset.sum_range_zero {M : Type u_3} [AddCommMonoid M] (f : ℕ → M) : ∑ k ∈ Finset.range 0, f k = 0",
+    "Finset.sum_range_succ": "theorem Finset.sum_range_succ {M : Type u_4} [AddCommMonoid M] (f : ℕ → M) (n : ℕ) : ∑ x ∈ Finset.range (n + 1), f x = ∑ x ∈ Finset.range n, f x + f n",
     "le_refl": "theorem le_refl {α : Type u_1} [Preorder α] (a : α) : a ≤ a",
     "le_trans": "theorem le_trans {α : Type u_1} [Preorder α] {a b c : α} : a ≤ b → b ≤ c → a ≤ c",
     "le_antisymm": "theorem le_antisymm {α : Type u_1} [PartialOrder α] {a b : α} : a ≤ b → b ≤ a → a = b",
@@ -2410,7 +2456,7 @@
     { name: "induction'", kind: 'tactic', insert: "induction' n with n ih", sig: "induction' n with n ih", en: "Induction on n : ℕ: first the goal for 0, then for n + 1, with ih, the goal for n.", de: "Induktion über n : ℕ: zuerst das Ziel für 0, dann für n + 1, mit ih, dem Ziel für n." },
     { name: 'have', kind: 'tactic', insert: "have h : ", sig: "have h : P   have h := t", en: "have h : P makes P a goal of its own; once it is proved, h : P is there for the rest. have h := t names what t proves.", de: "have h : P macht P zu einem eigenen Ziel; ist es bewiesen, steht h : P für den Rest bereit. have h := t gibt dem, was t beweist, einen Namen." },
     { name: 'symm', kind: 'tactic', insert: "symm", sig: "symm", en: "Turns an equation around: a = b becomes b = a.", de: "Dreht eine Gleichung um: Aus a = b wird b = a." },
-    { name: 'ext', kind: 'tactic', insert: "ext x", sig: "ext x", en: "Two homomorphisms, or two subgroups, are equal when they agree at every x: the goal for an x.", de: "Zwei Homomorphismen oder zwei Untergruppen sind gleich, wenn sie an jedem x übereinstimmen: das Ziel für ein x." },
+    { name: 'ext', kind: 'tactic', insert: "ext x", sig: "ext x", en: "Two sets, two homomorphisms or two subgroups are equal when they agree at every x: the goal for an x (for sets: x ∈ s ↔ x ∈ t).", de: "Zwei Mengen, zwei Homomorphismen oder zwei Untergruppen sind gleich, wenn sie an jedem x übereinstimmen: das Ziel für ein x (bei Mengen: x ∈ s ↔ x ∈ t)." },
     { name: 'by_cases', kind: 'tactic', insert: "by_cases h : ", sig: "by_cases h : P", en: "Two cases: one goal with h : P, one with h : ¬P.", de: "Zwei Fälle: ein Ziel mit h : P, eines mit h : ¬P." },
     { name: 'left', kind: 'tactic', insert: "left", sig: "left", en: "For a goal A ∨ B: proves A.", de: "Für ein Ziel A ∨ B: beweist A." },
     { name: 'right', kind: 'tactic', insert: "right", sig: "right", en: "For a goal A ∨ B: proves B.", de: "Für ein Ziel A ∨ B: beweist B." },
@@ -2418,6 +2464,52 @@
     { name: 'ring', kind: 'tactic', insert: "ring", sig: "ring", en: "Proves an equation that holds in every commutative ring, by computing with +, -, * and powers.", de: "Beweist eine Gleichung, die in jedem kommutativen Ring gilt, durch Rechnen mit +, -, * und Potenzen." },
     { name: 'decide', kind: 'tactic', insert: "decide", sig: "decide", en: "Computes a statement without variables, such as an equation in ZMod 7.", de: "Rechnet eine Aussage ohne Variablen aus, etwa eine Gleichung in ZMod 7." },
     { name: 'use', kind: 'tactic', insert: "use ", sig: "use a", en: "For a goal ∃ a, P a: use a names the a, and leaves P a.", de: "Für ein Ziel ∃ a, P a: use a nennt das a und lässt P a übrig." },
+    { name: 'Set.mem_inter_iff', kind: 'rule', sig: "x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t", en: "In the intersection: in both.", de: "Im Durchschnitt: in beiden." },
+    { name: 'Set.mem_union', kind: 'rule', sig: "x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t", en: "In the union: in one of them.", de: "In der Vereinigung: in einer der beiden." },
+    { name: 'Set.mem_compl_iff', kind: 'rule', sig: "x ∈ sᶜ ↔ x ∉ s", en: "In the complement: not in s.", de: "Im Komplement: nicht in s." },
+    { name: 'Set.mem_sdiff', kind: 'rule', sig: "x ∈ s \\ t ↔ x ∈ s ∧ x ∉ t", en: "In the difference: in s, not in t.", de: "In der Differenz: in s, nicht in t." },
+    { name: 'not_not', kind: 'rule', sig: "¬¬a ↔ a", en: "Double negation (classical logic).", de: "Doppelte Verneinung (klassische Logik)." },
+    { name: 'not_or', kind: 'rule', sig: "¬(a ∨ b) ↔ ¬a ∧ ¬b", en: "De Morgan for ∨.", de: "De Morgan für ∨." },
+    { name: 'not_exists', kind: 'rule', sig: "(¬∃ x, p x) ↔ ∀ x, ¬p x", en: "No x with p: every x fails p.", de: "Kein x mit p: Jedes x erfüllt p nicht." },
+    { name: 'Set.mem_sUnion', kind: 'rule', sig: "x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t", en: "In the union of a family: in one of its sets.", de: "In der Vereinigung einer Familie: in einer ihrer Mengen." },
+    { name: 'Set.mem_iUnion', kind: 'rule', sig: "x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i", en: "In an indexed union: in one of the sets.", de: "In einer indizierten Vereinigung: in einer der Mengen." },
+    { name: 'Set.mem_Icc', kind: 'rule', sig: "x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b", en: "In the closed interval [a, b].", de: "Im abgeschlossenen Intervall [a, b]." },
+    { name: 'Set.mem_Ici', kind: 'rule', sig: "x ∈ Set.Ici a ↔ a ≤ x", en: "In the interval [a, ∞).", de: "Im Intervall [a, ∞)." },
+    { name: 'exists_nat_ge', kind: 'rule', sig: "exists_nat_ge x : ∃ n : ℕ, x ≤ n", en: "Every real number lies below a natural one (Archimedes).", de: "Jede reelle Zahl liegt unter einer natürlichen (Archimedes)." },
+    { name: 'Set.Subset.refl', kind: 'lemma', sig: "Set.Subset.refl s : s ⊆ s", en: "Proved by you in Sets: every set is a subset of itself.", de: "Von dir bewiesen in „Mengen“: Jede Menge ist Teilmenge von sich selbst." },
+    { name: 'Set.Subset.trans', kind: 'lemma', sig: "s ⊆ t → t ⊆ u → s ⊆ u", en: "Proved by you in Sets: ⊆ is transitive.", de: "Von dir bewiesen in „Mengen“: ⊆ ist transitiv." },
+    { name: 'Set.inter_subset_left', kind: 'lemma', sig: "s ∩ t ⊆ s", en: "Proved by you in Sets: the intersection lies in the left set.", de: "Von dir bewiesen in „Mengen“: Der Durchschnitt liegt in der linken Menge." },
+    { name: 'Set.subset_union_left', kind: 'lemma', sig: "s ⊆ s ∪ t", en: "Proved by you in Sets: a set lies in its union with another.", de: "Von dir bewiesen in „Mengen“: Eine Menge liegt in ihrer Vereinigung mit einer anderen." },
+    { name: 'Set.subset_inter', kind: 'lemma', sig: "u ⊆ s → u ⊆ t → u ⊆ s ∩ t", en: "Proved by you in Sets: into the intersection.", de: "Von dir bewiesen in „Mengen“: In den Durchschnitt." },
+    { name: 'Set.union_subset', kind: 'lemma', sig: "s ⊆ u → t ⊆ u → s ∪ t ⊆ u", en: "Proved by you in Sets: out of the union.", de: "Von dir bewiesen in „Mengen“: Aus der Vereinigung." },
+    { name: 'Set.sdiff_subset', kind: 'lemma', sig: "s \\ t ⊆ s", en: "Proved by you in Sets: the difference lies in s.", de: "Von dir bewiesen in „Mengen“: Die Differenz liegt in s." },
+    { name: 'Set.Subset.antisymm_iff', kind: 'lemma', sig: "s = t ↔ s ⊆ t ∧ t ⊆ s", en: "Proved by you in Sets: equal sets: ⊆ both ways.", de: "Von dir bewiesen in „Mengen“: Gleiche Mengen: ⊆ in beide Richtungen." },
+    { name: 'compl_compl', kind: 'lemma', sig: "compl_compl s : sᶜᶜ = s", en: "Proved by you in Sets: twice the complement.", de: "Von dir bewiesen in „Mengen“: Zweimal das Komplement." },
+    { name: 'Set.compl_union', kind: 'lemma', sig: "Set.compl_union s t : (s ∪ t)ᶜ = sᶜ ∩ tᶜ", en: "Proved by you in Sets: De Morgan for sets.", de: "Von dir bewiesen in „Mengen“: De Morgan für Mengen." },
+    { name: 'Set.inter_union_distrib_left', kind: 'lemma', sig: "Set.inter_union_distrib_left s t u : s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u", en: "Proved by you in Sets: ∩ distributes over ∪.", de: "Von dir bewiesen in „Mengen“: ∩ ist distributiv über ∪." },
+    { name: 'Set.subset_sUnion_of_mem', kind: 'lemma', sig: "s ∈ S → s ⊆ ⋃₀ S", en: "Proved by you in Sets: a set of a family lies in its union.", de: "Von dir bewiesen in „Mengen“: Eine Menge einer Familie liegt in deren Vereinigung." },
+    { name: 'Set.mem_range', kind: 'rule', sig: "y ∈ Set.range f ↔ ∃ x, f x = y", en: "A value of f.", de: "Ein Wert von f." },
+    { name: 'Function.comp_apply', kind: 'rule', sig: "(g ∘ f) x = g (f x)", en: "Composition, at a point.", de: "Verkettung, an einer Stelle." },
+    { name: 'Nat.add_right_cancel', kind: 'rule', sig: "n + m = k + m → n = k", en: "Cancel the same summand.", de: "Denselben Summanden kürzen." },
+    { name: 'Nat.succ_ne_zero', kind: 'rule', sig: "Nat.succ_ne_zero n : n + 1 ≠ 0", en: "0 is no successor.", de: "0 ist kein Nachfolger." },
+    { name: 'Set.preimage_inter', kind: 'lemma', sig: "f ⁻¹' (U ∩ V) = f ⁻¹' U ∩ f ⁻¹' V", en: "Proved by you in Functions: preimage of an intersection.", de: "Von dir bewiesen in „Funktionen“: Urbild eines Durchschnitts." },
+    { name: 'Set.preimage_union', kind: 'lemma', sig: "f ⁻¹' (U ∪ V) = f ⁻¹' U ∪ f ⁻¹' V", en: "Proved by you in Functions: preimage of a union.", de: "Von dir bewiesen in „Funktionen“: Urbild einer Vereinigung." },
+    { name: 'Set.preimage_mono', kind: 'lemma', sig: "U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V", en: "Proved by you in Functions: the preimage keeps ⊆.", de: "Von dir bewiesen in „Funktionen“: Das Urbild erhält ⊆." },
+    { name: 'Set.preimage_comp', kind: 'lemma', sig: "(g ∘ f) ⁻¹' W = f ⁻¹' (g ⁻¹' W)", en: "Proved by you in Functions: preimage of a composition.", de: "Von dir bewiesen in „Funktionen“: Urbild einer Verkettung." },
+    { name: 'Set.image_mono', kind: 'lemma', sig: "s ⊆ t → f '' s ⊆ f '' t", en: "Proved by you in Functions: the image keeps ⊆.", de: "Von dir bewiesen in „Funktionen“: Das Bild erhält ⊆." },
+    { name: 'Set.image_inter_subset', kind: 'lemma', sig: "Set.image_inter_subset f s t : f '' (s ∩ t) ⊆ f '' s ∩ f '' t", en: "Proved by you in Functions: image of an intersection.", de: "Von dir bewiesen in „Funktionen“: Bild eines Durchschnitts." },
+    { name: 'Set.image_comp', kind: 'lemma', sig: "Set.image_comp g f s : (g ∘ f) '' s = g '' (f '' s)", en: "Proved by you in Functions: image of a composition.", de: "Von dir bewiesen in „Funktionen“: Bild einer Verkettung." },
+    { name: 'Set.image_preimage_eq_inter_range', kind: 'lemma', sig: "f '' (f ⁻¹' U) = U ∩ Set.range f", en: "Proved by you in Functions: image of the preimage.", de: "Von dir bewiesen in „Funktionen“: Bild des Urbilds." },
+    { name: 'Function.Injective.comp', kind: 'lemma', sig: "Function.Injective g → Function.Injective f → Function.Injective (g ∘ f)", en: "Proved by you in Functions: injective maps compose.", de: "Von dir bewiesen in „Funktionen“: Injektive Abbildungen lassen sich verketten." },
+    { name: 'Function.Surjective.comp', kind: 'lemma', sig: "Function.Surjective g → Function.Surjective f → Function.Surjective (g ∘ f)", en: "Proved by you in Functions: surjective maps compose.", de: "Von dir bewiesen in „Funktionen“: Surjektive Abbildungen lassen sich verketten." },
+    { name: 'Function.Injective.of_comp', kind: 'lemma', sig: "Function.Injective (g ∘ f) → Function.Injective f", en: "Proved by you in Functions: g ∘ f injective, so f is.", de: "Von dir bewiesen in „Funktionen“: g ∘ f injektiv, also auch f." },
+    { name: 'Function.Surjective.of_comp', kind: 'lemma', sig: "Function.Surjective (g ∘ f) → Function.Surjective g", en: "Proved by you in Functions: g ∘ f surjective, so g is.", de: "Von dir bewiesen in „Funktionen“: g ∘ f surjektiv, also auch g." },
+    { name: 'Function.LeftInverse.injective', kind: 'lemma', sig: "Function.LeftInverse k f → Function.Injective f", en: "Proved by you in Functions: a left inverse makes f injective.", de: "Von dir bewiesen in „Funktionen“: Ein Linksinverses macht f injektiv." },
+    { name: 'Function.RightInverse.surjective', kind: 'lemma', sig: "Function.RightInverse k f → Function.Surjective f", en: "Proved by you in Functions: a right inverse makes f surjective.", de: "Von dir bewiesen in „Funktionen“: Ein Rechtsinverses macht f surjektiv." },
+    { name: 'Set.image_preimage_eq', kind: 'lemma', sig: "Set.image_preimage_eq U hf : f '' (f ⁻¹' U) = U", en: "Proved by you in Functions: for a surjective f.", de: "Von dir bewiesen in „Funktionen“: Für ein surjektives f." },
+    { name: 'Set.preimage_image_eq', kind: 'lemma', sig: "Set.preimage_image_eq s hf : f ⁻¹' (f '' s) = s", en: "Proved by you in Functions: for an injective f.", de: "Von dir bewiesen in „Funktionen“: Für ein injektives f." },
+    { name: 'Finset.sum_range_zero', kind: 'rule', sig: "∑ i ∈ Finset.range 0, a i = 0", en: "The empty sum.", de: "Die leere Summe." },
+    { name: 'Finset.sum_range_succ', kind: 'rule', sig: "∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n", en: "The last summand split off.", de: "Den letzten Summanden abspalten." },
     { name: 'le_refl', kind: 'rule', sig: "le_refl a : a ≤ a", en: "Reflexive (an axiom of an order).", de: "Reflexiv (ein Axiom einer Ordnung)." },
     { name: 'le_trans', kind: 'rule', sig: "a ≤ b → b ≤ c → a ≤ c", en: "Transitive (an axiom of an order).", de: "Transitiv (ein Axiom einer Ordnung)." },
     { name: 'le_antisymm', kind: 'rule', sig: "a ≤ b → b ≤ a → a = b", en: "Antisymmetric (an axiom of a partial order).", de: "Antisymmetrisch (ein Axiom einer Halbordnung)." },
@@ -4855,7 +4947,7 @@
     return { a, num: tr.querySelector('.num')?.textContent.trim().replace(/\.$/, '') ?? '', path: new URL(a.href).pathname }
   }).filter(w => w && !/\/Lexicon\/$/.test(w.path))
   // (the version: when levels move between worlds, the cached shapes are read anew)
-  const levelsKey = path => `ag:levels45:${path}`
+  const levelsKey = path => `ag:levels46:${path}`
   // the worlds on a side way: which world they come after (not the one above them on the map)
   // The map as a graph, as in verso-nng: each world with the worlds it needs (else the one before it),
   // a branch in a column of its own, the names to the right of the tree.
@@ -4865,7 +4957,7 @@
   // drawing without putting back is a multi-stage experiment (each draw depends on the ones before). Since
   // 2026-12-07 (later) Binomial comes first, with Sequences in it; the side way in the middle column under
   // [0, 1], the user)
-  const PREDS = { 'Orders': [], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'Gfp': ['Complete'] }
+  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'Gfp': ['Complete'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
   // (the rings beside the subgroups, from the groups on; the extra world beside all, from the complete lattices)
   const COLUMN = { 'Rings': 1, 'Fields': 1, 'Gfp': 2 }
@@ -4925,7 +5017,7 @@
       // (the worlds before chance have no number: a sign of their own)
       const sign = /Circuits\/$/.test(w.path) ? '∧' : /Discrete\/$/.test(w.path) ? 'P' : /ENNReal\/$/.test(w.path) ? '∞' : /Unit-Interval\/$/.test(w.path) ? 'I' : '•'
       // (the worlds of chance: a sign of their own too; a two-stage tree for the stages, a ring for the coin)
-      const SIGNS = { 'Orders': '≤', 'Lattices': '⊔', 'Complete': '⊤', 'Galois': '⇄', 'GroupAxioms': '⁻¹', 'Groups': '·', 'Homomorphisms': '→', 'Subgroups': 'H', 'Rings': '+', 'Fields': '÷', 'Gfp': 'ν' }
+      const SIGNS = { 'Sets': '∩', 'Functions': '↦', 'Orders': '≤', 'Lattices': '⊔', 'Complete': '⊤', 'Galois': '⇄', 'GroupAxioms': '⁻¹', 'Groups': '·', 'Homomorphisms': '→', 'Subgroups': 'H', 'Rings': '+', 'Fields': '÷', 'Gfp': 'ν' }
       const ws = slug(w)
       if (ws === 'Bernoulli') g.append(svg('circle', { cx: x, cy: y, r: r - 4, class: 'pg-map-coin' }))
       g.append(svg('text', { x, y: y + 5.5, 'text-anchor': 'middle', class: 'pg-map-n' + (/^Discrete$/.test(ws) ? ' pg-map-bf' : '') }, SIGNS[ws] ?? (/^Discrete$/.test(ws) ? 'P' : w.num || sign)))

@@ -1,5 +1,7 @@
 import VersoManual
 import OrderAlgebra.Level
+import OrderAlgebra.Worlds.«00a-Sets»
+import OrderAlgebra.Worlds.«00b-Functions»
 import OrderAlgebra.Worlds.«01-Orders»
 import OrderAlgebra.Worlds.«02-Lattices»
 import OrderAlgebra.Worlds.«03-Complete»
@@ -35,7 +37,7 @@ authors := []
 :::en
 *Goal.* Orders, lattices and the algebraic hierarchy are axiomatic: a few rules are given, and everything
 else is derived. In this game you derive it yourself. Each lemma you prove goes into your inventory,
-under the name it has in Mathlib, and later levels build on it: from partial orders to the fixed point
+under the name it has in Mathlib, and later levels build on it: from sets and functions, element by element, to partial orders to the fixed point
 theorem of Knaster and Tarski and to Galois connections, from three group axioms to groups,
 homomorphisms and subgroups, and on to rings, fields and ideals.
 :::
@@ -44,7 +46,7 @@ homomorphisms and subgroups, and on to rings, fields and ideals.
 *Ziel.* Ordnungen, Verbände und die algebraische Hierarchie sind axiomatisch: Wenige Regeln sind gegeben,
 alles Weitere wird hergeleitet. In diesem Spiel leitest du es selbst her. Jedes Lemma, das du beweist,
 kommt in dein Inventar, unter dem Namen, den es in Mathlib hat, und spätere Level bauen darauf auf: von
-Halbordnungen zum Fixpunktsatz von Knaster und Tarski und zu Galois-Verbindungen, von drei
+Mengen und Funktionen, Element für Element, zu Halbordnungen zum Fixpunktsatz von Knaster und Tarski und zu Galois-Verbindungen, von drei
 Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen, Körpern und Idealen.
 :::
 
@@ -66,7 +68,7 @@ Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen
   weak and the bad group, lattices, subgroups and homomorphisms.
 - *Mathematics in Lean* by Jeremy Avigad and Patrick Massot (`github.com/leanprover-community/mathematics_in_lean`,
   Sections 2.2, 2.5 and 9.1; Apache 2.0): the ring axioms, lattices and distributivity, subgroups.
-- The exercise sheets 2.4-a (orders and lattices) and 2.5-a (the algebraic hierarchy) and the notes of
+- The exercise sheets 2.3-a, 2.3-b, 2.3-c (sets and functions), 2.4-a (orders and lattices) and 2.5-a (the algebraic hierarchy) and the notes of
   Peter Pfaffelhuber's Lean course at the University of Freiburg, which this game replaces.
 :::
 
@@ -79,7 +81,7 @@ Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen
 - *Mathematics in Lean* von Jeremy Avigad und Patrick Massot
   (`github.com/leanprover-community/mathematics_in_lean`, Abschnitte 2.2, 2.5 und 9.1; Apache 2.0): die
   Ringaxiome, Verbände und Distributivität, Untergruppen.
-- Die Übungsblätter 2.4-a (Ordnungen und Verbände) und 2.5-a (die algebraische Hierarchie) und das Skript
+- Die Übungsblätter 2.3-a, 2.3-b, 2.3-c (Mengen und Funktionen), 2.4-a (Ordnungen und Verbände) und 2.5-a (die algebraische Hierarchie) und das Skript
   von Peter Pfaffelhubers Lean-Kurs an der Universität Freiburg, die dieses Spiel ersetzt.
 :::
 
@@ -98,6 +100,10 @@ in deinem Browser eingestellte Sprache. Es schickt
 weder deinen Namen noch deine IP-Adresse, nur eine zufällige Kennung deines Browsers;
 dein Spielstand bleibt in deinem Browser.
 :::
+
+{include 1 OrderAlgebra.Worlds.«00a-Sets»}
+
+{include 1 OrderAlgebra.Worlds.«00b-Functions»}
 
 {include 1 OrderAlgebra.Worlds.«01-Orders»}
 

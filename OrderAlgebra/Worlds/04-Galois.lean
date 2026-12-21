@@ -205,7 +205,7 @@ rw [gc, sup_le_iff, sup_le_iff, gc, gc]
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) : GaloisConnection (Set.image f) (Set.preimage f)") (lemma := "Set.image_preimage") (new := "Set.mem_image, Set.mem_preimage") (uses := "gc_def, Set.mem_preimage, Set.mem_image, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, constructor, exact, intro, obtain, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) : GaloisConnection (Set.image f) (Set.preimage f)") (lemma := "Set.image_preimage") (new := "") (uses := "gc_def, Set.mem_preimage, Set.mem_image, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, constructor, exact, intro, obtain, rw")
 :::en
 *Image and preimage.* `f '' s ⊆ t` exactly when `s ⊆ f ⁻¹' t`; on sets `≤` is `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
 
@@ -248,7 +248,74 @@ exact h hx
 :::
 ::::
 
-::::leanonly (proof := "(k : ℕ) (hk : 0 < k) : GaloisConnection (fun n : ℕ ↦ n * k) (fun n : ℕ ↦ n / k)") (new := "Nat.le_div_iff_mul_le") (uses := "gc_def, Nat.le_div_iff_mul_le, Set.mem_image, Set.mem_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, intro, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⊆ U") (new := "") (uses := "GaloisConnection.l_u_le, Set.image_preimage, GaloisConnection.le_u_l, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact")
+:::en
+*The Galois connection at work (1).* What you proved by hand in *Functions* follows from `GaloisConnection.l_u_le`.
+
+Source: Lean course, sheet 2.3-b (an example worked out there).
+:::
+
+:::de
+*Die Galois-Verbindung bei der Arbeit (1).* Was du in *Funktionen* von Hand bewiesen hast, folgt aus `GaloisConnection.l_u_le`.
+
+Quelle: Lean-Kurs, Blatt 2.3-b (dort ein vorgerechnetes Beispiel).
+:::
+
+:::solution
+```
+exact GaloisConnection.l_u_le Set.image_preimage U
+```
+:::
+::::
+
+::::leanonly (proof := "{α β : Type} (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s)") (new := "") (uses := "GaloisConnection.le_u_l, Set.image_preimage, GaloisConnection.l_u_le, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact")
+:::en
+*The Galois connection at work (2).*
+
+Source: Lean course, sheet 2.3-b (an example worked out there).
+:::
+
+:::de
+*Die Galois-Verbindung bei der Arbeit (2).*
+
+Quelle: Lean-Kurs, Blatt 2.3-b (dort ein vorgerechnetes Beispiel).
+:::
+
+:::solution
+```
+exact GaloisConnection.le_u_l Set.image_preimage s
+```
+:::
+::::
+
+::::leanonly (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro")
+:::en
+*An injective image.* From *Functions*: the preimage undoes the image, `Set.preimage_image_eq s hf`, and a left inverse makes a function injective, `Function.LeftInverse.injective`.
+
+Source: Mathlib, `Set.image_injective`.
+:::
+
+:::de
+*Ein injektives Bild.* Aus *Funktionen*: Das Urbild macht das Bild rückgängig, `Set.preimage_image_eq s hf`, und ein Linksinverses macht eine Funktion injektiv, `Function.LeftInverse.injective`.
+
+Quelle: Mathlib, `Set.image_injective`.
+:::
+
+:::solution
+```
+exact Function.LeftInverse.injective (fun s ↦ Set.preimage_image_eq s hf)
+```
+:::
+:::solution
+```
+apply Function.LeftInverse.injective
+intro s
+exact Set.preimage_image_eq s hf
+```
+:::
+::::
+
+::::leanonly (proof := "(k : ℕ) (hk : 0 < k) : GaloisConnection (fun n : ℕ ↦ n * k) (fun n : ℕ ↦ n / k)") (new := "Nat.le_div_iff_mul_le") (uses := "gc_def, Nat.le_div_iff_mul_le, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, intro, rw")
 :::en
 *Multiplying and dividing in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
 
@@ -276,7 +343,7 @@ rw [Nat.le_div_iff_mul_le hk]
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t") (new := "") (uses := "GaloisConnection.l_sup, Set.image_preimage, Set.mem_image, Set.mem_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, apply, exact")
+::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t") (new := "") (uses := "GaloisConnection.l_sup, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, gc_def, apply, exact")
 :::en
 *Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`: Boss 1 for the Galois connection of image and preimage.
 

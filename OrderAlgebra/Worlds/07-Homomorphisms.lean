@@ -110,7 +110,7 @@ rw [mul_one, mul_one, map_mul, map_inv]
 :::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a : G) (n : ℕ) : f (a ^ n) = f a ^ n") (lemma := "map_pow") (new := "pow_zero, pow_succ") (uses := "pow_zero, map_one, pow_succ, map_mul, map_inv, mul_inv_rev, inv_inv, inv_one, exact, induction', rw")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a : G) (n : ℕ) : f (a ^ n) = f a ^ n") (lemma := "map_pow") (new := "pow_zero, pow_succ") (uses := "pow_zero, map_one, pow_succ, map_mul, map_inv, Nat.add_right_cancel, Nat.succ_ne_zero, mul_inv_rev, exact, induction', rw")
 :::en
 *Powers.* By induction: `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
 
@@ -140,7 +140,7 @@ rw [pow_succ a n, map_mul, ih, pow_succ]
 :::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ ψ : G →* H) (h : ∀ g, φ g = ψ g) : φ = ψ") (new := "MonoidHom.ext, ext") (uses := "MonoidHom.ext, map_inv, map_mul, map_one, map_pow, exact, ext")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ ψ : G →* H) (h : ∀ g, φ g = ψ g) : φ = ψ") (new := "MonoidHom.ext") (uses := "MonoidHom.ext, map_inv, map_mul, map_one, map_pow, exact, ext")
 :::en
 *Equal everywhere, equal.*
 

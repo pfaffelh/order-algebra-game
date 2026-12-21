@@ -14,11 +14,11 @@ file := "Complete"
 
 ::::hint (anchor := "intro")
 :::en
-In a complete lattice every set `s` has a supremum `sSup s` and an infimum `sInf s`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point.
+In a complete lattice every set `s` has a supremum `sSup s` and an infimum `sInf s`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point. The sets of a type form a complete lattice (`sSup` is `⋃₀`); the finite sets (`Finset`) form a lattice with `⊥ = ∅`, but not a complete one: the union of infinitely many finite sets need not be finite.
 :::
 
 :::de
-In einem vollständigen Verband hat jede Menge `s` ein Supremum `sSup s` und ein Infimum `sInf s`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt.
+In einem vollständigen Verband hat jede Menge `s` ein Supremum `sSup s` und ein Infimum `sInf s`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt. Die Mengen eines Typs bilden einen vollständigen Verband (`sSup` ist `⋃₀`); die endlichen Mengen (`Finset`) bilden einen Verband mit `⊥ = ∅`, aber keinen vollständigen: Die Vereinigung unendlich vieler endlicher Mengen muss nicht endlich sein.
 :::
 
 ```
@@ -80,6 +80,26 @@ exact le_sSup ha
 ```
 apply le_sSup
 exact ha
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} (S : Set (Set α)) (s : Set α) (h : s ∈ S) : s ⊆ ⋃₀ S") (new := "") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, exact")
+:::en
+*Sets again.* The sets of `α` form a complete lattice: `sSup S` is the union `⋃₀ S`.
+
+Source: world *Sets*.
+:::
+
+:::de
+*Wieder Mengen.* Die Mengen von `α` bilden einen vollständigen Verband: `sSup S` ist die Vereinigung `⋃₀ S`.
+
+Quelle: Welt *Mengen*.
+:::
+
+:::solution
+```
+exact le_sSup h
 ```
 :::
 ::::
@@ -149,7 +169,7 @@ exact h hb
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] : sSup (∅ : Set α) = ⊥") (lemma := "sSup_empty") (new := "Set.notMem_empty, exfalso") (uses := "le_bot_iff, sSup_le, Set.notMem_empty, le_antisymm, bot_le, le_sSup, le_top, sup_inf_self, inf_sup_self, sup_assoc, sSup_le_sSup, apply, exact, exfalso, intro, rw")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] : sSup (∅ : Set α) = ⊥") (lemma := "sSup_empty") (new := "") (uses := "le_bot_iff, sSup_le, Set.notMem_empty, le_antisymm, bot_le, le_sSup, le_top, sup_inf_self, inf_sup_self, sup_assoc, sSup_le_sSup, apply, exact, exfalso, intro, rw")
 :::en
 *The empty set.* `Set.notMem_empty x : x ∉ ∅`.
 
@@ -179,6 +199,26 @@ intro b hb
 exfalso
 exact Set.notMem_empty b hb
 exact bot_le
+```
+:::
+::::
+
+::::leanonly (proof := "{α : Type} : ⋃₀ (∅ : Set (Set α)) = ∅") (new := "") (uses := "sSup_empty, sSup_le, sSup_le_sSup, le_sSup, sup_inf_self, exact")
+:::en
+*The union of no sets.* `⊥` for sets is `∅`.
+
+Source: world *Sets*.
+:::
+
+:::de
+*Die Vereinigung keiner Menge.* `⊥` ist für Mengen `∅`.
+
+Quelle: Welt *Mengen*.
+:::
+
+:::solution
+```
+exact sSup_empty
 ```
 :::
 ::::
@@ -330,7 +370,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "have") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, le_refl, apply, exact, have, intro")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, le_refl, apply, exact, have, intro")
 :::en
 *Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
 

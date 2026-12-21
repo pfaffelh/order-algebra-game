@@ -84,6 +84,451 @@ die sie bringen.
 :::
 
 :::en
+*World Sets*
+:::
+
+:::de
+*Welt Mengen*
+:::
+
+:::en
+A set `s : Set α` is a predicate on `α`: `x ∈ s` is a proposition. The operations on sets are the logical connectives, one element at a time. Here you prove the rules elementwise; in the worlds *Orders* and *Lattices* they come back as `≤`, `⊓` and `⊔`.
+:::
+
+:::de
+Eine Menge `s : Set α` ist ein Prädikat auf `α`: `x ∈ s` ist eine Aussage. Die Operationen auf Mengen sind die logischen Junktoren, Element für Element. Hier beweist du die Regeln elementweise; in den Welten *Ordnungen* und *Verbände* kommen sie als `≤`, `⊓` und `⊔` wieder.
+:::
+
+```
+s ⊆ t      : ∀ x, x ∈ s → x ∈ t
+x ∈ s ∩ t  : x ∈ s ∧ x ∈ t
+x ∈ s ∪ t  : x ∈ s ∨ x ∈ t
+x ∈ sᶜ     : x ∉ s
+x ∈ s \ t  : x ∈ s ∧ x ∉ t
+x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
+```
+
+:::en
+*Level 1.* *Subset.* `s ⊆ t` means: every `x ∈ s` lies in `t`. `intro x hx` gives you an `x` and `hx : x ∈ s`; then the goal is `x ∈ s`, and `exact hx` closes it.
+
+Source: Lean course, sheet 2.3-a, exercise 1.
+:::
+
+:::de
+*Level 1.* *Teilmenge.* `s ⊆ t` heißt: Jedes `x ∈ s` liegt in `t`. `intro x hx` gibt dir ein `x` und `hx : x ∈ s`; dann ist das Ziel `x ∈ s`, und `exact hx` schließt es.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 1.
+:::
+
+:::en
+*Level 2.* *Transitive.* `h1 : s ⊆ t` is a function: from `hx : x ∈ s` it makes `h1 hx : x ∈ t`.
+
+Source: Lean course, sheet 2.3-a, exercise 4.
+:::
+
+:::de
+*Level 2.* *Transitiv.* `h1 : s ⊆ t` ist eine Funktion: Aus `hx : x ∈ s` macht sie `h1 hx : x ∈ t`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 4.
+:::
+
+:::en
+*Level 3.* *Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`. `rw [Set.mem_inter_iff] at hx` turns `hx` into an `∧`, and `hx.1` is its left part.
+
+Source: Lean course, sheet 2.3-a, exercise 2.
+:::
+
+:::de
+*Level 3.* *Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`. `rw [Set.mem_inter_iff] at hx` macht aus `hx` ein `∧`, und `hx.1` ist sein linker Teil.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 2.
+:::
+
+:::en
+*Level 4.* *Union.* `Set.mem_union : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t`. For a goal `A ∨ B`, `left` leaves `A`.
+
+Source: Lean course, sheet 2.3-a, exercise 3.
+:::
+
+:::de
+*Level 4.* *Vereinigung.* `Set.mem_union : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t`. Bei einem Ziel `A ∨ B` lässt `left` das Ziel `A`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 3.
+:::
+
+:::en
+*Level 5.* *Into the intersection.* For a goal `A ∧ B`, `constructor` makes two goals; `⟨a, b⟩` does both at once.
+
+Source: Lean course, notes chapter 2.3.
+:::
+
+:::de
+*Level 5.* *In den Durchschnitt.* Bei einem Ziel `A ∧ B` macht `constructor` zwei Ziele; `⟨a, b⟩` erledigt beide auf einmal.
+
+Quelle: Lean-Kurs, Skript Kapitel 2.3.
+:::
+
+:::en
+*Level 6.* *Out of the union.* An assumption `h : A ∨ B` gives two cases: `obtain h | h := h`.
+
+Source: Lean course, notes chapter 2.3.
+:::
+
+:::de
+*Level 6.* *Aus der Vereinigung.* Eine Annahme `h : A ∨ B` gibt zwei Fälle: `obtain h | h := h`.
+
+Quelle: Lean-Kurs, Skript Kapitel 2.3.
+:::
+
+:::en
+*Level 7.* *Difference.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
+
+Source: Lean course, sheet 2.3-a, exercise 5.
+:::
+
+:::de
+*Level 7.* *Differenz.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 5.
+:::
+
+:::en
+*Level 8.* *Complement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
+
+Source: Lean course, sheet 2.3-a, exercise 6.
+:::
+
+:::de
+*Level 8.* *Komplement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 6.
+:::
+
+:::en
+*Level 9.* *Equal sets.* Two sets are equal when they have the same elements: `ext x` leaves `x ∈ s ↔ x ∈ t`. For a goal `A ↔ B`, `constructor` gives the two directions.
+
+Source: Lean course, sheet 2.3-a, exercise 8.
+:::
+
+:::de
+*Level 9.* *Gleiche Mengen.* Zwei Mengen sind gleich, wenn sie dieselben Elemente haben: `ext x` lässt `x ∈ s ↔ x ∈ t`. Bei einem Ziel `A ↔ B` gibt `constructor` die beiden Richtungen.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 8.
+:::
+
+:::en
+*Level 10.* *Twice the complement.* `not_not : ¬¬a ↔ a`. Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
+
+Source: Lean course, sheet 2.3-a, exercise 9.
+:::
+
+:::de
+*Level 10.* *Zweimal das Komplement.* `not_not : ¬¬a ↔ a`. Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 9.
+:::
+
+:::en
+*Level 11.* *Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
+
+Source: Lean course, sheet 2.3-a, exercise 10.
+:::
+
+:::de
+*Level 11.* *Leer.* `Set.notMem_empty x : x ∉ ∅`. Aus `x ∈ ∅` folgt alles: `exfalso` macht das Ziel zu `False`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 10.
+:::
+
+:::en
+*Level 12.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+
+Source: Lean course, notes chapter 2.3.
+:::
+
+:::de
+*Level 12.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+
+Quelle: Lean-Kurs, Skript Kapitel 2.3.
+:::
+
+:::en
+*Level 13.* *Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+
+Source: Lean course, notes chapter 2.3.
+:::
+
+:::de
+*Level 13.* *Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+
+Quelle: Lean-Kurs, Skript Kapitel 2.3.
+:::
+
+:::en
+*Level 14.* *Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
+
+Source: Lean course, sheet 2.3-a, exercise 7.
+:::
+
+:::de
+*Level 14.* *Alles, oder keine Ausnahme.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` behält `h x` als Annahme.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 7.
+:::
+
+:::en
+*Level 15.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`.
+
+Source: Lean course, notes chapter 2.3.
+:::
+
+:::de
+*Level 15.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`.
+
+Quelle: Lean-Kurs, Skript Kapitel 2.3.
+:::
+
+:::en
+*Level 16.* *Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. For a goal `∃ n, P n`, `use n` names the `n`.
+
+Source: Lean course, sheet 2.3-a, exercise 11.
+:::
+
+:::de
+*Level 16.* *Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. Bei einem Ziel `∃ n, P n` nennt `use n` das `n`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 11.
+:::
+
+:::en
+*World Functions*
+:::
+
+:::de
+*Welt Funktionen*
+:::
+
+:::en
+Image and preimage of a function `f : α → β`, and the properties *injective* and *surjective*. The preimage keeps all operations on sets; the image keeps unions, but intersections only up to `⊆`.
+:::
+
+:::de
+Bild und Urbild einer Funktion `f : α → β`, und die Eigenschaften *injektiv* und *surjektiv*. Das Urbild verträgt sich mit allen Mengenoperationen; das Bild mit Vereinigungen, mit Durchschnitten aber nur bis auf `⊆`.
+:::
+
+```
+x ∈ f ⁻¹' U          : f x ∈ U
+y ∈ f '' s           : ∃ x ∈ s, f x = y
+y ∈ Set.range f      : ∃ x, f x = y
+Function.Injective f  : ∀ a b, f a = f b → a = b
+Function.Surjective f : ∀ y, ∃ x, f x = y
+```
+
+:::en
+*Level 1.* *Preimage.* `f ⁻¹' U` is the set of all `x` with `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
+
+Source: Lean course, sheet 2.3-b, exercise 7.
+:::
+
+:::de
+*Level 1.* *Urbild.* `f ⁻¹' U` ist die Menge aller `x` mit `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 7.
+:::
+
+:::en
+*Level 2.* *Preimage of a union.*
+
+Source: Lean course, sheet 2.3-b, exercise 6.
+:::
+
+:::de
+*Level 2.* *Urbild einer Vereinigung.*
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 6.
+:::
+
+:::en
+*Level 3.* *The preimage keeps `⊆`.*
+
+Source: Lean course, sheet 2.3-b, exercise 11.
+:::
+
+:::de
+*Level 3.* *Das Urbild erhält `⊆`.*
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 11.
+:::
+
+:::en
+*Level 4.* *Preimage of a composition.* `Function.comp_apply : (g ∘ f) x = g (f x)`.
+
+Source: Lean course, sheet 2.3-b, exercise 4.
+:::
+
+:::de
+*Level 4.* *Urbild einer Verkettung.* `Function.comp_apply : (g ∘ f) x = g (f x)`.
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 4.
+:::
+
+:::en
+*Level 5.* *Image.* `f '' s` is the set of all `f x` with `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` takes the `x` and puts `f x` for `y` everywhere.
+
+Source: Lean course, sheet 2.3-b, exercise 10.
+:::
+
+:::de
+*Level 5.* *Bild.* `f '' s` ist die Menge aller `f x` mit `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` nimmt das `x` und setzt überall `f x` für `y` ein.
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 10.
+:::
+
+:::en
+*Level 6.* *Image of an intersection.* Only `⊆`: two different points can have the same image.
+
+Source: Lean course, sheet 2.3-b, exercise 9.
+:::
+
+:::de
+*Level 6.* *Bild eines Durchschnitts.* Nur `⊆`: Zwei verschiedene Punkte können dasselbe Bild haben.
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 9.
+:::
+
+:::en
+*Level 7.* *Image of a composition.*
+
+Source: Lean course, sheet 2.3-b, exercise 5.
+:::
+
+:::de
+*Level 7.* *Bild einer Verkettung.*
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 5.
+:::
+
+:::en
+*Level 8.* *Image of the preimage.* `Set.range f` is the set of all values: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
+
+Source: Lean course, sheet 2.3-b, exercise 1.
+:::
+
+:::de
+*Level 8.* *Bild des Urbilds.* `Set.range f` ist die Menge aller Werte: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
+
+Quelle: Lean-Kurs, Blatt 2.3-b, Aufgabe 1.
+:::
+
+:::en
+*Level 9.* *Injective.* `Function.Injective f` means `∀ a b, f a = f b → a = b`; `intro a b h` takes `a`, `b` and the equation.
+
+Source: Lean course, sheet 2.3-c, exercise 1.
+:::
+
+:::de
+*Level 9.* *Injektiv.* `Function.Injective f` heißt `∀ a b, f a = f b → a = b`; `intro a b h` nimmt `a`, `b` und die Gleichung.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgabe 1.
+:::
+
+:::en
+*Level 10.* *Surjective.* `Function.Surjective f` means `∀ y, ∃ x, f x = y`.
+
+Source: Lean course, sheet 2.3-c, exercise 2.
+:::
+
+:::de
+*Level 10.* *Surjektiv.* `Function.Surjective f` heißt `∀ y, ∃ x, f x = y`.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgabe 2.
+:::
+
+:::en
+*Level 11.* *Back from the composition (1).* If `g ∘ f` is injective, so is `f`.
+
+Source: Lean course, sheet 2.3-c, exercise 5.
+:::
+
+:::de
+*Level 11.* *Zurück aus der Verkettung (1).* Ist `g ∘ f` injektiv, dann auch `f`.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgabe 5.
+:::
+
+:::en
+*Level 12.* *Back from the composition (2).* If `g ∘ f` is surjective, so is `g`.
+
+Source: Lean course, sheet 2.3-c, exercise 6.
+:::
+
+:::de
+*Level 12.* *Zurück aus der Verkettung (2).* Ist `g ∘ f` surjektiv, dann auch `g`.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgabe 6.
+:::
+
+:::en
+*Level 13.* *A left inverse.* `Function.LeftInverse k f` means `∀ x, k (f x) = x`; so `h a : k (f a) = a`.
+
+Source: Lean course, sheet 2.3-c, exercise 7.
+:::
+
+:::de
+*Level 13.* *Ein Linksinverses.* `Function.LeftInverse k f` heißt `∀ x, k (f x) = x`; also ist `h a : k (f a) = a`.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgabe 7.
+:::
+
+:::en
+*Level 14.* *A right inverse.* `Function.RightInverse k f` means `∀ y, f (k y) = y`.
+
+Source: Lean course, sheet 2.3-c, exercise 8.
+:::
+
+:::de
+*Level 14.* *Ein Rechtsinverses.* `Function.RightInverse k f` heißt `∀ y, f (k y) = y`.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgabe 8.
+:::
+
+:::en
+*Level 15.* *The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+
+Source: Lean course, sheet 2.3-c, exercises 9 and 10.
+:::
+
+:::de
+*Level 15.* *Der Nachfolger.* Injektiv, aber `0` ist kein Wert. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+
+Quelle: Lean-Kurs, Blatt 2.3-c, Aufgaben 9 and 10.
+:::
+
+:::en
+*Level 16.* *Surjective: image of the preimage.* Every `y` is a value, `hf y : ∃ x, f x = y`.
+
+Source: Mathlib, `Set.image_preimage_eq`.
+:::
+
+:::de
+*Level 16.* *Surjektiv: Bild des Urbilds.* Jedes `y` ist ein Wert, `hf y : ∃ x, f x = y`.
+
+Quelle: Mathlib, `Set.image_preimage_eq`.
+:::
+
+:::en
+*Level 17.* *Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
+
+Source: Mathlib, `Set.preimage_image_eq`.
+:::
+
+:::de
+*Level 17.* *Boss: injektiv, Urbild des Bilds.* Für eine nicht injektive Funktion stimmt das nicht: `f '' s` erfasst auch die anderen Punkte mit demselben Wert.
+
+Quelle: Mathlib, `Set.preimage_image_eq`.
+:::
+
+:::en
 *World Orders*
 :::
 
@@ -120,109 +565,133 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 1.
 :::
 
 :::en
-*Level 2.* *In a circle.* An equation from two inequalities: `le_antisymm`.
+*Level 2.* *Sets again.* On sets, `⊆` is the order `≤`: Lean reads `s ⊆ t` as `s ≤ t`. So `le_trans` proves what you proved in *Sets* with elements.
+
+Source: Lean course, sheet 2.3-a, exercise 4; world *Sets*.
+:::
+
+:::de
+*Level 2.* *Wieder Mengen.* Auf Mengen ist `⊆` die Ordnung `≤`: Lean liest `s ⊆ t` als `s ≤ t`. Also beweist `le_trans`, was du in *Mengen* mit Elementen bewiesen hast.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 4; Welt *Mengen*.
+:::
+
+:::en
+*Level 3.* *In a circle.* An equation from two inequalities: `le_antisymm`.
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 1.
 :::
 
 :::de
-*Level 2.* *Im Kreis.* Eine Gleichung aus zwei Ungleichungen: `le_antisymm`.
+*Level 3.* *Im Kreis.* Eine Gleichung aus zwei Ungleichungen: `le_antisymm`.
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 1.
 :::
 
 :::en
-*Level 3.* *Same upper bounds, same element.* Choose `c` well. You will need this lemma for the Galois connections.
+*Level 4.* *Same upper bounds, same element.* Choose `c` well. You will need this lemma for the Galois connections.
 
 Source: Mathlib, `eq_of_forall_ge_iff`.
 :::
 
 :::de
-*Level 3.* *Gleiche obere Schranken, gleiches Element.* Wähle `c` geschickt. Dieses Lemma brauchst du bei den Galois-Verbindungen.
+*Level 4.* *Gleiche obere Schranken, gleiches Element.* Wähle `c` geschickt. Dieses Lemma brauchst du bei den Galois-Verbindungen.
 
 Quelle: Mathlib, `eq_of_forall_ge_iff`.
 :::
 
 :::en
-*Level 4.* *The identity is monotone.*
+*Level 5.* *The identity is monotone.*
 
 Source: Lean course, sheet 2.4-a, exercise 6.
 :::
 
 :::de
-*Level 4.* *Die Identität ist monoton.*
+*Level 5.* *Die Identität ist monoton.*
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 6.
 :::
 
 :::en
-*Level 5.* *A constant is monotone.*
+*Level 6.* *A constant is monotone.*
 
 Source: Lean course, sheet 2.4-a, exercise 9.
 :::
 
 :::de
-*Level 5.* *Eine Konstante ist monoton.*
+*Level 6.* *Eine Konstante ist monoton.*
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 9.
 :::
 
 :::en
-*Level 6.* *Composition.* `(g ∘ f) a` is `g (f a)`.
+*Level 7.* *Composition.* `(g ∘ f) a` is `g (f a)`.
 
 Source: Lean course, sheet 2.4-a, exercise 8.
 :::
 
 :::de
-*Level 6.* *Verkettung.* `(g ∘ f) a` ist `g (f a)`.
+*Level 7.* *Verkettung.* `(g ∘ f) a` ist `g (f a)`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 8.
 :::
 
 :::en
-*Level 7.* *An example in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
+*Level 8.* *The preimage is monotone.* From *Functions*: `Set.preimage_mono : U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V`.
+
+Source: world *Functions*.
+:::
+
+:::de
+*Level 8.* *Das Urbild ist monoton.* Aus *Funktionen*: `Set.preimage_mono : U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V`.
+
+Quelle: Welt *Funktionen*.
+:::
+
+:::en
+*Level 9.* *An example in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
 
 Source: Lean course, sheet 2.4-a, exercise 7.
 :::
 
 :::de
-*Level 7.* *Ein Beispiel in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
+*Level 9.* *Ein Beispiel in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 7.
 :::
 
 :::en
-*Level 8.* *Complements.* A larger set has a smaller complement. On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
+*Level 10.* *Complements.* A larger set has a smaller complement. On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
 
 Source: Lean course, sheet 2.4-a, exercise 10.
 :::
 
 :::de
-*Level 8.* *Komplemente.* Eine größere Menge hat ein kleineres Komplement. Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
+*Level 10.* *Komplemente.* Eine größere Menge hat ein kleineres Komplement. Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 10.
 :::
 
 :::en
-*Level 9.* *Twice around.* Two antitone functions in a row keep the order.
+*Level 11.* *Twice around.* Two antitone functions in a row keep the order.
 
 Source: Mathlib, `Antitone.comp`.
 :::
 
 :::de
-*Level 9.* *Zweimal umgedreht.* Zwei antitone Funktionen hintereinander erhalten die Ordnung.
+*Level 11.* *Zweimal umgedreht.* Zwei antitone Funktionen hintereinander erhalten die Ordnung.
 
 Quelle: Mathlib, `Antitone.comp`.
 :::
 
 :::en
-*Level 10.* *Boss: the double complement.* Without looking at elements: from the last two levels.
+*Level 12.* *Boss: the double complement.* Without looking at elements: from the last two levels.
 
 Source: Lean course, sheet 2.4-a, exercise 10.
 :::
 
 :::de
-*Level 10.* *Boss: das doppelte Komplement.* Ohne Elemente anzuschauen: aus den letzten beiden Leveln.
+*Level 12.* *Boss: das doppelte Komplement.* Ohne Elemente anzuschauen: aus den letzten beiden Leveln.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 10.
 :::
@@ -287,97 +756,121 @@ Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 2; *Mathematics in Lean* (Avigad, Massot
 :::
 
 :::en
-*Level 4.* *Idempotent.*
+*Level 4.* *Sets again.* On sets, `∩` is the infimum `⊓` and `∪` the supremum `⊔`.
+
+Source: Lean course, sheet 2.3-a, exercise 2; world *Sets*.
+:::
+
+:::de
+*Level 4.* *Wieder Mengen.* Auf Mengen ist `∩` das Infimum `⊓` und `∪` das Supremum `⊔`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 2; Welt *Mengen*.
+:::
+
+:::en
+*Level 5.* *Idempotent.*
 
 Source: Lean course, sheet 2.4-a, exercise 5.
 :::
 
 :::de
-*Level 4.* *Idempotent.*
+*Level 5.* *Idempotent.*
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 5.
 :::
 
 :::en
-*Level 5.* *Below `c`.* The supremum is below `c` exactly when both are.
+*Level 6.* *Below `c`.* The supremum is below `c` exactly when both are.
 
 Source: Mathlib, `sup_le_iff`.
 :::
 
 :::de
-*Level 5.* *Unter `c`.* Das Supremum liegt genau dann unter `c`, wenn beide es tun.
+*Level 6.* *Unter `c`.* Das Supremum liegt genau dann unter `c`, wenn beide es tun.
 
 Quelle: Mathlib, `sup_le_iff`.
 :::
 
 :::en
-*Level 6.* *Associative.* `sup_le_iff` takes a supremum on the left apart.
+*Level 7.* *Associative.* `sup_le_iff` takes a supremum on the left apart.
 
 Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
-*Level 6.* *Assoziativ.* `sup_le_iff` zerlegt ein Supremum auf der linken Seite.
+*Level 7.* *Assoziativ.* `sup_le_iff` zerlegt ein Supremum auf der linken Seite.
 
 Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
-*Level 7.* *Absorption.*
+*Level 8.* *Absorption.*
 
 Source: Lean course, sheet 2.4-a, exercise 4; *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
-*Level 7.* *Absorption.*
+*Level 8.* *Absorption.*
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 4; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
-*Level 8.* *Absorption, the other way.* `a ⊔ a ⊓ b` is `a ⊔ (a ⊓ b)`.
+*Level 9.* *Absorption for sets.* In *Sets* this would take elements; here it is the last level but one.
+
+Source: world *Sets*.
+:::
+
+:::de
+*Level 9.* *Absorption für Mengen.* In *Mengen* bräuchte das Elemente; hier ist es das vorletzte Level.
+
+Quelle: Welt *Mengen*.
+:::
+
+:::en
+*Level 10.* *Absorption, the other way.* `a ⊔ a ⊓ b` is `a ⊔ (a ⊓ b)`.
 
 Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
-*Level 8.* *Absorption, andersherum.* `a ⊔ a ⊓ b` ist `a ⊔ (a ⊓ b)`.
+*Level 10.* *Absorption, andersherum.* `a ⊔ a ⊓ b` ist `a ⊔ (a ⊓ b)`.
 
 Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
-*Level 9.* *Monotone.* Mathlib writes it `inf_le_inf_left a h`.
+*Level 11.* *Monotone.* Mathlib writes it `inf_le_inf_left a h`.
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
-*Level 9.* *Monoton.* Mathlib schreibt es `inf_le_inf_left a h`.
+*Level 11.* *Monoton.* Mathlib schreibt es `inf_le_inf_left a h`.
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
-*Level 10.* *Half of distributivity.* This half holds in every lattice.
+*Level 12.* *Half of distributivity.* This half holds in every lattice.
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
-*Level 10.* *Die Hälfte der Distributivität.* Diese Hälfte gilt in jedem Verband.
+*Level 12.* *Die Hälfte der Distributivität.* Diese Hälfte gilt in jedem Verband.
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
-*Level 11.* *Boss: distributive both ways.* If `⊓` distributes over `⊔`, then also `⊔` over `⊓`. Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
+*Level 13.* *Boss: distributive both ways.* If `⊓` distributes over `⊔`, then also `⊔` over `⊓`. Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
 
 Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 3.
 :::
 
 :::de
-*Level 11.* *Boss: distributiv in beide Richtungen.* Verteilt sich `⊓` über `⊔`, dann auch `⊔` über `⊓`. Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
+*Level 13.* *Boss: distributiv in beide Richtungen.* Verteilt sich `⊓` über `⊔`, dann auch `⊔` über `⊓`. Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
 
 Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 3.
 :::
@@ -391,11 +884,11 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Math
 :::
 
 :::en
-In a complete lattice every set `s` has a supremum `sSup s` and an infimum `sInf s`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point.
+In a complete lattice every set `s` has a supremum `sSup s` and an infimum `sInf s`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point. The sets of a type form a complete lattice (`sSup` is `⋃₀`); the finite sets (`Finset`) form a lattice with `⊥ = ∅`, but not a complete one: the union of infinitely many finite sets need not be finite.
 :::
 
 :::de
-In einem vollständigen Verband hat jede Menge `s` ein Supremum `sSup s` und ein Infimum `sInf s`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt.
+In einem vollständigen Verband hat jede Menge `s` ein Supremum `sSup s` und ein Infimum `sInf s`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt. Die Mengen eines Typs bilden einen vollständigen Verband (`sSup` ist `⋃₀`); die endlichen Mengen (`Finset`) bilden einen Verband mit `⊥ = ∅`, aber keinen vollständigen: Die Vereinigung unendlich vieler endlicher Mengen muss nicht endlich sein.
 :::
 
 ```
@@ -432,109 +925,133 @@ Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 13.
 :::
 
 :::en
-*Level 3.* *Below the bottom.*
+*Level 3.* *Sets again.* The sets of `α` form a complete lattice: `sSup S` is the union `⋃₀ S`.
+
+Source: world *Sets*.
+:::
+
+:::de
+*Level 3.* *Wieder Mengen.* Die Mengen von `α` bilden einen vollständigen Verband: `sSup S` ist die Vereinigung `⋃₀ S`.
+
+Quelle: Welt *Mengen*.
+:::
+
+:::en
+*Level 4.* *Below the bottom.*
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
-*Level 3.* *Unter dem Boden.*
+*Level 4.* *Unter dem Boden.*
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::en
-*Level 4.* *A larger set, a larger supremum.*
+*Level 5.* *A larger set, a larger supremum.*
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
-*Level 4.* *Größere Menge, größeres Supremum.*
+*Level 5.* *Größere Menge, größeres Supremum.*
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::en
-*Level 5.* *The empty set.* `Set.notMem_empty x : x ∉ ∅`.
+*Level 6.* *The empty set.* `Set.notMem_empty x : x ∉ ∅`.
 
 Source: Lean course, sheet 2.4-a, exercise 14.
 :::
 
 :::de
-*Level 5.* *Die leere Menge.* `Set.notMem_empty x : x ∉ ∅`.
+*Level 6.* *Die leere Menge.* `Set.notMem_empty x : x ∉ ∅`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 14.
 :::
 
 :::en
-*Level 6.* *Below every point that `f` moves down.*
+*Level 7.* *The union of no sets.* `⊥` for sets is `∅`.
+
+Source: world *Sets*.
+:::
+
+:::de
+*Level 7.* *Die Vereinigung keiner Menge.* `⊥` ist für Mengen `∅`.
+
+Quelle: Welt *Mengen*.
+:::
+
+:::en
+*Level 8.* *Below every point that `f` moves down.*
 
 Source: Lean course, sheet 2.4-a, exercise 16.
 :::
 
 :::de
-*Level 6.* *Unter jedem Punkt, den `f` nach unten schiebt.*
+*Level 8.* *Unter jedem Punkt, den `f` nach unten schiebt.*
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 16.
 :::
 
 :::en
-*Level 7.* *Above it.*
+*Level 9.* *Above it.*
 
 Source: Lean course, notes chapter 2.4.
 :::
 
 :::de
-*Level 7.* *Darüber.*
+*Level 9.* *Darüber.*
 
 Quelle: Lean-Kurs, Skript Kapitel 2.4.
 :::
 
 :::en
-*Level 8.* *Below every fixed point.*
+*Level 10.* *Below every fixed point.*
 
 Source: Lean course, sheet 2.4-a, exercise 17.
 :::
 
 :::de
-*Level 8.* *Unter jedem Fixpunkt.*
+*Level 10.* *Unter jedem Fixpunkt.*
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 17.
 :::
 
 :::en
-*Level 9.* *The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
+*Level 11.* *The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
 
 Source: Lean course, sheet 2.4-a, exercise 21.
 :::
 
 :::de
-*Level 9.* *Die Identität.* Jeder Punkt ist ein Fixpunkt von `OrderHom.id`, und `OrderHom.id a` ist `a`.
+*Level 11.* *Die Identität.* Jeder Punkt ist ein Fixpunkt von `OrderHom.id`, und `OrderHom.id a` ist `a`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 21.
 :::
 
 :::en
-*Level 10.* *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Level 12.* *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 
 Source: Lean course, sheet 2.4-a, exercise 24.
 :::
 
 :::de
-*Level 10.* *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Level 12.* *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 24.
 :::
 
 :::en
-*Level 11.* *Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
+*Level 13.* *Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
 
 Source: Lean course, sheet 2.4-a, exercise 15; Lean course, notes chapter 2.4.
 :::
 
 :::de
-*Level 11.* *Boss: Knaster–Tarski.* Zuerst `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` macht daraus ein eigenes Ziel. Die andere Ungleichung folgt dann daraus.
+*Level 13.* *Boss: Knaster–Tarski.* Zuerst `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` macht daraus ein eigenes Ziel. Die andere Ungleichung folgt dann daraus.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 15; Lean-Kurs, Skript Kapitel 2.4.
 :::
@@ -644,25 +1161,61 @@ Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 25.
 :::
 
 :::en
-*Level 8.* *Multiplying and dividing in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
+*Level 8.* *The Galois connection at work (1).* What you proved by hand in *Functions* follows from `GaloisConnection.l_u_le`.
+
+Source: Lean course, sheet 2.3-b (an example worked out there).
+:::
+
+:::de
+*Level 8.* *Die Galois-Verbindung bei der Arbeit (1).* Was du in *Funktionen* von Hand bewiesen hast, folgt aus `GaloisConnection.l_u_le`.
+
+Quelle: Lean-Kurs, Blatt 2.3-b (dort ein vorgerechnetes Beispiel).
+:::
+
+:::en
+*Level 9.* *The Galois connection at work (2).*
+
+Source: Lean course, sheet 2.3-b (an example worked out there).
+:::
+
+:::de
+*Level 9.* *Die Galois-Verbindung bei der Arbeit (2).*
+
+Quelle: Lean-Kurs, Blatt 2.3-b (dort ein vorgerechnetes Beispiel).
+:::
+
+:::en
+*Level 10.* *An injective image.* From *Functions*: the preimage undoes the image, `Set.preimage_image_eq s hf`, and a left inverse makes a function injective, `Function.LeftInverse.injective`.
+
+Source: Mathlib, `Set.image_injective`.
+:::
+
+:::de
+*Level 10.* *Ein injektives Bild.* Aus *Funktionen*: Das Urbild macht das Bild rückgängig, `Set.preimage_image_eq s hf`, und ein Linksinverses macht eine Funktion injektiv, `Function.LeftInverse.injective`.
+
+Quelle: Mathlib, `Set.image_injective`.
+:::
+
+:::en
+*Level 11.* *Multiplying and dividing in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
 
 Source: Lean course, sheet 2.4-a, exercise 27.
 :::
 
 :::de
-*Level 8.* *Multiplizieren und Dividieren in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
+*Level 11.* *Multiplizieren und Dividieren in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 27.
 :::
 
 :::en
-*Level 9.* *Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`: Boss 1 for the Galois connection of image and preimage.
+*Level 12.* *Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`: Boss 1 for the Galois connection of image and preimage.
 
 Source: Lean course, sheet 2.4-a, exercise 26.
 :::
 
 :::de
-*Level 9.* *Boss 2: das Bild einer Vereinigung, ohne Elemente.* Auf Mengen ist `⊔` dasselbe wie `∪`: Boss 1 für die Galois-Verbindung von Bild und Urbild.
+*Level 12.* *Boss 2: das Bild einer Vereinigung, ohne Elemente.* Auf Mengen ist `⊔` dasselbe wie `∪`: Boss 1 für die Galois-Verbindung von Bild und Urbild.
 
 Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 26.
 :::
@@ -1290,25 +1843,37 @@ Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 6; *Mathematics in Lean* (Avigad, Massot
 :::
 
 :::en
-*Level 10.* *Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
+*Level 10.* *A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
+
+Source: Lean course, sheet 2.3-a, exercise 12.
+:::
+
+:::de
+*Level 10.* *Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; dann `ring`.
+
+Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 12.
+:::
+
+:::en
+*Level 11.* *Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
 
 Source: Lean course, sheet 2.5-a, exercise 10 and 11.
 :::
 
 :::de
-*Level 10.* *Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`: `map_add f a b : f (a + b) = f a + f b`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
+*Level 11.* *Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`: `map_add f a b : f (a + b) = f a + f b`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
 
 Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 10 and 11.
 :::
 
 :::en
-*Level 11.* *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
+*Level 12.* *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 
 Source: a classic of algebra.
 :::
 
 :::de
-*Level 11.* *Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
+*Level 12.* *Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
 
 Quelle: ein Klassiker der Algebra.
 :::
