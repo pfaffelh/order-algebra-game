@@ -25,11 +25,11 @@ authors := []
 %%%
 
 :::en
-*In development.* This game is not finished: levels may still change, and new ones will be added.
+*In development. This game is not finished: levels may still change, and new ones will be added.*
 :::
 
 :::de
-*In Entwicklung.* Dieses Spiel ist noch nicht fertig: Level können sich noch ändern, und neue kommen hinzu.
+*In Entwicklung. Dieses Spiel ist noch nicht fertig: Level können sich noch ändern, und neue kommen hinzu.*
 :::
 
 :::en
