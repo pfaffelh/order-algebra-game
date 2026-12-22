@@ -4283,7 +4283,7 @@
         card.classList.toggle('pg-tip-at-stage', atStage)
         // (without a stage, in the lexicon: right of the map of the worlds, which lies above it; with the
         // browser zoomed the text in the middle slid below the map, the user 2026-12-22)
-        const map = !st && document.querySelector('.pg-has-map'), mr = map?.getBoundingClientRect()
+        const map = st ? null : document.querySelector('.pg-has-map'), mr = map?.getBoundingClientRect()
         const side = map && getComputedStyle(map).position === 'fixed' && mr.width > 0 && mr.right > 0 && mr.right < innerWidth / 2 ? Math.round(mr.right) : 0
         card.style.left = st ? `${Math.max(0, atStage ? st.left : st.left - 8)}px` : side ? `${side}px` : ''
         card.style.right = atStage ? `${Math.max(0, document.documentElement.clientWidth - st.right)}px` : ''
