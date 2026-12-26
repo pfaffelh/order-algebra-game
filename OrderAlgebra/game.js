@@ -2463,7 +2463,7 @@
     { name: 'group', kind: 'tactic', insert: "group", sig: "group", en: "Proves an equation that holds in every group.", de: "Beweist eine Gleichung, die in jeder Gruppe gilt." },
     { name: 'ring', kind: 'tactic', insert: "ring", sig: "ring", en: "Proves an equation that holds in every commutative ring, by computing with +, -, * and powers.", de: "Beweist eine Gleichung, die in jedem kommutativen Ring gilt, durch Rechnen mit +, -, * und Potenzen." },
     { name: 'decide', kind: 'tactic', insert: "decide", sig: "decide", en: "Computes a statement without variables, such as an equation in ZMod 7.", de: "Rechnet eine Aussage ohne Variablen aus, etwa eine Gleichung in ZMod 7." },
-    { name: 'use', kind: 'tactic', insert: "use ", sig: "use a", en: "For a goal ∃ a, P a: use a names the a, and leaves P a.", de: "Für ein Ziel ∃ a, P a: use a nennt das a und lässt P a übrig." },
+    { name: 'use', kind: 'tactic', insert: "use ", sig: "use a", en: "For a goal ∃ a, P a: use a names the a, and leaves P a; what an assumption already says, use closes itself.", de: "Für ein Ziel ∃ a, P a: use a nennt das a und lässt P a übrig; was schon eine Annahme sagt, schließt use selbst." },
     { name: 'Set.mem_inter_iff', kind: 'rule', sig: "x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t", en: "In the intersection: in both.", de: "Im Durchschnitt: in beiden." },
     { name: 'Set.mem_union', kind: 'rule', sig: "x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t", en: "In the union: in one of them.", de: "In der Vereinigung: in einer der beiden." },
     { name: 'Set.mem_compl_iff', kind: 'rule', sig: "x ∈ sᶜ ↔ x ∉ s", en: "In the complement: not in s.", de: "Im Komplement: nicht in s." },

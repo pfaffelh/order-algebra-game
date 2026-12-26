@@ -226,19 +226,19 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 15.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`.
+*Level 15.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. For a goal `∃ t, P t`, `use t` names the `t`.
 :::
 
 :::de
-*Level 15.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`.
+*Level 15.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. Bei einem Ziel `∃ t, P t` nennt `use t` das `t`.
 :::
 
 :::en
-*Level 16.* *Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. For a goal `∃ n, P n`, `use n` names the `n`.
+*Level 16.* *Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
 :::
 
 :::de
-*Level 16.* *Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. Bei einem Ziel `∃ n, P n` nennt `use n` das `n`.
+*Level 16.* *Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
 :::
 
 :::en

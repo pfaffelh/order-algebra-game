@@ -399,13 +399,13 @@ exact h x
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {S : Set (Set α)} {s : Set α} (h : s ∈ S) : s ⊆ ⋃₀ S") (lemma := "Set.subset_sUnion_of_mem") (new := "Set.mem_sUnion") (uses := "Set.mem_sUnion, Set.inter_union_distrib_left, Set.compl_union, not_exists, Or.inl, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {S : Set (Set α)} {s : Set α} (h : s ∈ S) : s ⊆ ⋃₀ S") (lemma := "Set.subset_sUnion_of_mem") (new := "Set.mem_sUnion, use") (uses := "Set.mem_sUnion, Set.inter_union_distrib_left, Set.compl_union, not_exists, Or.inl, exact, intro, rw, use")
 :::en
-*The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`.
+*The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. For a goal `∃ t, P t`, `use t` names the `t`.
 :::
 
 :::de
-*Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`.
+*Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. Bei einem Ziel `∃ t, P t` nennt `use t` das `t`.
 :::
 
 :::solution
@@ -421,15 +421,22 @@ intro x hx
 exact ⟨s, h, hx⟩
 ```
 :::
+:::solution
+```
+intro x hx
+rw [Set.mem_sUnion]
+use s
+```
+:::
 ::::
 
-::::leanonly (proof := ": (⋃ n : ℕ, Set.Icc (0 : ℝ) n) = Set.Ici 0") (new := "use, Set.mem_iUnion, Set.mem_Icc, Set.mem_Ici, exists_nat_ge") (uses := "Set.mem_iUnion, Set.mem_Ici, Set.mem_Icc, exists_nat_ge, Set.subset_sUnion_of_mem, Set.inter_union_distrib_left, Set.mem_sUnion, not_exists, constructor, exact, ext, intro, obtain, rw, use")
+::::leanonly (proof := ": (⋃ n : ℕ, Set.Icc (0 : ℝ) n) = Set.Ici 0") (new := "Set.mem_iUnion, Set.mem_Icc, Set.mem_Ici, exists_nat_ge") (uses := "Set.mem_iUnion, Set.mem_Ici, Set.mem_Icc, exists_nat_ge, Set.subset_sUnion_of_mem, Set.inter_union_distrib_left, Set.mem_sUnion, not_exists, constructor, exact, ext, intro, obtain, rw, use")
 :::en
-*Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. For a goal `∃ n, P n`, `use n` names the `n`.
+*Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
 :::
 
 :::de
-*Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. Bei einem Ziel `∃ n, P n` nennt `use n` das `n`.
+*Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
 :::
 
 :::solution
