@@ -15,16 +15,21 @@ file := "Sets"
 ::::hint (anchor := "intro")
 :::en
 A set `s : Set α` is a predicate on `α`: `x ∈ s` is a proposition. The operations on sets are the logical connectives, one element at a time. Here you prove the rules elementwise; in the worlds *Orders* and *Lattices* they come back as `≤`, `⊓` and `⊔`.
+
+`x ∉ s` is by definition `¬ (x ∈ s)`, that is `x ∈ s → False`: Lean sees no difference. So `intro hx` takes `hx : x ∈ s` from a goal `x ∉ s` and leaves `False`, and `h : x ∉ s` applied to `hx : x ∈ s` gives `h hx : False`.
 :::
 
 :::de
 Eine Menge `s : Set α` ist ein Prädikat auf `α`: `x ∈ s` ist eine Aussage. Die Operationen auf Mengen sind die logischen Junktoren, Element für Element. Hier beweist du die Regeln elementweise; in den Welten *Ordnungen* und *Verbände* kommen sie als `≤`, `⊓` und `⊔` wieder.
+
+`x ∉ s` ist per Definition `¬ (x ∈ s)`, also `x ∈ s → False`: Lean sieht keinen Unterschied. Darum nimmt `intro hx` bei einem Ziel `x ∉ s` die Annahme `hx : x ∈ s` und lässt `False`, und `h : x ∉ s` angewandt auf `hx : x ∈ s` gibt `h hx : False`.
 :::
 
 ```
 s ⊆ t      : ∀ x, x ∈ s → x ∈ t
 x ∈ s ∩ t  : x ∈ s ∧ x ∈ t
 x ∈ s ∪ t  : x ∈ s ∨ x ∈ t
+x ∉ s      : ¬ (x ∈ s)
 x ∈ sᶜ     : x ∉ s
 x ∈ s \ t  : x ∈ s ∧ x ∉ t
 x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
