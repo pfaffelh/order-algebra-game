@@ -71,9 +71,14 @@ rw [← mul_inv_cancel₀ ha]
 rw [mul_comm a a⁻¹, mul_assoc, h, mul_one]
 ```
 :::
+:::solution
+```
+rw [← one_mul a⁻¹, ← h, mul_comm a b, mul_assoc, mul_inv_cancel₀ ha, mul_one]
+```
+:::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (a b : K) (hb : b ≠ 0) : a / b * b = a") (lemma := "div_mul_cancel₀") (new := "div_eq_mul_inv") (uses := "div_eq_mul_inv, mul_assoc, mul_comm, mul_inv_cancel₀, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
+::::leanonly (proof := "{K : Type} [Field K] (a b : K) (hb : b ≠ 0) : a / b * b = a") (lemma := "div_mul_cancel₀") (new := "div_eq_mul_inv") (uses := "div_eq_mul_inv, mul_assoc, mul_comm, mul_inv_cancel₀, mul_one, one_mul, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
 :::en
 *Dividing and multiplying.*
 :::
@@ -87,9 +92,14 @@ rw [mul_comm a a⁻¹, mul_assoc, h, mul_one]
 rw [div_eq_mul_inv, mul_assoc, mul_comm b⁻¹ b, mul_inv_cancel₀ hb, mul_one]
 ```
 :::
+:::solution
+```
+rw [div_eq_mul_inv, mul_comm a, mul_comm, ← mul_assoc, mul_inv_cancel₀ hb, one_mul]
+```
+:::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (a b : K) (h : a * b = 0) : a = 0 ∨ b = 0") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_zero, zero_mul, div_eq_mul_inv, injective_iff_map_eq_one, mul_inv_rev, inv_inv, by_cases, exact, left, right, rw")
+::::leanonly (proof := "{K : Type} [Field K] (a b : K) (h : a * b = 0) : a = 0 ∨ b = 0") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_zero, mul_one, zero_mul, Or.inl, Or.inr, div_eq_mul_inv, injective_iff_map_eq_one, mul_inv_rev, inv_inv, by_cases, exact, have, left, right, rw")
 :::en
 *No zero divisors.* Two cases: `by_cases ha : a = 0`.
 :::
@@ -105,6 +115,25 @@ left
 exact ha
 right
 rw [← one_mul b, ← mul_inv_cancel₀ ha, mul_comm a a⁻¹, mul_assoc, h, mul_zero]
+```
+:::
+:::solution
+```
+by_cases hb : b = 0
+right
+exact hb
+left
+rw [← mul_one a, ← mul_inv_cancel₀ hb, ← mul_assoc, h, zero_mul]
+```
+:::
+:::solution
+```
+by_cases ha : a = 0
+exact Or.inl ha
+have h2 : a⁻¹ * (a * b) = a⁻¹ * 0
+rw [h]
+rw [← mul_assoc, mul_comm a⁻¹ a, mul_inv_cancel₀ ha, one_mul, mul_zero] at h2
+exact Or.inr h2
 ```
 :::
 ::::
@@ -152,7 +181,7 @@ exact map_mul _ a b
 :::
 ::::
 
-::::leanonly (proof := ": (3 : ZMod 7) * 5 = 1") (new := "decide") (uses := "div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, decide")
+::::leanonly (proof := ": (3 : ZMod 7) * 5 = 1") (new := "decide") (uses := "div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, decide, rfl")
 :::en
 *Computing in `ZMod 7`.* `decide` computes it.
 :::
@@ -164,6 +193,11 @@ exact map_mul _ a b
 :::solution
 ```
 decide
+```
+:::
+:::solution
+```
+rfl
 ```
 :::
 ::::
@@ -228,7 +262,7 @@ exact h1
 :::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, div_mul_cancel₀, ne_bot_of_le_ne_bot, apply, by_cases, exact, left, obtain, right, rw")
+::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Or.inl, Or.inr, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, div_mul_cancel₀, ne_bot_of_le_ne_bot, apply, by_cases, exact, have, left, obtain, right, rw")
 :::en
 *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
 
@@ -262,6 +296,18 @@ obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff I).mp h
 apply Ideal.eq_top_of_unit_mem I x x⁻¹ hx
 rw [mul_comm]
 exact mul_inv_cancel₀ hx0
+```
+:::
+:::solution
+```
+by_cases h : I = ⊥
+exact Or.inl h
+right
+obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff I).mp h
+rw [Ideal.eq_top_iff_one]
+have h1 := Ideal.mul_mem_left I x⁻¹ hx
+rw [mul_comm, mul_inv_cancel₀ hx0] at h1
+exact h1
 ```
 :::
 ::::

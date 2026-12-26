@@ -27,7 +27,7 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 ```
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : f 1 = 1") (lemma := "map_one") (new := "map_mul") (uses := "mul_left_cancel, map_mul, mul_one, one_mul, mul_inv_rev, inv_inv, inv_one, inv_eq_of_mul_eq_one_right, apply, rw")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : f 1 = 1") (lemma := "map_one") (new := "map_mul") (uses := "mul_left_cancel, map_mul, mul_one, one_mul, mul_inv_rev, inv_inv, inv_one, inv_eq_of_mul_eq_one_right, apply, exact, have, rw")
 :::en
 *`1` goes to `1`.* Cancel `f 1` in `f 1 * f 1 = f 1 * 1`.
 
@@ -52,9 +52,16 @@ apply mul_left_cancel (a := f 1)
 rw [← map_mul, one_mul, mul_one]
 ```
 :::
+:::solution
+```
+have h : f 1 * f 1 = f 1 * 1
+rw [← map_mul, mul_one, mul_one]
+exact mul_left_cancel h
+```
+:::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a : G) : f a⁻¹ = (f a)⁻¹") (lemma := "map_inv") (new := "symm") (uses := "inv_eq_of_mul_eq_one_right, map_mul, mul_inv_cancel, map_one, mul_inv_rev, inv_inv, inv_one, mul_one, apply, rw, symm")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a : G) : f a⁻¹ = (f a)⁻¹") (lemma := "map_inv") (new := "symm") (uses := "inv_eq_of_mul_eq_one_right, map_mul, mul_inv_cancel, map_one, mul_left_cancel, mul_inv_rev, inv_inv, inv_one, mul_one, apply, rw, symm")
 :::en
 *Inverses go to inverses.* `symm` turns the goal around.
 
@@ -81,6 +88,12 @@ apply inv_eq_of_mul_eq_one_right
 rw [← map_mul]
 rw [mul_inv_cancel]
 rw [map_one]
+```
+:::
+:::solution
+```
+apply mul_left_cancel (a := f a)
+rw [← map_mul, mul_inv_cancel, mul_inv_cancel, map_one]
 ```
 :::
 ::::
@@ -162,7 +175,7 @@ exact h g
 :::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ : G →* H) : φ.comp (MonoidHom.id G) = φ") (lemma := "MonoidHom.comp_id") (new := "MonoidHom.comp_apply, MonoidHom.id_apply") (uses := "MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, map_inv, map_mul, map_one, apply, ext, intro, rw")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ : G →* H) : φ.comp (MonoidHom.id G) = φ") (lemma := "MonoidHom.comp_id") (new := "MonoidHom.comp_apply, MonoidHom.id_apply") (uses := "MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, map_inv, map_mul, map_one, apply, ext, intro, rfl, rw")
 :::en
 *Composing with the identity.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
 
@@ -188,9 +201,15 @@ intro x
 rw [MonoidHom.comp_apply, MonoidHom.id_apply]
 ```
 :::
+:::solution
+```
+ext x
+rfl
+```
+:::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : Function.Injective f ↔ ∀ a, f a = 1 → a = 1") (lemma := "injective_iff_map_eq_one") (new := "") (uses := "map_one, map_mul, map_inv, mul_inv_cancel, inv_inv, inv_eq_of_mul_eq_one_right, MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, apply, constructor, have, intro, rfl, rw")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : Function.Injective f ↔ ∀ a, f a = 1 → a = 1") (lemma := "injective_iff_map_eq_one") (new := "") (uses := "map_one, map_mul, map_inv, mul_inv_cancel, inv_inv, inv_eq_of_mul_eq_one_right, mul_one, inv_mul_cancel, mul_assoc, one_mul, MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, apply, constructor, exact, have, intro, rfl, rw")
 :::en
 *Boss: injective exactly when the kernel is trivial.* For the way back: `f (a * b⁻¹) = 1`.
 
@@ -227,6 +246,19 @@ have h3 := h (a * b⁻¹)
 rw [map_mul, map_inv, hab, mul_inv_cancel] at h3
 have h4 := h3 rfl
 rw [← inv_inv a, inv_eq_of_mul_eq_one_right h4, inv_inv]
+```
+:::
+:::solution
+```
+constructor
+intro hf a ha
+rw [← map_one f] at ha
+exact hf ha
+intro h a b hab
+have h2 : f (a * b⁻¹) = 1
+rw [map_mul, map_inv, hab, mul_inv_cancel]
+have h3 := h (a * b⁻¹) h2
+rw [← mul_one a, ← inv_mul_cancel b, ← mul_assoc, h3, one_mul]
 ```
 :::
 ::::

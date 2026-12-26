@@ -75,6 +75,11 @@ rw [← h2]
 rw [← mul_assoc, h1, one_mul]
 ```
 :::
+:::solution
+```
+rw [← one_mul c, ← h1, mul_assoc, h2, mul_one]
+```
+:::
 ::::
 
 ::::leanonly (proof := "{G : Type} [Group G] {a b : G} (h : a * b = 1) : a⁻¹ = b") (lemma := "inv_eq_of_mul_eq_one_right") (new := "") (uses := "mul_one, inv_mul_cancel_left, mul_assoc, inv_mul_cancel, one_mul, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, rw")
@@ -102,9 +107,14 @@ rw [← h]
 rw [← mul_assoc, inv_mul_cancel, one_mul]
 ```
 :::
+:::solution
+```
+rw [← one_mul b, ← inv_mul_cancel a, mul_assoc, h, mul_one]
+```
+:::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] : (1 : G)⁻¹ = 1") (lemma := "inv_one") (new := "") (uses := "inv_eq_of_mul_eq_one_right, one_mul, mul_one, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, rw")
+::::leanonly (proof := "{G : Type} [Group G] : (1 : G)⁻¹ = 1") (lemma := "inv_one") (new := "") (uses := "inv_eq_of_mul_eq_one_right, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, rw")
 :::en
 *The inverse of `1`.*
 
@@ -129,9 +139,14 @@ apply inv_eq_of_mul_eq_one_right
 rw [mul_one]
 ```
 :::
+:::solution
+```
+rw [← mul_one (1 : G)⁻¹, inv_mul_cancel]
+```
+:::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a : G) : a⁻¹⁻¹ = a") (lemma := "inv_inv") (new := "") (uses := "inv_eq_of_mul_eq_one_right, inv_mul_cancel, bad_mul, mul_inv_cancel, mul_one, mul_eq_of_eq_inv_mul, apply, rw")
+::::leanonly (proof := "{G : Type} [Group G] (a : G) : a⁻¹⁻¹ = a") (lemma := "inv_inv") (new := "") (uses := "inv_eq_of_mul_eq_one_right, inv_mul_cancel, mul_one, mul_assoc, one_mul, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, exact, rw")
 :::en
 *Twice inverted.*
 
@@ -150,9 +165,20 @@ apply inv_eq_of_mul_eq_one_right
 rw [inv_mul_cancel]
 ```
 :::
+:::solution
+```
+apply inv_eq_of_mul_eq_one_right
+exact inv_mul_cancel a
+```
+:::
+:::solution
+```
+rw [← mul_one a⁻¹⁻¹, ← inv_mul_cancel a, ← mul_assoc, inv_mul_cancel, one_mul]
+```
+:::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹") (lemma := "mul_inv_rev") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, bad_mul, mul_one, mul_eq_of_eq_inv_mul, inv_mul_cancel, apply, rw")
+::::leanonly (proof := "{G : Type} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹") (lemma := "mul_inv_rev") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, one_mul, apply, rw")
 :::en
 *The inverse of a product.* The order turns around.
 
@@ -179,9 +205,15 @@ rw [mul_inv_cancel_left]
 rw [mul_inv_cancel]
 ```
 :::
+:::solution
+```
+apply inv_eq_of_mul_eq_one_right
+rw [← mul_assoc, mul_assoc a, mul_inv_cancel, mul_one, mul_inv_cancel]
+```
+:::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_inv_cancel_left, bad_mul, mul_inv_cancel, mul_one, have, intro, rw")
+::::leanonly (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_one, mul_assoc, one_mul, mul_inv_cancel_left, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, have, intro, rw")
 :::en
 *Boss: every element its own inverse.* Then the group is commutative.
 
@@ -207,6 +239,12 @@ have ha := inv_eq_of_mul_eq_one_right (hsq a)
 have hb := inv_eq_of_mul_eq_one_right (hsq b)
 have hab := inv_eq_of_mul_eq_one_right (hsq (a * b))
 rw [← hab, mul_inv_rev, ha, hb]
+```
+:::
+:::solution
+```
+intro a b
+rw [← mul_one (a * b), ← hsq (b * a), ← mul_assoc (a * b), mul_assoc a b, ← mul_assoc b b a, hsq b, one_mul, hsq a, one_mul]
 ```
 :::
 ::::

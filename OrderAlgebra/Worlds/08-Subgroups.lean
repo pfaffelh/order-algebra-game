@@ -203,7 +203,7 @@ rw [map_mul, ha, hb, mul_one]
 :::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1") (lemma := "ker_inv_mem") (new := "") (uses := "map_inv, inv_one, injective_iff_map_eq_one, MonoidHom.comp_apply, map_mul, mul_one, rw")
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1") (lemma := "ker_inv_mem") (new := "") (uses := "map_inv, inv_one, injective_iff_map_eq_one, MonoidHom.comp_apply, map_mul, mul_one, exact, have, rw")
 :::en
 *The kernel, closed under inverses.*
 
@@ -219,6 +219,19 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::solution
 ```
 rw [map_inv, ha, inv_one]
+```
+:::
+:::solution
+```
+rw [map_inv, ha]
+exact inv_one
+```
+:::
+:::solution
+```
+have h := map_inv f a
+rw [ha, inv_one] at h
+exact h
 ```
 :::
 ::::
@@ -272,9 +285,15 @@ apply h
 exact hx
 ```
 :::
+:::solution
+```
+intro x hx
+exact h hx
+```
+:::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rfl, rw")
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rfl, rw, use")
 :::en
 *Image and preimage of subgroups.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
 :::
@@ -311,6 +330,21 @@ exact h (Subgroup.mem_map.mpr ⟨x, hx, rfl⟩)
 intro h y hy
 obtain ⟨x, hx, rfl⟩ := Subgroup.mem_map.mp hy
 exact h hx
+```
+:::
+:::solution
+```
+rw [gc_def]
+intro H K
+constructor
+intro h x hx
+apply h
+use x
+exact ⟨hx, rfl⟩
+intro h y hy
+obtain ⟨x, hx, rfl⟩ := hy
+apply h
+exact hx
 ```
 :::
 ::::
@@ -377,7 +411,7 @@ exact h ⟨a, ha, haK⟩
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.mul_mem_cancel_left, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
 :::en
 *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
 
@@ -407,6 +441,42 @@ apply haK
 have h3 := mul_mem hab (inv_mem hb)
 rw [mul_assoc, mul_inv_cancel, mul_one] at h3
 exact h3
+```
+:::
+:::solution
+```
+by_cases hHK : H ≤ K
+exact Or.inl hHK
+right
+obtain ⟨a, haH, haK⟩ := exists_of_not_le hHK
+intro b hb
+obtain hab | hab := h a b (Or.inl haH) (Or.inr hb)
+rw [Subgroup.mul_mem_cancel_left H haH] at hab
+exact hab
+exfalso
+apply haK
+have h3 := mul_mem hab (inv_mem hb)
+rw [mul_assoc, mul_inv_cancel, mul_one] at h3
+exact h3
+```
+:::
+:::solution
+```
+by_cases hKH : K ≤ H
+right
+exact hKH
+left
+obtain ⟨a, haK, haH⟩ := exists_of_not_le hKH
+intro b hb
+obtain hab | hab := h b a (Or.inl hb) (Or.inr haK)
+exfalso
+apply haH
+have h3 := mul_mem (inv_mem hb) hab
+rw [inv_mul_cancel_left] at h3
+exact h3
+have h2 := mul_mem hab (inv_mem haK)
+rw [mul_assoc, mul_inv_cancel, mul_one] at h2
+exact h2
 ```
 :::
 ::::

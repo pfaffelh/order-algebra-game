@@ -154,7 +154,7 @@ exact GaloisConnection.le_u_l gc (u (l a))
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [Lattice α] [Lattice β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (a b : α) : l (a ⊔ b) = l a ⊔ l b") (lemma := "GaloisConnection.l_sup") (new := "") (uses := "eq_of_forall_ge_iff, gc_def, sup_le_iff, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, intro, rw")
+::::leanonly (proof := "{α β : Type} [Lattice α] [Lattice β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (a b : α) : l (a ⊔ b) = l a ⊔ l b") (lemma := "GaloisConnection.l_sup") (new := "") (uses := "eq_of_forall_ge_iff, gc_def, sup_le_iff, le_antisymm, sup_le, le_sup_left, le_sup_right, GaloisConnection.monotone_l, le_inf, GaloisConnection.monotone_u, GaloisConnection.l_u_le, GaloisConnection.le_u_l, OrderHom.monotone, le_bot_iff, apply, exact, intro, rw")
 :::en
 *Boss 1: `l` keeps suprema.* Both sides have the same upper bounds: `eq_of_forall_ge_iff` from *Orders* and `sup_le_iff` from *Lattices*.
 :::
@@ -179,9 +179,24 @@ rw [gc_def] at gc
 rw [gc, sup_le_iff, sup_le_iff, gc, gc]
 ```
 :::
+:::solution
+```
+apply le_antisymm
+rw [gc_def] at gc
+rw [gc]
+apply sup_le
+rw [← gc]
+exact le_sup_left
+rw [← gc]
+exact le_sup_right
+apply sup_le
+exact GaloisConnection.monotone_l gc le_sup_left
+exact GaloisConnection.monotone_l gc le_sup_right
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) : GaloisConnection (Set.image f) (Set.preimage f)") (lemma := "Set.image_preimage") (new := "") (uses := "gc_def, Set.mem_preimage, Set.mem_image, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, constructor, exact, intro, obtain, rfl, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) : GaloisConnection (Set.image f) (Set.preimage f)") (lemma := "Set.image_preimage") (new := "") (uses := "gc_def, Set.mem_preimage, Set.mem_image, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, constructor, exact, intro, obtain, rfl, rw, use")
 :::en
 *Image and preimage.* `f '' s ⊆ t` exactly when `s ⊆ f ⁻¹' t`; on sets `≤` is `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
 :::
@@ -218,9 +233,23 @@ obtain ⟨x, hx, rfl⟩ := hy
 exact h hx
 ```
 :::
+:::solution
+```
+rw [gc_def]
+intro s t
+constructor
+intro h x hx
+apply h
+use x
+intro h y hy
+obtain ⟨x, hx, rfl⟩ := hy
+apply h
+exact hx
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⊆ U") (new := "") (uses := "GaloisConnection.l_u_le, Set.image_preimage, GaloisConnection.le_u_l, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⊆ U") (new := "") (uses := "GaloisConnection.l_u_le, Set.image_preimage, Set.image_preimage_eq_inter_range, Set.inter_subset_left, GaloisConnection.le_u_l, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact, intro, obtain, rfl, rw")
 :::en
 *The Galois connection at work (1).* What you proved by hand in *Functions* follows from `GaloisConnection.l_u_le`.
 :::
@@ -234,9 +263,22 @@ exact h hx
 exact GaloisConnection.l_u_le Set.image_preimage U
 ```
 :::
+:::solution
+```
+intro y hy
+obtain ⟨x, hx, rfl⟩ := hy
+exact hx
+```
+:::
+:::solution
+```
+rw [Set.image_preimage_eq_inter_range]
+exact Set.inter_subset_left
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s)") (new := "") (uses := "GaloisConnection.le_u_l, Set.image_preimage, GaloisConnection.l_u_le, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact")
+::::leanonly (proof := "{α β : Type} (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s)") (new := "") (uses := "GaloisConnection.le_u_l, Set.image_preimage, Set.mem_preimage, Set.mem_image, GaloisConnection.l_u_le, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.image_preimage_eq_inter_range, exact, intro, rfl, rw, use")
 :::en
 *The Galois connection at work (2).*
 :::
@@ -250,9 +292,22 @@ exact GaloisConnection.l_u_le Set.image_preimage U
 exact GaloisConnection.le_u_l Set.image_preimage s
 ```
 :::
+:::solution
+```
+intro x hx
+exact ⟨x, hx, rfl⟩
+```
+:::
+:::solution
+```
+intro x hx
+rw [Set.mem_preimage, Set.mem_image]
+use x
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro")
+::::leanonly (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Function.injective_def, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro, rw")
 :::en
 *An injective image.* From *Functions*: the preimage undoes the image, `Set.preimage_image_eq s hf`, and a left inverse makes a function injective, `Function.LeftInverse.injective`.
 
@@ -275,6 +330,13 @@ exact Function.LeftInverse.injective (fun s ↦ Set.preimage_image_eq s hf)
 apply Function.LeftInverse.injective
 intro s
 exact Set.preimage_image_eq s hf
+```
+:::
+:::solution
+```
+rw [Function.injective_def]
+intro s t h
+rw [← Set.preimage_image_eq s hf, ← Set.preimage_image_eq t hf, h]
 ```
 :::
 ::::

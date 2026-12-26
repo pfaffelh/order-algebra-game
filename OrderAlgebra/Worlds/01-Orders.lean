@@ -55,9 +55,14 @@ apply le_trans hbc
 exact hcd
 ```
 :::
+:::solution
+```
+exact le_trans (le_trans hab hbc) hcd
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ t) (h2 : t ⊆ u) : s ⊆ u") (new := "") (uses := "le_trans, exact")
+::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ t) (h2 : t ⊆ u) : s ⊆ u") (new := "") (uses := "le_trans, Set.Subset.trans, exact, intro")
 :::en
 *Sets again.* On sets, `⊆` is the order `≤`: Lean reads `s ⊆ t` as `s ≤ t`.
 :::
@@ -71,9 +76,20 @@ exact hcd
 exact le_trans h1 h2
 ```
 :::
+:::solution
+```
+exact Set.Subset.trans h1 h2
+```
+:::
+:::solution
+```
+intro x hx
+exact h2 (h1 hx)
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} [PartialOrder α] {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) (hca : c ≤ a) : a = b") (new := "le_antisymm") (uses := "le_antisymm, le_trans, apply, exact")
+::::leanonly (proof := "{α : Type} [PartialOrder α] {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) (hca : c ≤ a) : a = b") (new := "le_antisymm") (uses := "le_antisymm, le_trans, Set.Subset.trans, apply, exact")
 :::en
 *In a circle.* An equation from two inequalities: `le_antisymm`.
 
@@ -100,7 +116,7 @@ exact le_antisymm hab (le_trans hbc hca)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [PartialOrder α] {a b : α} (h : ∀ c, a ≤ c ↔ b ≤ c) : a = b") (lemma := "eq_of_forall_ge_iff") (new := "le_refl") (uses := "le_antisymm, le_refl, le_trans, apply, exact, rw")
+::::leanonly (proof := "{α : Type} [PartialOrder α] {a b : α} (h : ∀ c, a ≤ c ↔ b ≤ c) : a = b") (lemma := "eq_of_forall_ge_iff") (new := "le_refl") (uses := "le_antisymm, le_refl, le_trans, Set.Subset.trans, apply, exact, have, rw")
 :::en
 *Same upper bounds, same element.* Choose `c` well. You will need this lemma for the Galois connections.
 
@@ -127,6 +143,13 @@ exact (h b).mpr (le_refl b)
 exact (h a).mp (le_refl a)
 ```
 :::
+:::solution
+```
+have h1 := (h b).mpr (le_refl b)
+have h2 := (h a).mp (le_refl a)
+exact le_antisymm h1 h2
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} [PartialOrder α] : Monotone (id : α → α)") (lemma := "monotone_id") (new := "") (uses := "eq_of_forall_ge_iff, le_refl, le_antisymm, le_trans, exact, intro")
@@ -146,7 +169,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [PartialOrder α] [PartialOrder β] (c : β) : Monotone (fun _ : α ↦ c)") (lemma := "monotone_const") (new := "") (uses := "le_refl, le_antisymm, le_trans, monotone_id, eq_of_forall_ge_iff, exact, intro")
+::::leanonly (proof := "{α β : Type} [PartialOrder α] [PartialOrder β] (c : β) : Monotone (fun _ : α ↦ c)") (lemma := "monotone_const") (new := "") (uses := "le_refl, le_antisymm, le_trans, monotone_id, eq_of_forall_ge_iff, exact, intro, rfl")
 :::en
 *A constant is monotone.*
 :::
@@ -159,6 +182,12 @@ exact h
 ```
 intro a b h
 exact le_refl c
+```
+:::
+:::solution
+```
+intro a b h
+rfl
 ```
 :::
 ::::
@@ -205,6 +234,12 @@ Quelle: Welt *Funktionen*.
 ```
 intro U V h
 exact Set.preimage_mono h
+```
+:::
+:::solution
+```
+intro U V h x hx
+exact h hx
 ```
 :::
 ::::
@@ -255,6 +290,12 @@ intro s t h
 exact Set.compl_subset_compl.mpr h
 ```
 :::
+:::solution
+```
+intro s t h x hx hxs
+exact hx (h hxs)
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α β γ : Type} [PartialOrder α] [PartialOrder β] [PartialOrder γ] {g : β → γ} {f : α → β} (hg : Antitone g) (hf : Antitone f) : Monotone (g ∘ f)") (lemma := "Antitone.comp") (new := "") (uses := "compl_antitone, Monotone.comp, Set.compl_subset_compl, Nat.mul_le_mul_left, apply, exact, intro")
@@ -286,7 +327,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{X : Type} : Monotone (fun s : Set X ↦ sᶜᶜ)") (new := "") (uses := "Antitone.comp, compl_antitone, Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, apply, exact")
+::::leanonly (proof := "{X : Type} : Monotone (fun s : Set X ↦ sᶜᶜ)") (new := "") (uses := "Antitone.comp, compl_antitone, compl_compl, Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, apply, exact, intro, rw")
 :::en
 *Boss: the double complement.* Without looking at elements: from the last two levels.
 :::
@@ -305,6 +346,13 @@ exact Antitone.comp (compl_antitone (Set X)) (compl_antitone (Set X))
 apply Antitone.comp
 exact compl_antitone (Set X)
 exact compl_antitone (Set X)
+```
+:::
+:::solution
+```
+intro s t h
+rw [compl_compl, compl_compl]
+exact h
 ```
 :::
 ::::

@@ -80,7 +80,7 @@ exact ha
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (S : Set (Set α)) (s : Set α) (h : s ∈ S) : s ⊆ ⋃₀ S") (new := "") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, exact")
+::::leanonly (proof := "{α : Type} (S : Set (Set α)) (s : Set α) (h : s ∈ S) : s ⊆ ⋃₀ S") (new := "") (uses := "le_sSup, Set.subset_sUnion_of_mem, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, exact, intro")
 :::en
 *Sets again.* The sets of `α` form a complete lattice: `sSup S` is the union `⋃₀ S`.
 
@@ -96,6 +96,17 @@ Quelle: Welt *Mengen*.
 :::solution
 ```
 exact le_sSup h
+```
+:::
+:::solution
+```
+exact Set.subset_sUnion_of_mem h
+```
+:::
+:::solution
+```
+intro x hx
+exact ⟨s, h, hx⟩
 ```
 :::
 ::::
@@ -195,7 +206,7 @@ exact bot_le
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} : ⋃₀ (∅ : Set (Set α)) = ∅") (new := "") (uses := "sSup_empty, sSup_le, sSup_le_sSup, le_sSup, sup_inf_self, exact")
+::::leanonly (proof := "{α : Type} : ⋃₀ (∅ : Set (Set α)) = ∅") (new := "") (uses := "sSup_empty, le_antisymm, sSup_le, Set.notMem_empty, bot_le, Set.mem_sUnion, le_sSup, le_top, sSup_le_sSup, le_bot_iff, sup_inf_self, inf_sup_self, apply, constructor, exact, exfalso, ext, intro, obtain, rw")
 :::en
 *The union of no sets.* `⊥` for sets is `∅`.
 
@@ -211,6 +222,30 @@ Quelle: Welt *Mengen*.
 :::solution
 ```
 exact sSup_empty
+```
+:::
+:::solution
+```
+apply le_antisymm
+apply sSup_le
+intro s hs
+exfalso
+exact Set.notMem_empty s hs
+exact bot_le
+```
+:::
+:::solution
+```
+ext x
+rw [Set.mem_sUnion]
+constructor
+intro h
+obtain ⟨t, ht, hx⟩ := h
+exfalso
+exact Set.notMem_empty t ht
+intro h
+exfalso
+exact Set.notMem_empty x h
 ```
 :::
 ::::
@@ -288,7 +323,7 @@ rw [h]
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, le_top, OrderHom.le_lfp, lfp_def, OrderHom.lfp_le_fixed, Antitone.comp, apply, exact, rw")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, OrderHom.lfp_le_fixed, le_top, OrderHom.le_lfp, lfp_def, Antitone.comp, Nat.mul_le_mul_left, apply, exact, rfl, rw")
 :::en
 *The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
 :::
@@ -312,9 +347,16 @@ exact bot_le
 exact bot_le
 ```
 :::
+:::solution
+```
+rw [← le_bot_iff]
+apply OrderHom.lfp_le_fixed
+rfl
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_succ_apply', OrderHom.monotone") (uses := "le_refl, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_bot_iff, le_top, Antitone.comp, le_antisymm, apply, exact, induction', rw")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_succ_apply', OrderHom.monotone") (uses := "le_refl, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_bot_iff, le_top, Antitone.comp, Nat.mul_le_mul_left, apply, exact, induction', rw")
 :::en
 *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 :::
@@ -342,7 +384,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, le_refl, apply, exact, have, intro")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, Nat.mul_le_mul_left, apply, exact, have, intro")
 :::en
 *Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
 :::
@@ -361,6 +403,21 @@ apply le_antisymm
 exact h
 apply OrderHom.lfp_le
 exact OrderHom.monotone f h
+```
+:::
+:::solution
+```
+apply le_antisymm
+apply OrderHom.le_lfp
+intro b hb
+apply le_trans (OrderHom.monotone f (OrderHom.lfp_le f hb))
+exact hb
+apply OrderHom.lfp_le
+apply OrderHom.monotone f
+apply OrderHom.le_lfp
+intro b hb
+apply le_trans (OrderHom.monotone f (OrderHom.lfp_le f hb))
+exact hb
 ```
 :::
 ::::

@@ -346,11 +346,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 9.* *Injective.* `Function.Injective f` means `∀ a b, f a = f b → a = b`; `intro a b h` takes `a`, `b` and the equation.
+*Level 9.* *Injective.* `Function.Injective f` means `∀ a b, f a = f b → a = b`; `intro a b h` takes `a`, `b` and the equation. `rw [Function.injective_def] at hf` writes the definition out.
 :::
 
 :::de
-*Level 9.* *Injektiv.* `Function.Injective f` heißt `∀ a b, f a = f b → a = b`; `intro a b h` nimmt `a`, `b` und die Gleichung.
+*Level 9.* *Injektiv.* `Function.Injective f` heißt `∀ a b, f a = f b → a = b`; `intro a b h` nimmt `a`, `b` und die Gleichung. `rw [Function.injective_def] at hf` schreibt die Definition aus.
 :::
 
 :::en

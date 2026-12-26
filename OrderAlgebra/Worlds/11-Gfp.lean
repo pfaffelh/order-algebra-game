@@ -101,6 +101,21 @@ exact OrderHom.monotone f h
 exact h
 ```
 :::
+:::solution
+```
+apply le_antisymm
+apply OrderHom.le_gfp
+apply OrderHom.monotone f
+apply OrderHom.gfp_le
+intro b hb
+apply le_trans hb
+exact OrderHom.monotone f (OrderHom.le_gfp f hb)
+apply OrderHom.gfp_le
+intro b hb
+apply le_trans hb
+exact OrderHom.monotone f (OrderHom.le_gfp f hb)
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] : gfp (OrderHom.id : α →o α) = ⊤") (new := "top_le_iff") (uses := "top_le_iff, OrderHom.le_gfp, le_refl, le_antisymm, le_top, bot_le, OrderHom.gfp_le, gfp_def, Nat.le_div_iff_mul_le, OrderHom.monotone, apply, exact, rw")
@@ -129,7 +144,7 @@ exact le_top
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : lfp f ≤ gfp f") (lemma := "OrderHom.lfp_le_gfp") (new := "") (uses := "OrderHom.lfp_le_fixed, OrderHom.map_gfp, OrderHom.gfp_le, gfp_def, OrderHom.le_gfp, OrderHom.map_lfp, apply, exact")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : lfp f ≤ gfp f") (lemma := "OrderHom.lfp_le_gfp") (new := "") (uses := "OrderHom.lfp_le_fixed, OrderHom.map_gfp, OrderHom.lfp_le, OrderHom.gfp_le, gfp_def, OrderHom.le_gfp, OrderHom.map_lfp, apply, exact, rw")
 :::en
 *Least below greatest.*
 :::
@@ -147,6 +162,12 @@ exact OrderHom.lfp_le_fixed f (OrderHom.map_gfp f)
 ```
 apply OrderHom.lfp_le_fixed
 exact OrderHom.map_gfp f
+```
+:::
+:::solution
+```
+apply OrderHom.lfp_le
+rw [OrderHom.map_gfp]
 ```
 :::
 ::::
@@ -170,6 +191,11 @@ exact OrderHom.map_lfp f
 ```
 use gfp f
 exact OrderHom.map_gfp f
+```
+:::
+:::solution
+```
+exact ⟨lfp f, OrderHom.map_lfp f⟩
 ```
 :::
 ::::

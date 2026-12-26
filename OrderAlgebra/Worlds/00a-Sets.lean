@@ -119,6 +119,13 @@ left
 exact hx
 ```
 :::
+:::solution
+```
+intro x hx
+left
+exact hx
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : u ⊆ s) (h2 : u ⊆ t) : u ⊆ s ∩ t") (lemma := "Set.subset_inter") (new := "constructor") (uses := "Set.mem_inter_iff, Set.subset_union_left, Set.inter_subset_left, Set.mem_union, Set.Subset.trans, constructor, exact, intro, rw")
@@ -145,9 +152,17 @@ intro x hx
 exact ⟨h1 hx, h2 hx⟩
 ```
 :::
+:::solution
+```
+intro x hx
+constructor
+exact h1 hx
+exact h2 hx
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ u) (h2 : t ⊆ u) : s ∪ t ⊆ u") (lemma := "Set.union_subset") (new := "obtain") (uses := "Set.mem_union, Set.subset_inter, Set.subset_union_left, Set.mem_inter_iff, Set.inter_subset_left, exact, intro, obtain, rw")
+::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ u) (h2 : t ⊆ u) : s ∪ t ⊆ u") (lemma := "Set.union_subset") (new := "obtain") (uses := "Set.mem_union, Set.subset_inter, Set.subset_union_left, Set.mem_inter_iff, Set.inter_subset_left, apply, exact, intro, obtain, rw")
 :::en
 *Out of the union.* An assumption `h : A ∨ B` gives two cases: `obtain h | h := h`.
 :::
@@ -173,9 +188,19 @@ exact h1 h
 exact h2 h
 ```
 :::
+:::solution
+```
+intro x hx
+obtain h | h := hx
+apply h1
+exact h
+apply h2
+exact h
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ s") (lemma := "Set.sdiff_subset") (new := "Set.mem_sdiff") (uses := "Set.mem_sdiff, Set.union_subset, Set.subset_inter, Set.mem_union, Set.subset_union_left, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ s") (lemma := "Set.sdiff_subset") (new := "Set.mem_sdiff") (uses := "Set.mem_sdiff, Set.union_subset, Set.subset_inter, Set.mem_union, Set.subset_union_left, exact, intro, obtain, rw")
 :::en
 *Difference.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
 :::
@@ -197,9 +222,16 @@ intro x hx
 exact hx.1
 ```
 :::
+:::solution
+```
+intro x hx
+obtain ⟨h1, h2⟩ := hx
+exact h1
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ tᶜ") (new := "Set.mem_compl_iff") (uses := "Set.mem_sdiff, Set.mem_compl_iff, Set.sdiff_subset, Set.union_subset, Set.subset_inter, Set.mem_union, exact, intro, rw")
+::::leanonly (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ tᶜ") (new := "Set.mem_compl_iff") (uses := "Set.mem_sdiff, Set.mem_compl_iff, Set.sdiff_subset, Set.union_subset, Set.subset_inter, Set.mem_union, exact, intro, obtain, rw")
 :::en
 *Complement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
 :::
@@ -220,6 +252,13 @@ exact hx.2
 ```
 intro x hx
 exact hx.2
+```
+:::
+:::solution
+```
+intro x hx
+obtain ⟨h1, h2⟩ := hx
+exact h2
 ```
 :::
 ::::
@@ -249,9 +288,25 @@ intro hx
 exact h2 hx
 ```
 :::
+:::solution
+```
+constructor
+intro h
+constructor
+rw [h]
+rw [h]
+intro h
+ext x
+constructor
+intro hx
+exact h.1 hx
+intro hx
+exact h.2 hx
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} (s : Set α) : sᶜᶜ = s") (lemma := "compl_compl") (new := "not_not") (uses := "Set.mem_compl_iff, not_not, Set.Subset.antisymm_iff, Set.sdiff_subset, Set.mem_sdiff, Set.union_subset, ext, rw")
+::::leanonly (proof := "{α : Type} (s : Set α) : sᶜᶜ = s") (lemma := "compl_compl") (new := "not_not") (uses := "Set.mem_compl_iff, not_not, Set.Subset.antisymm_iff, Set.sdiff_subset, Set.mem_sdiff, Set.union_subset, exact, ext, rw")
 :::en
 *Twice the complement.* `not_not : ¬¬a ↔ a`. Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
 :::
@@ -266,9 +321,22 @@ ext x
 rw [Set.mem_compl_iff, Set.mem_compl_iff, not_not]
 ```
 :::
+:::solution
+```
+ext x
+rw [Set.mem_compl_iff, Set.mem_compl_iff]
+exact not_not
+```
+:::
+:::solution
+```
+ext x
+exact not_not
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} (s : Set α) : s = ∅ ↔ s ⊆ ∅") (new := "exfalso, Set.notMem_empty") (uses := "Set.notMem_empty, compl_compl, Set.Subset.antisymm_iff, not_not, Set.mem_compl_iff, constructor, exact, exfalso, ext, intro, rw")
+::::leanonly (proof := "{α : Type} (s : Set α) : s = ∅ ↔ s ⊆ ∅") (new := "exfalso, Set.notMem_empty") (uses := "Set.notMem_empty, Set.Subset.antisymm_iff, compl_compl, not_not, Set.mem_compl_iff, Set.mem_sdiff, constructor, exact, exfalso, ext, intro, rw")
 :::en
 *Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
 :::
@@ -292,9 +360,23 @@ exfalso
 exact Set.notMem_empty x hx
 ```
 :::
+:::solution
+```
+constructor
+intro h
+rw [h]
+intro h
+rw [Set.Subset.antisymm_iff]
+constructor
+exact h
+intro x hx
+exfalso
+exact Set.notMem_empty x hx
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ") (lemma := "Set.compl_union") (new := "not_or") (uses := "Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union, not_or, compl_compl, Set.Subset.antisymm_iff, Set.notMem_empty, not_not, ext, rw")
+::::leanonly (proof := "{α : Type} (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ") (lemma := "Set.compl_union") (new := "not_or") (uses := "Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union, not_or, compl_compl, Set.Subset.antisymm_iff, Set.notMem_empty, not_not, exact, ext, rw")
 :::en
 *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
 :::
@@ -307,6 +389,19 @@ exact Set.notMem_empty x hx
 ```
 ext x
 rw [Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_compl_iff, Set.mem_union, not_or]
+```
+:::
+:::solution
+```
+ext x
+rw [Set.mem_compl_iff, Set.mem_union]
+exact not_or
+```
+:::
+:::solution
+```
+ext x
+exact not_or
 ```
 :::
 ::::
@@ -359,6 +454,20 @@ right
 exact hu
 ```
 :::
+:::solution
+```
+ext x
+constructor
+intro h
+obtain ⟨hs, ht | hu⟩ := h
+exact Or.inl ⟨hs, ht⟩
+exact Or.inr ⟨hs, hu⟩
+intro h
+obtain h | h := h
+exact ⟨h.1, Or.inl h.2⟩
+exact ⟨h.1, Or.inr h.2⟩
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α : Type} (s : Set α) : (∀ x, x ∈ s) ↔ ¬∃ x, x ∈ sᶜ") (new := "have, not_exists") (uses := "Set.mem_compl_iff, not_exists, not_not, compl_compl, Set.inter_union_distrib_left, Set.compl_union, Or.inl, Or.inr, constructor, exact, have, intro, obtain, rw")
@@ -395,6 +504,20 @@ intro h x
 rw [not_exists] at h
 rw [← compl_compl s, Set.mem_compl_iff]
 exact h x
+```
+:::
+:::solution
+```
+constructor
+intro h
+rw [not_exists]
+intro x hx
+exact hx (h x)
+intro h x
+rw [not_exists] at h
+have hx := h x
+rw [Set.mem_compl_iff, not_not] at hx
+exact hx
 ```
 :::
 ::::

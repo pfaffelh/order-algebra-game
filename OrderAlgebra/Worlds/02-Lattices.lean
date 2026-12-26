@@ -111,7 +111,7 @@ exact le_inf inf_le_right inf_le_left
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (s t : Set α) : s ∩ t ⊆ s") (new := "") (uses := "inf_le_left, inf_le_right, le_inf, inf_comm, sup_comm, le_sup_right, exact")
+::::leanonly (proof := "{α : Type} (s t : Set α) : s ∩ t ⊆ s") (new := "") (uses := "inf_le_left, Set.inter_subset_left, inf_le_right, le_inf, inf_comm, sup_comm, le_sup_right, exact, intro")
 :::en
 *Sets again.* On sets, `∩` is the infimum `⊓` and `∪` the supremum `⊔`.
 :::
@@ -123,6 +123,17 @@ exact le_inf inf_le_right inf_le_left
 :::solution
 ```
 exact inf_le_left
+```
+:::
+:::solution
+```
+exact Set.inter_subset_left
+```
+:::
+:::solution
+```
+intro x hx
+exact hx.1
 ```
 :::
 ::::
@@ -190,7 +201,7 @@ exact sup_le h.1 h.2
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c)") (lemma := "sup_assoc") (new := "") (uses := "le_antisymm, sup_le_iff, le_sup_left, le_trans, le_sup_right, sup_le, sup_comm, sup_idem, Antitone.comp, apply, constructor, exact, rw")
+::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c)") (lemma := "sup_assoc") (new := "") (uses := "le_antisymm, sup_le_iff, le_sup_left, le_trans, le_sup_right, sup_le, eq_of_forall_ge_iff, le_inf, inf_le_left, inf_le_right, inf_comm, sup_comm, apply, constructor, exact, intro, rw")
 :::en
 *Associative.* `sup_le_iff` takes a supremum on the left apart.
 
@@ -220,9 +231,36 @@ exact le_trans le_sup_right le_sup_left
 exact le_sup_right
 ```
 :::
+:::solution
+```
+apply le_antisymm
+apply sup_le
+apply sup_le
+exact le_sup_left
+exact le_trans le_sup_left le_sup_right
+exact le_trans le_sup_right le_sup_right
+apply sup_le
+exact le_trans le_sup_left le_sup_left
+apply sup_le
+exact le_trans le_sup_right le_sup_left
+exact le_sup_right
+```
+:::
+:::solution
+```
+apply eq_of_forall_ge_iff
+intro d
+rw [sup_le_iff, sup_le_iff, sup_le_iff, sup_le_iff]
+constructor
+intro h
+exact ⟨h.1.1, h.1.2, h.2⟩
+intro h
+exact ⟨⟨h.1, h.2.1⟩, h.2.2⟩
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] {a b : α} : a ⊓ (a ⊔ b) = a") (lemma := "inf_sup_self") (new := "") (uses := "le_antisymm, inf_le_left, le_inf, le_refl, le_sup_left, inf_le_right, sup_le, le_sup_right, sup_le_iff, sup_idem, sup_comm, Antitone.comp, apply, exact")
+::::leanonly (proof := "{α : Type} [Lattice α] {a b : α} : a ⊓ (a ⊔ b) = a") (lemma := "inf_sup_self") (new := "") (uses := "le_antisymm, inf_le_left, le_inf, le_refl, le_sup_left, inf_le_right, sup_le, le_sup_right, sup_le_iff, inf_comm, sup_comm, le_trans, apply, exact")
 :::en
 *Absorption.*
 
@@ -253,7 +291,7 @@ exact le_sup_left
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (s t : Set α) : s ∩ (s ∪ t) = s") (new := "") (uses := "inf_sup_self, sup_le_iff, sup_idem, le_sup_right, sup_le, exact")
+::::leanonly (proof := "{α : Type} (s t : Set α) : s ∩ (s ∪ t) = s") (new := "") (uses := "inf_sup_self, Or.inl, le_antisymm, inf_le_left, le_inf, le_refl, le_sup_left, Or.inr, inf_le_right, sup_le, le_sup_right, sup_le_iff, inf_comm, sup_comm, le_trans, apply, constructor, exact, ext, intro")
 :::en
 *Absorption for sets.* In *Sets* this would take elements.
 
@@ -271,9 +309,26 @@ Quelle: Welt *Mengen*.
 exact inf_sup_self
 ```
 :::
+:::solution
+```
+ext x
+constructor
+intro h
+exact h.1
+intro h
+exact ⟨h, Or.inl h⟩
+```
+:::
+:::solution
+```
+apply le_antisymm
+exact inf_le_left
+exact le_inf (le_refl s) le_sup_left
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] {a b : α} : a ⊔ a ⊓ b = a") (lemma := "sup_inf_self") (new := "") (uses := "le_antisymm, sup_le, le_refl, inf_le_left, le_sup_left, le_inf, inf_le_right, le_sup_right, inf_sup_self, sup_le_iff, sup_idem, sup_assoc, apply, exact")
+::::leanonly (proof := "{α : Type} [Lattice α] {a b : α} : a ⊔ a ⊓ b = a") (lemma := "sup_inf_self") (new := "") (uses := "le_antisymm, sup_le, le_refl, inf_le_left, le_sup_left, le_inf, inf_le_right, le_sup_right, inf_sup_self, sup_le_iff, inf_comm, sup_comm, apply, exact")
 :::en
 *Absorption, the other way.* `a ⊔ a ⊓ b` is `a ⊔ (a ⊓ b)`.
 
@@ -304,7 +359,7 @@ exact le_sup_left
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] {a b c : α} (h : b ≤ c) : a ⊓ b ≤ a ⊓ c") (lemma := "inf_le_inf_left") (new := "") (uses := "le_inf, inf_le_left, le_trans, inf_le_right, sup_le, inf_sup_self, sup_assoc, sup_le_iff, sup_idem, apply, exact")
+::::leanonly (proof := "{α : Type} [Lattice α] {a b c : α} (h : b ≤ c) : a ⊓ b ≤ a ⊓ c") (lemma := "inf_le_inf_left") (new := "") (uses := "le_inf, inf_le_left, le_trans, inf_le_right, sup_le, inf_sup_self, sup_le_iff, inf_comm, le_sup_right, apply, exact")
 :::en
 *Monotone.* Mathlib writes it `inf_le_inf_left a h`.
 
@@ -331,7 +386,7 @@ exact le_inf inf_le_left (le_trans inf_le_right h)
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c)") (new := "") (uses := "sup_le, inf_le_inf_left, le_sup_left, le_sup_right, le_inf, inf_sup_self, sup_assoc, sup_le_iff, sup_idem, apply, exact")
+::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c)") (new := "") (uses := "sup_le, inf_le_inf_left, le_sup_left, le_sup_right, le_inf, inf_le_left, le_trans, inf_le_right, inf_sup_self, sup_le_iff, inf_comm, sup_inf_self, apply, exact")
 :::en
 *Half of distributivity.* This half holds in every lattice.
 
@@ -356,9 +411,20 @@ exact inf_le_inf_left a le_sup_right
 exact sup_le (inf_le_inf_left a le_sup_left) (inf_le_inf_left a le_sup_right)
 ```
 :::
+:::solution
+```
+apply sup_le
+apply le_inf
+exact inf_le_left
+exact le_trans inf_le_right le_sup_left
+apply le_inf
+exact inf_le_left
+exact le_trans inf_le_right le_sup_right
+```
+:::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) (h : ∀ x y z : α, x ⊓ (y ⊔ z) = x ⊓ y ⊔ x ⊓ z) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)") (new := "") (uses := "inf_comm, inf_sup_self, sup_assoc, sup_inf_self, inf_le_inf_left, sup_le_iff, sup_idem, le_inf, rw")
+::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) (h : ∀ x y z : α, x ⊓ (y ⊔ z) = x ⊓ y ⊔ x ⊓ z) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)") (new := "") (uses := "inf_comm, inf_sup_self, sup_assoc, sup_inf_self, inf_le_inf_left, sup_le_iff, inf_le_left, inf_le_right, rw")
 :::en
 *Boss: distributive both ways.* If `⊓` distributes over `⊔`, then also `⊔` over `⊓`. Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
 

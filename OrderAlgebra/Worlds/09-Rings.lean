@@ -89,7 +89,7 @@ exact h2
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a * 0 = 0") (lemma := "mul_zero") (new := "mul_add") (uses := "add_left_cancel, mul_add, zero_add, add_zero, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a * 0 = 0") (lemma := "mul_zero") (new := "mul_add") (uses := "add_left_cancel, mul_add, zero_add, add_zero, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, exact, have, rw")
 :::en
 *Times zero.* `a * 0 + a * 0 = a * 0 + 0`, then cancel.
 
@@ -116,9 +116,16 @@ rw [zero_add]
 rw [add_zero]
 ```
 :::
+:::solution
+```
+have h : a * 0 + a * 0 = a * 0 + 0
+rw [← mul_add, zero_add, add_zero]
+exact add_left_cancel h
+```
+:::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a : R) : 0 * a = 0") (lemma := "zero_mul") (new := "add_mul") (uses := "add_left_cancel, add_mul, zero_add, add_zero, mul_add, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : 0 * a = 0") (lemma := "zero_mul") (new := "add_mul") (uses := "add_left_cancel, add_mul, zero_add, add_zero, mul_add, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, exact, have, rw")
 :::en
 *Zero times.*
 
@@ -137,9 +144,16 @@ apply add_left_cancel (a := 0 * a)
 rw [← add_mul, zero_add, add_zero]
 ```
 :::
+:::solution
+```
+have h : 0 * a + 0 * a = 0 * a + 0
+rw [← add_mul, zero_add, add_zero]
+exact add_left_cancel h
+```
+:::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] {a b : R} (h : a + b = 0) : -a = b") (lemma := "neg_eq_of_add_eq_zero_right") (new := "") (uses := "add_zero, add_assoc, neg_add_cancel, zero_add, add_mul, mul_add, add_left_cancel, add_comm, rw")
+::::leanonly (proof := "{R : Type} [Ring R] {a b : R} (h : a + b = 0) : -a = b") (lemma := "neg_eq_of_add_eq_zero_right") (new := "") (uses := "add_zero, add_assoc, neg_add_cancel, zero_add, add_left_cancel, add_comm, add_mul, mul_add, pow_zero, zero_mul, apply, rw")
 :::en
 *The negative is unique.*
 
@@ -164,9 +178,15 @@ rw [← h]
 rw [← add_assoc, neg_add_cancel, zero_add]
 ```
 :::
+:::solution
+```
+apply add_left_cancel (a := a)
+rw [h, add_comm, neg_add_cancel]
+```
+:::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a : R) : - -a = a") (lemma := "neg_neg") (new := "") (uses := "neg_eq_of_add_eq_zero_right, neg_add_cancel, add_mul, mul_add, add_assoc, add_left_cancel, apply, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : - -a = a") (lemma := "neg_neg") (new := "") (uses := "neg_eq_of_add_eq_zero_right, neg_add_cancel, add_zero, add_assoc, zero_add, add_mul, zero_mul, mul_add, add_left_cancel, apply, exact, rw")
 :::en
 *Twice negated.*
 
@@ -185,9 +205,20 @@ apply neg_eq_of_add_eq_zero_right
 rw [neg_add_cancel]
 ```
 :::
+:::solution
+```
+apply neg_eq_of_add_eq_zero_right
+exact neg_add_cancel a
+```
+:::
+:::solution
+```
+rw [← add_zero (- -a), ← neg_add_cancel a, ← add_assoc, neg_add_cancel, zero_add]
+```
+:::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : -a * b = -(a * b)") (lemma := "neg_mul") (new := "") (uses := "neg_eq_of_add_eq_zero_right, add_mul, add_comm, neg_add_cancel, zero_mul, mul_add, mul_zero, add_assoc, add_left_cancel, neg_neg, zero_add, apply, rw, symm")
+::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : -a * b = -(a * b)") (lemma := "neg_mul") (new := "") (uses := "neg_eq_of_add_eq_zero_right, add_mul, add_comm, neg_add_cancel, zero_mul, mul_add, mul_zero, add_assoc, add_left_cancel, zero_add, add_zero, apply, have, rw, symm")
 :::en
 *A sign in front.*
 :::
@@ -203,9 +234,23 @@ apply neg_eq_of_add_eq_zero_right
 rw [← add_mul, add_comm a (-a), neg_add_cancel, zero_mul]
 ```
 :::
+:::solution
+```
+have h : a * b + -a * b = 0
+rw [← add_mul, add_comm a (-a), neg_add_cancel, zero_mul]
+rw [neg_eq_of_add_eq_zero_right h]
+```
+:::
+:::solution
+```
+symm
+apply neg_eq_of_add_eq_zero_right
+rw [add_comm (a * b), ← add_mul, neg_add_cancel, zero_mul]
+```
+:::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_neg, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, mul_add, rw")
 :::en
 *Subtracting.* This holds in every commutative group, written with `+`.
 :::
@@ -217,6 +262,11 @@ rw [← add_mul, add_comm a (-a), neg_add_cancel, zero_mul]
 :::solution
 ```
 rw [sub_eq_add_neg, add_comm a b, add_assoc, add_comm a (-a), neg_add_cancel, add_zero]
+```
+:::
+:::solution
+```
+rw [sub_eq_add_neg, add_comm, ← add_assoc, neg_add_cancel, zero_add]
 ```
 :::
 ::::
@@ -241,7 +291,7 @@ ring
 :::
 ::::
 
-::::leanonly (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', ring, rw")
+::::leanonly (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', rfl, ring, rw")
 :::en
 *A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
 :::
@@ -255,6 +305,14 @@ ring
 induction' n with n ih
 rw [Finset.sum_range_zero]
 ring
+rw [Finset.sum_range_succ, ih]
+ring
+```
+:::
+:::solution
+```
+induction' n with n ih
+rfl
 rw [Finset.sum_range_succ, ih]
 ring
 ```
@@ -347,6 +405,28 @@ apply add_left_cancel (a := a)
 apply add_right_cancel (b := b)
 rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
 rw [← neg_eq_of_add_eq_zero_right h2, neg_eq_of_add_eq_zero_right (two (a * b))]
+```
+:::
+:::solution
+```
+have two : ∀ x : R, x + x = 0
+intro x
+have h1 := hsq (x + x)
+rw [add_mul, mul_add, hsq x] at h1
+apply add_right_cancel (b := x + x)
+rw [h1, zero_add]
+constructor
+exact two
+intro a b
+have h1 := hsq (a + b)
+rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
+have h2 : a * b + b * a = 0
+apply add_left_cancel (a := a)
+apply add_right_cancel (b := b)
+rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
+apply add_right_cancel (b := b * a)
+rw [two (b * a)]
+exact h2
 ```
 :::
 ::::

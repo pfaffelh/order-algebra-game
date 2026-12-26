@@ -111,7 +111,7 @@ rw [inv_mul_cancel_left, h]
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [WeakGroup G] (a : G) : a * 1 = a") (lemma := "mul_one") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_eq_of_eq_inv_mul, inv_mul_cancel, mul_left_cancel, mul_assoc, one_mul, inv_mul_cancel_left, apply, rw")
+::::leanonly (proof := "{G : Type} [WeakGroup G] (a : G) : a * 1 = a") (lemma := "mul_one") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_eq_of_eq_inv_mul, inv_mul_cancel, mul_left_cancel, inv_mul_cancel_left, mul_assoc, one_mul, compl_antitone, apply, rw")
 :::en
 *Neutral on the right.*
 
@@ -130,9 +130,15 @@ apply mul_eq_of_eq_inv_mul
 rw [inv_mul_cancel]
 ```
 :::
+:::solution
+```
+apply mul_left_cancel (a := a⁻¹)
+rw [inv_mul_cancel_left, inv_mul_cancel]
+```
+:::
 ::::
 
-::::leanonly (proof := "{G : Type} [WeakGroup G] (a : G) : a * a⁻¹ = 1") (lemma := "mul_inv_cancel") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_eq_of_eq_inv_mul, mul_one, mul_left_cancel, mul_assoc, one_mul, inv_mul_cancel, apply, rw")
+::::leanonly (proof := "{G : Type} [WeakGroup G] (a : G) : a * a⁻¹ = 1") (lemma := "mul_inv_cancel") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_eq_of_eq_inv_mul, mul_one, mul_left_cancel, inv_mul_cancel_left, mul_assoc, one_mul, inv_mul_cancel, compl_antitone, apply, rw")
 :::en
 *Inverse on the right.*
 
@@ -149,6 +155,12 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2; *Mathe
 ```
 apply mul_eq_of_eq_inv_mul
 rw [mul_one]
+```
+:::
+:::solution
+```
+apply mul_left_cancel (a := a⁻¹)
+rw [inv_mul_cancel_left, mul_one]
 ```
 :::
 ::::
