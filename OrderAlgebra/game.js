@@ -3885,7 +3885,8 @@
       if (HOVER && this.box.contains(HOVER.chip)) hoverHide()
       if (this.box.hidden) return
       const head = el('h3', 'pg-proof-head', tr('Proof'))
-      const stmt = el('pre', 'pg-proof-statement', `${this.lemma ? theoremHead(this.lemma) : 'example'} `)
+      // (with a gap open, no name: Set.image_inter_subset said ⊆ before the player chose, the user 2026-12-26)
+      const stmt = el('pre', 'pg-proof-statement', `${this.lemma && !this.gapsOpen ? theoremHead(this.lemma) : 'example'} `)
       // (on large screens a label above it: the statement is what to read first, the user)
       stmt.dataset.label = tr('To prove')
       // (the gaps: filled ones marked, the one to fill now ringed; a tap on a filled one opens it again)
