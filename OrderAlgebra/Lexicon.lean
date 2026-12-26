@@ -1770,73 +1770,70 @@ Quelle: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::en
-*World The Greatest Fixed Point*
+*World The Chinese Remainder Theorem*
 :::
 
 :::de
-*Welt Der größte Fixpunkt*
+*Welt Der Chinesische Restsatz*
 :::
 
 :::en
-An extra world, for those who want more: everything from *Complete Lattices* upside down. The greatest fixed point `gfp f` is the supremum of all `a` with `a ≤ f a`.
+The end of the game: a theorem that needs both halves. Two ideals `I` and `J` of a commutative ring are *coprime* when `I ⊔ J = ⊤`, in the lattice of ideals. Then every pair of remainders, one modulo `I` and one modulo `J`, comes from one element of the ring, and that element is unique up to `I ⊓ J`. For `ℤ`, with `I = (m)` and `J = (n)`, this is the remainder theorem for numbers.
 :::
 
 :::de
-Eine Extra-Welt, für alle, die mehr wollen: alles aus *Vollständige Verbände*, auf den Kopf gestellt. Der größte Fixpunkt `gfp f` ist das Supremum aller `a` mit `a ≤ f a`.
+Das Ende des Spiels: ein Satz, der beide Hälften braucht. Zwei Ideale `I` und `J` eines kommutativen Rings heißen *teilerfremd*, wenn `I ⊔ J = ⊤`, im Verband der Ideale. Dann kommt jedes Paar von Resten, einer modulo `I` und einer modulo `J`, von einem Element des Rings, und dieses ist eindeutig bis auf `I ⊓ J`. Für `ℤ`, mit `I = (m)` und `J = (n)`, ist das der Restsatz für Zahlen.
 :::
 
 ```
-gfp_def : gfp f = sSup {a | a ≤ f a}
+Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x
+Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J
 ```
 
 :::en
-*Level 1.* *Above every point that `f` moves up.*
+*Level 1.* *Sunzi's riddle.* From the *Sunzi Suanjing*, a Chinese book of arithmetic of the 3rd to 5th century, which gave the theorem its name.
 :::
 
 :::de
-*Level 1.* *Über jedem Punkt, den `f` nach oben schiebt.*
+*Level 1.* *Das Rätsel des Sunzi.* Aus dem *Sunzi Suanjing*, einem chinesischen Rechenbuch aus dem 3. bis 5. Jahrhundert, nach dem der Satz heißt.
 :::
 
 :::en
-*Level 2.* *Below it.*
-
-Source: Mathlib, `OrderHom.gfp_le`.
+*Level 2.* *Coprime ideals.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
 :::
 
 :::de
-*Level 2.* *Darunter.*
-
-Quelle: Mathlib, `OrderHom.gfp_le`.
+*Level 2.* *Teilerfremde Ideale.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
 :::
 
 :::en
-*Level 3.* *Knaster–Tarski, upside down.*
+*Level 3.* *Equal modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
 :::
 
 :::de
-*Level 3.* *Knaster–Tarski, auf den Kopf gestellt.*
+*Level 3.* *Gleich modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
 :::
 
 :::en
-*Level 4.* *The identity.* `top_le_iff : ⊤ ≤ a ↔ a = ⊤`.
+*Level 4.* *Zero modulo both.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
 :::
 
 :::de
-*Level 4.* *Die Identität.* `top_le_iff : ⊤ ≤ a ↔ a = ⊤`.
+*Level 4.* *Null modulo beiden.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
 :::
 
 :::en
-*Level 5.* *Least below greatest.*
+*Level 5.* *Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
 :::
 
 :::de
-*Level 5.* *Der kleinste unter dem größten.*
+*Level 5.* *Die halbe Lösung.* `have e : A = B` nimmt die Gleichung zuerst als eigenes Ziel.
 :::
 
 :::en
-*Level 6.* *Boss: a fixed point.*
+*Level 6.* *Boss: the Chinese Remainder Theorem.*
 :::
 
 :::de
-*Level 6.* *Boss: ein Fixpunkt.*
+*Level 6.* *Boss: der Chinesische Restsatz.*
 :::

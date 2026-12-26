@@ -12,7 +12,7 @@ import OrderAlgebra.Worlds.«07-Homomorphisms»
 import OrderAlgebra.Worlds.«08-Subgroups»
 import OrderAlgebra.Worlds.«09-Rings»
 import OrderAlgebra.Worlds.«10-Fields»
-import OrderAlgebra.Worlds.«11-Gfp»
+import OrderAlgebra.Worlds.«11-CRT»
 import OrderAlgebra.Lexicon
 
 open Verso.Genre Manual
@@ -109,8 +109,6 @@ dein Spielstand bleibt in deinem Browser.
 
 {include 1 OrderAlgebra.Worlds.«04-Galois»}
 
-{include 1 OrderAlgebra.Worlds.«11-Gfp»}
-
 {include 1 OrderAlgebra.Worlds.«05-GroupAxioms»}
 
 {include 1 OrderAlgebra.Worlds.«06-Groups»}
@@ -122,5 +120,7 @@ dein Spielstand bleibt in deinem Browser.
 {include 1 OrderAlgebra.Worlds.«09-Rings»}
 
 {include 1 OrderAlgebra.Worlds.«10-Fields»}
+
+{include 1 OrderAlgebra.Worlds.«11-CRT»}
 
 {include 1 OrderAlgebra.Lexicon}

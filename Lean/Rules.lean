@@ -112,8 +112,6 @@ variable {α : Type*} [CompleteLattice α]
 /-- Given: the least fixed point of a monotone `f` is the infimum of the points that `f` moves down. -/
 theorem lfp_def (f : α →o α) : lfp f = sInf {a | f a ≤ a} := rfl
 
-/-- Given: the greatest fixed point of a monotone `f` is the supremum of the points that `f` moves up. -/
-theorem gfp_def (f : α →o α) : gfp f = sSup {a | a ≤ f a} := rfl
 
 end fixedPoints
 

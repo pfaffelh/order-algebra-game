@@ -1,0 +1,216 @@
+import VersoManual
+import OrderAlgebra.Level
+
+open Verso.Genre Manual
+open OrderAlgebra
+
+#doc (Manual) "The Chinese Remainder Theorem" =>
+
+%%%
+htmlSplit := .never
+number := false
+file := "CRT"
+%%%
+
+::::hint (anchor := "intro")
+:::en
+The end of the game: a theorem that needs both halves. Two ideals `I` and `J` of a commutative ring are *coprime* when `I ⊔ J = ⊤`, in the lattice of ideals. Then every pair of remainders, one modulo `I` and one modulo `J`, comes from one element of the ring, and that element is unique up to `I ⊓ J`. For `ℤ`, with `I = (m)` and `J = (n)`, this is the remainder theorem for numbers.
+:::
+
+:::de
+Das Ende des Spiels: ein Satz, der beide Hälften braucht. Zwei Ideale `I` und `J` eines kommutativen Rings heißen *teilerfremd*, wenn `I ⊔ J = ⊤`, im Verband der Ideale. Dann kommt jedes Paar von Resten, einer modulo `I` und einer modulo `J`, von einem Element des Rings, und dieses ist eindeutig bis auf `I ⊓ J`. Für `ℤ`, mit `I = (m)` und `J = (n)`, ist das der Restsatz für Zahlen.
+:::
+
+```
+Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x
+Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J
+```
+::::
+
+::::leanonly (proof := ": ∃ z : ℤ, z % 3 = 2 ∧ z % 5 = 3 ∧ z % 7 = 2") (new := "") (uses := "decide, exact, rfl, use")
+:::en
+*Sunzi's riddle.* From the *Sunzi Suanjing*, a Chinese book of arithmetic of the 3rd to 5th century, which gave the theorem its name.
+:::
+
+:::de
+*Das Rätsel des Sunzi.* Aus dem *Sunzi Suanjing*, einem chinesischen Rechenbuch aus dem 3. bis 5. Jahrhundert, nach dem der Satz heißt.
+:::
+
+:::solution
+```
+use 23
+decide
+```
+:::
+:::solution
+```
+exact ⟨23, rfl, rfl, rfl⟩
+```
+:::
+:::solution
+```
+use 128
+decide
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) : ∃ a ∈ I, ∃ b ∈ J, a + b = 1") (new := "Submodule.mem_sup") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, div_eq_mul_inv, div_mul_cancel₀, mul_comm, mul_inv_cancel₀, exact, have, rw")
+:::en
+*Coprime ideals.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
+:::
+
+:::de
+*Teilerfremde Ideale.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
+:::
+
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup] at h
+exact h
+```
+:::
+:::solution
+```
+have h1 := (Ideal.eq_top_iff_one (I ⊔ J)).mp h
+rw [Submodule.mem_sup] at h1
+exact h1
+```
+:::
+:::solution
+```
+rw [← Submodule.mem_sup, ← Ideal.eq_top_iff_one]
+exact h
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) : Ideal.Quotient.mk I x = Ideal.Quotient.mk I y ↔ ⟦x - y ‖ x - y, x + y⟧ ∈ I") (lemma := "Ideal.Quotient.eq") (new := "sub_eq_zero, map_sub") (uses := "sub_eq_zero, map_sub, Ideal.Quotient.eq_zero_iff_mem, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, add_right_cancel, map_add, rw")
+:::en
+*Equal modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
+:::
+
+:::de
+*Gleich modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
+:::
+
+:::solution
+```
+rw [← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
+```
+:::
+:::solution
+```
+rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (z : R) : Ideal.Quotient.mk I z = 0 ∧ Ideal.Quotient.mk J z = 0 ↔ z ∈ I ⟦⊓ ‖ ⊓, ⊔⟧ J") (new := "Submodule.mem_inf") (uses := "Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq, Subgroup.mem_map, rw")
+:::en
+*Zero modulo both.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
+:::
+
+:::de
+*Null modulo beiden.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
+:::
+
+:::solution
+```
+rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf]
+```
+:::
+:::solution
+```
+rw [Submodule.mem_inf, ← Ideal.Quotient.eq_zero_iff_mem, ← Ideal.Quotient.eq_zero_iff_mem]
+```
+:::
+:::solution
+```
+rw [Submodule.mem_inf]
+rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem]
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "") (uses := "Ideal.Quotient.eq, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, sub_eq_zero, exact, have, ring, rw")
+:::en
+*Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
+:::
+
+:::de
+*Die halbe Lösung.* `have e : A = B` nimmt die Gleichung zuerst als eigenes Ziel.
+:::
+
+:::solution
+```
+rw [Ideal.Quotient.eq]
+have e : x * b + y * a - x = (y - x) * a + x * (a + b - 1)
+ring
+rw [e, hab, sub_self, mul_zero, add_zero]
+exact Ideal.mul_mem_left I (y - x) ha
+```
+:::
+:::solution
+```
+have hb : b = 1 - a
+rw [← hab]
+ring
+rw [hb, Ideal.Quotient.eq]
+have e : x * (1 - a) + y * a - x = (y - x) * a
+ring
+rw [e]
+exact Ideal.mul_mem_left I (y - x) ha
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
+:::en
+*Boss: the Chinese Remainder Theorem.*
+:::
+
+:::de
+*Boss: der Chinesische Restsatz.*
+:::
+
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup] at h
+obtain ⟨a, ha, b, hb, hab⟩ := h
+use x * b + y * a
+constructor
+rw [Ideal.Quotient.eq]
+have e : x * b + y * a - x = (y - x) * a + x * (a + b - 1)
+ring
+rw [e, hab, sub_self, mul_zero, add_zero]
+exact Ideal.mul_mem_left I (y - x) ha
+rw [Ideal.Quotient.eq]
+have e : x * b + y * a - y = (x - y) * b + y * (a + b - 1)
+ring
+rw [e, hab, sub_self, mul_zero, add_zero]
+exact Ideal.mul_mem_left J (x - y) hb
+```
+:::
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup] at h
+obtain ⟨a, ha, b, hb, hab⟩ := h
+have hb' : b = 1 - a
+rw [← hab]
+ring
+use x * b + y * a
+constructor
+rw [hb', Ideal.Quotient.eq]
+have e : x * (1 - a) + y * a - x = (y - x) * a
+ring
+rw [e]
+exact Ideal.mul_mem_left I (y - x) ha
+rw [Ideal.Quotient.eq]
+have e : x * b + y * a - y = (x - y) * b + y * (a + b - 1)
+ring
+rw [e, hab, sub_self, mul_zero, add_zero]
+exact Ideal.mul_mem_left J (x - y) hb
+```
+:::
+::::

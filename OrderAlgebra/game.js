@@ -46,7 +46,7 @@
   // Headings of the site, which come from Verso.
   const DE_TITLES = {
     'Orders and Algebra': 'Ordnungen und Algebra', 'Lexicon': 'Lexikon',
-    'Sets': 'Mengen', 'Functions': 'Funktionen', 'Orders': 'Ordnungen', 'Lattices': 'Verbände', 'Complete Lattices': 'Vollständige Verbände', 'Galois Connections': 'Galois-Verbindungen', 'Group Axioms': 'Gruppenaxiome', 'Groups': 'Gruppen', 'Homomorphisms': 'Homomorphismen', 'Subgroups': 'Untergruppen', 'Rings': 'Ringe', 'Fields and Ideals': 'Körper und Ideale', 'The Greatest Fixed Point': 'Der größte Fixpunkt',
+    'Sets': 'Mengen', 'Functions': 'Funktionen', 'Orders': 'Ordnungen', 'Lattices': 'Verbände', 'Complete Lattices': 'Vollständige Verbände', 'Galois Connections': 'Galois-Verbindungen', 'Group Axioms': 'Gruppenaxiome', 'Groups': 'Gruppen', 'Homomorphisms': 'Homomorphismen', 'Subgroups': 'Untergruppen', 'Rings': 'Ringe', 'Fields and Ideals': 'Körper und Ideale', 'The Chinese Remainder Theorem': 'Der Chinesische Restsatz',
   }
   // (whole words only, the longest first: Groups is not to be replaced in Group Axioms)
   const DE_RE = new RegExp('(?<![\\w])(' + Object.keys(DE_TITLES).sort((x, y) => y.length - x.length).join('|') + ')(?![\\w])', 'g')
@@ -2311,6 +2311,7 @@
     "OrderHom.lfp_le_fixed": "theorem OrderHom.lfp_le_fixed {α : Type u} [CompleteLattice α] (f : α →o α) {a : α} (h : (f : α → α) a = a) : (lfp : (α →o α) → α) f ≤ a",
     "OrderHom.monotone": "theorem OrderHom.monotone {α : Type u_2} {β : Type u_3} [Preorder α] [Preorder β] (f : α →o β) : Monotone (⇑f : α → β)",
     "OrderHom.map_lfp": "theorem OrderHom.map_lfp {α : Type u} [CompleteLattice α] (f : α →o α) : (f : α → α) ((lfp : (α →o α) → α) f) = (lfp : (α →o α) → α) f",
+    "Function.injective_def": "theorem Function.injective_def {α : Type u_1} {β : Type u_2} {f : α → β} : Function.Injective f ↔ ∀ (a b : α), f a = f b → a = b",
     "gc_def": "theorem gc_def {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] {l : α → β} {u : β → α} : GaloisConnection l u ↔ ∀ (a : α) (b : β), l a ≤ b ↔ a ≤ u b",
     "GaloisConnection.le_u_l": "theorem GaloisConnection.le_u_l {α : Type u} {β : Type v} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (a : α) : a ≤ u (l a)",
     "GaloisConnection.l_u_le": "theorem GaloisConnection.l_u_le {α : Type u} {β : Type v} [Preorder α] [Preorder β] {u : α → β} {l : β → α} (gc : GaloisConnection l u) (a : α) : l (u a) ≤ a",
@@ -2383,16 +2384,17 @@
     "div_eq_mul_inv": "theorem div_eq_mul_inv {G : Type u_1} [DivInvMonoid G] (a b : G) : a / b = a * b⁻¹",
     "div_mul_cancel₀": "theorem div_mul_cancel₀ {G₀ : Type u_3} [GroupWithZero G₀] {b : G₀} (a : G₀) (h : b ≠ 0) : a / b * b = a",
     "Ideal.Quotient.eq_zero_iff_mem": "theorem Ideal.Quotient.eq_zero_iff_mem {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] : (Ideal.Quotient.mk I : R → R ⧸ I) a = 0 ↔ a ∈ I",
+    "Submodule.mem_sup": "theorem Submodule.mem_sup {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {x : M} {p p' : Submodule R M} : x ∈ p ⊔ p' ↔ ∃ y ∈ p, ∃ z ∈ p', y + z = x",
+    "Submodule.mem_inf": "theorem Submodule.mem_inf {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] {p q : Submodule R M} {x : M} : x ∈ p ⊓ q ↔ x ∈ p ∧ x ∈ q",
+    "sub_eq_zero": "theorem sub_eq_zero {G : Type u_3} [AddGroup G] {a b : G} : a - b = 0 ↔ a = b",
+    "map_sub": "theorem map_sub {G : Type u_7} {H : Type u_8} {F : Type u_9} [FunLike F G H] [AddGroup G] [SubtractionMonoid H] [AddMonoidHomClass F G H] (f : F) (a b : G) : (f : G → H) (a - b) = (f : G → H) a - (f : G → H) b",
+    "Ideal.Quotient.eq": "theorem Ideal.Quotient.eq {R : Type u} [Ring R] {I : Ideal R} {x y : R} [I.IsTwoSided] : (Ideal.Quotient.mk I : R → R ⧸ I) x = (Ideal.Quotient.mk I : R → R ⧸ I) y ↔ x - y ∈ I",
     "Submodule.ne_bot_iff": "theorem Submodule.ne_bot_iff {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] (p : Submodule R M) : p ≠ ⊥ ↔ ∃ x ∈ p, x ≠ 0",
     "Ideal.eq_top_iff_one": "theorem Ideal.eq_top_iff_one {α : Type u} [Semiring α] (I : Ideal α) : I = ⊤ ↔ 1 ∈ I",
     "Ideal.mul_mem_left": "theorem Ideal.mul_mem_left {α : Type u} [Semiring α] (I : Ideal α) (a : α) {b : α} : b ∈ I → a * b ∈ I",
     "ne_bot_of_le_ne_bot": "theorem ne_bot_of_le_ne_bot {α : Type u} [PartialOrder α] [OrderBot α] {a b : α} (hb : b ≠ ⊥) (hab : b ≤ a) : a ≠ ⊥",
     "Ideal.eq_top_of_unit_mem": "theorem Ideal.eq_top_of_unit_mem {α : Type u} [Semiring α] (I : Ideal α) (x y : α) (hx : x ∈ I) (h : y * x = 1) : I = ⊤",
     "Ideal.eq_bot_or_top": "theorem Ideal.eq_bot_or_top {K : Type u} [DivisionSemiring K] (I : Ideal K) : I = ⊥ ∨ I = ⊤",
-    "gfp_def": "theorem gfp_def {α : Type u_1} [CompleteLattice α] (f : α →o α) : (gfp : (α →o α) → α) f = sSup {a | a ≤ (f : α → α) a}",
-    "OrderHom.le_gfp": "theorem OrderHom.le_gfp {α : Type u} [CompleteLattice α] (f : α →o α) {a : α} (h : a ≤ (f : α → α) a) : a ≤ (gfp : (α →o α) → α) f",
-    "OrderHom.gfp_le": "theorem OrderHom.gfp_le {α : Type u} [CompleteLattice α] (f : α →o α) {a : α} (h : ∀ b ≤ (f : α → α) b, b ≤ a) : (gfp : (α →o α) → α) f ≤ a",
-    "OrderHom.map_gfp": "theorem OrderHom.map_gfp {α : Type u} [CompleteLattice α] (f : α →o α) : (f : α → α) ((gfp : (α →o α) → α) f) = (gfp : (α →o α) → α) f",
     "top_le_iff": "theorem top_le_iff {α : Type u} [PartialOrder α] [OrderTop α] {a : α} : ⊤ ≤ a ↔ a = ⊤",
     "OrderHom.lfp_le_gfp": "theorem OrderHom.lfp_le_gfp {α : Type u} [CompleteLattice α] (f : α →o α) : (lfp : (α →o α) → α) f ≤ (gfp : (α →o α) → α) f",
     "Function.iterate_succ_apply'": "theorem Function.iterate_succ_apply' {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f (f^[n] x)",
@@ -2635,16 +2637,17 @@
     { name: 'div_eq_mul_inv', kind: 'rule', sig: "div_eq_mul_inv a b : a / b = a * b⁻¹", en: "Dividing is multiplying by the inverse.", de: "Dividieren ist Multiplizieren mit dem Inversen." },
     { name: 'div_mul_cancel₀', kind: 'lemma', sig: "div_mul_cancel₀ a : b ≠ 0 → a / b * b = a", en: "Proved by you in Fields and Ideals: dividing and multiplying.", de: "Von dir bewiesen in „Körper und Ideale“: Dividieren und multiplizieren." },
     { name: 'Ideal.Quotient.eq_zero_iff_mem', kind: 'rule', sig: "Ideal.Quotient.mk I a = 0 ↔ a ∈ I", en: "Zero in the quotient exactly when in the ideal.", de: "Null im Quotienten genau dann, wenn im Ideal." },
+    { name: 'Submodule.mem_sup', kind: 'rule', sig: "x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x", en: "In the supremum of two ideals: a sum of one element of each.", de: "Im Supremum zweier Ideale: eine Summe aus je einem Element." },
+    { name: 'Submodule.mem_inf', kind: 'rule', sig: "x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J", en: "In the infimum of two ideals: in both.", de: "Im Infimum zweier Ideale: in beiden." },
+    { name: 'sub_eq_zero', kind: 'rule', sig: "a - b = 0 ↔ a = b", en: "A difference is zero exactly when both are equal.", de: "Eine Differenz ist null genau dann, wenn beide gleich sind." },
+    { name: 'map_sub', kind: 'rule', sig: "map_sub f a b : f (a - b) = f a - f b", en: "A ring homomorphism keeps differences.", de: "Ein Ringhomomorphismus erhält Differenzen." },
+    { name: 'Ideal.Quotient.eq', kind: 'lemma', sig: "Ideal.Quotient.mk I x = Ideal.Quotient.mk I y ↔ x - y ∈ I", en: "Proved by you in The Chinese Remainder Theorem: equal modulo I.", de: "Von dir bewiesen in „Der Chinesische Restsatz“: gleich modulo I." },
     { name: 'Submodule.ne_bot_iff', kind: 'rule', sig: "Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0", en: "An ideal other than ⊥ has an element other than 0.", de: "Ein Ideal außer ⊥ hat ein Element außer 0." },
     { name: 'Ideal.eq_top_iff_one', kind: 'rule', sig: "Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I", en: "The whole ring exactly when 1 is in it.", de: "Der ganze Ring genau dann, wenn 1 darin liegt." },
     { name: 'Ideal.mul_mem_left', kind: 'rule', sig: "Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I", en: "An ideal is closed under multiplication by any element.", de: "Ein Ideal ist abgeschlossen unter Multiplikation mit beliebigen Elementen." },
     { name: 'ne_bot_of_le_ne_bot', kind: 'lemma', sig: "I ≠ ⊥ → I ≤ J → J ≠ ⊥", en: "Proved by you in Fields and Ideals: above an ideal other than ⊥, no ⊥.", de: "Von dir bewiesen in „Körper und Ideale“: Über einem Ideal außer ⊥ kein ⊥." },
     { name: 'Ideal.eq_top_of_unit_mem', kind: 'lemma', sig: "Ideal.eq_top_of_unit_mem I x y : x ∈ I → y * x = 1 → I = ⊤", en: "Proved by you in Fields and Ideals: an ideal with a unit is the whole ring.", de: "Von dir bewiesen in „Körper und Ideale“: Ein Ideal mit einer Einheit ist der ganze Ring." },
     { name: 'Ideal.eq_bot_or_top', kind: 'lemma', sig: "Ideal.eq_bot_or_top I : I = ⊥ ∨ I = ⊤", en: "Proved by you in Fields and Ideals: a field has only two ideals.", de: "Von dir bewiesen in „Körper und Ideale“: Ein Körper hat nur zwei Ideale." },
-    { name: 'gfp_def', kind: 'rule', sig: "gfp f = sSup {a | a ≤ f a}", en: "The greatest fixed point, by its definition.", de: "Der größte Fixpunkt, nach seiner Definition." },
-    { name: 'OrderHom.le_gfp', kind: 'lemma', sig: "OrderHom.le_gfp f : a ≤ f a → a ≤ gfp f", en: "Proved by you in The Greatest Fixed Point: gfp f is above every a with a ≤ f a.", de: "Von dir bewiesen in „Der größte Fixpunkt“: gfp f liegt über jedem a mit a ≤ f a." },
-    { name: 'OrderHom.gfp_le', kind: 'lemma', sig: "OrderHom.gfp_le f : (∀ b, b ≤ f b → b ≤ a) → gfp f ≤ a", en: "Proved by you in The Greatest Fixed Point: gfp f is the least such upper bound.", de: "Von dir bewiesen in „Der größte Fixpunkt“: gfp f ist die kleinste solche obere Schranke." },
-    { name: 'OrderHom.map_gfp', kind: 'lemma', sig: "OrderHom.map_gfp f : f (gfp f) = gfp f", en: "Proved by you in The Greatest Fixed Point: gfp f is a fixed point.", de: "Von dir bewiesen in „Der größte Fixpunkt“: gfp f ist ein Fixpunkt." },
     { name: 'top_le_iff', kind: 'rule', sig: "⊤ ≤ a ↔ a = ⊤", en: "Above ⊤ means ⊤.", de: "Über ⊤ heißt ⊤." },
     { name: 'OrderHom.lfp_le_gfp', kind: 'lemma', sig: "OrderHom.lfp_le_gfp f : lfp f ≤ gfp f", en: "Proved by you in The Greatest Fixed Point: the least below the greatest.", de: "Von dir bewiesen in „Der größte Fixpunkt“: Der kleinste unter dem größten." },
   ]
@@ -4998,15 +5001,16 @@
   // drawing without putting back is a multi-stage experiment (each draw depends on the ones before). Since
   // 2026-12-07 (later) Binomial comes first, with Sequences in it; the side way in the middle column under
   // [0, 1], the user)
-  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms', 'Galois'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'Gfp': ['Complete'] }
+  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms', 'Galois'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'CRT': ['Fields', 'Lattices'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
   // (the rings beside the subgroups, from the groups on; the extra world right after Galois Connections, beside
   // it, from the complete lattices: at the end its line ran past all of the algebra, the user 2026-12-26)
-  const COLUMN = { 'Rings': 1, 'Fields': 1, 'Gfp': 1 }
+  const COLUMN = { 'Rings': 1, 'Fields': 1, 'CRT': 1 }
   // (a way over many rows in a lane of its own, beside all columns: Subgroups needs Galois Connections, the map
   // and the comap of a homomorphism are a Galois connection; the user 2026-12-26: the map shows that both parts
   // are one game)
-  const LANE = { 'Galois>Subgroups': 2 }
+  // (and the Chinese Remainder Theorem at the end needs the lattices: ⊔, ⊓ and ⊤ of ideals, the user 2026-12-27)
+  const LANE = { 'Galois>Subgroups': 2, 'Lattices>CRT': 3 }
   const fetched = new Set()
   function worldMap() {
     const toc = document.querySelector('#toc'), worlds = worldLinks()
@@ -5064,7 +5068,7 @@
       // (the worlds before chance have no number: a sign of their own)
       const sign = /Circuits\/$/.test(w.path) ? '∧' : /Discrete\/$/.test(w.path) ? 'P' : /ENNReal\/$/.test(w.path) ? '∞' : /Unit-Interval\/$/.test(w.path) ? 'I' : '•'
       // (the worlds of chance: a sign of their own too; a two-stage tree for the stages, a ring for the coin)
-      const SIGNS = { 'Sets': '∩', 'Functions': '↦', 'Orders': '≤', 'Lattices': '⊔', 'Complete': '⊤', 'Galois': '⇄', 'GroupAxioms': '⁻¹', 'Groups': '·', 'Homomorphisms': '→', 'Subgroups': 'H', 'Rings': '+', 'Fields': '÷', 'Gfp': 'ν' }
+      const SIGNS = { 'Sets': '∩', 'Functions': '↦', 'Orders': '≤', 'Lattices': '⊔', 'Complete': '⊤', 'Galois': '⇄', 'GroupAxioms': '⁻¹', 'Groups': '·', 'Homomorphisms': '→', 'Subgroups': 'H', 'Rings': '+', 'Fields': '÷', 'CRT': '≡' }
       const ws = slug(w)
       if (ws === 'Bernoulli') g.append(svg('circle', { cx: x, cy: y, r: r - 4, class: 'pg-map-coin' }))
       g.append(svg('text', { x, y: y + 5.5, 'text-anchor': 'middle', class: 'pg-map-n' + (/^Discrete$/.test(ws) ? ' pg-map-bf' : '') }, SIGNS[ws] ?? (/^Discrete$/.test(ws) ? 'P' : w.num || sign)))

@@ -31,7 +31,7 @@ namespace `WeakGroup`.
 | 8 | Subgroups | 13 | a union of two subgroups closed under `*`: one contains the other |
 | 9 | Rings | 13 | a Boolean ring is commutative (`ring` on the way) |
 | 10 | Fields and Ideals | 10 | a field has only the ideals `⊥` and `⊤` |
-| 11 | The Greatest Fixed Point (extra) | 6 | every monotone map of `Set X` has a fixed point |
+| 11 | The Chinese Remainder Theorem | 6 | coprime ideals: every pair of remainders comes from one element |
 
 ## Sources
 
