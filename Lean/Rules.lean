@@ -117,6 +117,13 @@ theorem gfp_def (f : α →o α) : gfp f = sSup {a | a ≤ f a} := rfl
 
 end fixedPoints
 
+/-! ## Injective, by its definition -/
+
+/-- Given: `f` is injective when equal values come from equal points (as `gc_def` for Galois
+connections; Mathlib has no such lemma, `Function.Injective` is a definition). -/
+theorem Function.injective_def {α β : Type*} {f : α → β} :
+    Function.Injective f ↔ ∀ a b, f a = f b → a = b := Iff.rfl
+
 /-! ## Galois connections, by their definition -/
 
 /-- Given: `l` and `u` form a Galois connection when `l a ≤ b` and `a ≤ u b` say the same. -/

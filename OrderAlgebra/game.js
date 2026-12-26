@@ -2447,8 +2447,9 @@
     return [it.name, ...(ok ? data : []), hyps].filter(Boolean).join(' ') + ' : ' + sig
   }
   // the tactics kept in every world, once earned (the others only in the worlds that use them)
-  // (rfl too, known from the NNG: in every world, the user 2026-12-26, Functions 7)
-  const TACTICS_KEPT = new Set(['exact', 'apply', 'rw', 'intro', 'have', 'constructor', 'obtain', 'rfl'])
+  // (rfl too, known from the NNG: in every world, the user 2026-12-26, Functions 7; and simp_rw, once it came in
+  // Sets 17: without it one needed a have to rewrite under ∀ or ∃, the user)
+  const TACTICS_KEPT = new Set(['exact', 'apply', 'rw', 'intro', 'have', 'constructor', 'obtain', 'rfl', 'simp_rw'])
   const INVENTORY = [
     { name: 'exact', kind: 'tactic', insert: "exact ", sig: "exact h", en: "Closes the goal with h, when h says exactly what the goal says.", de: "Schließt das Ziel mit h, wenn h genau das sagt, was das Ziel sagt." },
     { name: 'rfl', kind: 'tactic', insert: 'rfl', sig: 'rfl', en: 'Closes a goal a = b whose two sides become the same after reducing: Lean unfolds definitions before comparing both sides.', de: 'Schließt ein Ziel a = b, dessen beide Seiten nach dem Reduzieren gleich werden: Lean löst Definitionen auf, bevor es beide Seiten vergleicht.' },
@@ -2559,6 +2560,7 @@
     { name: 'OrderHom.monotone', kind: 'rule', sig: "OrderHom.monotone f : a ≤ b → f a ≤ f b", en: "f : α →o α is monotone.", de: "f : α →o α ist monoton." },
     { name: "Function.iterate_succ_apply'", kind: 'rule', sig: "f^[n + 1] x = f (f^[n] x)", en: "Applying f n + 1 times: n times, then once more.", de: "f (n + 1)-mal anwenden: n-mal, dann noch einmal." },
     { name: 'OrderHom.map_lfp', kind: 'lemma', sig: "OrderHom.map_lfp f : f (lfp f) = lfp f", en: "Proved by you in Complete Lattices: lfp f is a fixed point (Knaster–Tarski).", de: "Von dir bewiesen in „Vollständige Verbände“: lfp f ist ein Fixpunkt (Knaster–Tarski)." },
+    { name: 'Function.injective_def', kind: 'rule', sig: "Function.Injective f ↔ ∀ a b, f a = f b → a = b", en: "Injective, by its definition: rw [Function.injective_def] at hf writes it out.", de: "Injektiv, nach seiner Definition: rw [Function.injective_def] at hf schreibt es aus." },
     { name: 'gc_def', kind: 'rule', sig: "GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b", en: "A Galois connection, by its definition.", de: "Eine Galois-Verbindung, nach ihrer Definition." },
     { name: 'GaloisConnection.le_u_l', kind: 'lemma', sig: "GaloisConnection.le_u_l gc a : a ≤ u (l a)", en: "Proved by you in Galois Connections: up and back.", de: "Von dir bewiesen in „Galois-Verbindungen“: Hin und zurück." },
     { name: 'GaloisConnection.l_u_le', kind: 'lemma', sig: "GaloisConnection.l_u_le gc b : l (u b) ≤ b", en: "Proved by you in Galois Connections: back and up.", de: "Von dir bewiesen in „Galois-Verbindungen“: Zurück und hin." },
