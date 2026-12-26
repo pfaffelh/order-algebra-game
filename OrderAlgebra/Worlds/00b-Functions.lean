@@ -136,7 +136,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⊆ f '' t") (lemma := "Set.image_mono") (new := "Set.mem_image") (uses := "Set.mem_image, Set.mem_preimage, Set.preimage_mono, Set.preimage_union, Set.preimage_inter, Set.preimage_comp, exact, intro, obtain, rw")
+::::leanonly (proof := "{α β : Type} {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⊆ f '' t") (lemma := "Set.image_mono") (new := "Set.mem_image") (uses := "Set.mem_image, Set.mem_preimage, Set.preimage_mono, Set.preimage_union, Set.preimage_inter, Set.preimage_comp, exact, intro, obtain, rfl, rw")
 :::en
 *Image.* `f '' s` is the set of all `f x` with `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` takes the `x` and puts `f x` for `y` everywhere.
 :::
@@ -163,7 +163,7 @@ exact ⟨x, h hx, rfl⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t") (lemma := "Set.image_inter_subset") (new := "") (uses := "Set.mem_inter_iff, Set.image_mono, Set.preimage_comp, Set.mem_image, Set.preimage_mono, constructor, exact, intro, obtain, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t") (lemma := "Set.image_inter_subset") (new := "") (uses := "Set.mem_inter_iff, Set.image_mono, Set.preimage_comp, Set.mem_image, Set.preimage_mono, constructor, exact, intro, obtain, rfl, rw")
 :::en
 *Image of an intersection.* Only `⊆`: two different points can have the same image.
 :::
@@ -192,7 +192,7 @@ exact ⟨x, ht, rfl⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} (g : β → γ) (f : α → β) (s : Set α) : (g ∘ f) '' s = g '' (f '' s)") (lemma := "Set.image_comp") (new := "") (uses := "Set.image_inter_subset, Set.image_mono, Set.mem_image, Set.preimage_comp, constructor, exact, ext, intro, obtain")
+::::leanonly (proof := "{α β γ : Type} (g : β → γ) (f : α → β) (s : Set α) : (g ∘ f) '' s = g '' (f '' s)") (lemma := "Set.image_comp") (new := "") (uses := "Set.mem_image, Function.comp_apply, Set.mem_preimage, Set.image_mono, Set.preimage_comp, Set.preimage_mono, Set.image_inter_subset, constructor, exact, ext, intro, obtain, rfl, rw, use")
 :::en
 *Image of a composition.*
 :::
@@ -213,9 +213,44 @@ obtain ⟨y, ⟨x, hx, rfl⟩, rfl⟩ := h
 exact ⟨x, hx, rfl⟩
 ```
 :::
+:::solution
+```
+ext z
+rw [Set.mem_image, Set.mem_image]
+constructor
+intro h
+obtain ⟨x, hx, hz⟩ := h
+rw [Function.comp_apply] at hz
+exact ⟨f x, ⟨x, hx, rfl⟩, hz⟩
+intro h
+obtain ⟨y, ⟨x, hx, rfl⟩, hz⟩ := h
+use x
+rw [Function.comp_apply]
+exact ⟨hx, hz⟩
+```
+:::
+:::solution
+```
+ext x
+constructor
+intro h
+obtain ⟨x', hx', h2⟩ := h
+use f x'
+constructor
+use x'
+exact h2
+intro h
+obtain ⟨y, ⟨x', hx', h⟩, h2⟩ := h
+use x'
+constructor
+exact hx'
+rw [← h2, ← h]
+rfl
+```
+:::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) = U ∩ Set.range f") (lemma := "Set.image_preimage_eq_inter_range") (new := "Set.mem_range") (uses := "Set.mem_image, Set.mem_inter_iff, Set.mem_range, Set.mem_preimage, Set.image_inter_subset, Set.image_mono, Set.preimage_comp, Set.image_comp, constructor, exact, ext, intro, obtain, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) = U ∩ Set.range f") (lemma := "Set.image_preimage_eq_inter_range") (new := "Set.mem_range") (uses := "Set.mem_image, Set.mem_inter_iff, Set.mem_range, Set.mem_preimage, Set.image_inter_subset, Set.image_mono, Set.preimage_comp, Set.preimage_mono, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
 *Image of the preimage.* `Set.range f` is the set of all values: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
 :::
@@ -277,7 +312,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (hg : Function.Surjective g) (hf : Function.Surjective f) : Function.Surjective (g ∘ f)") (lemma := "Function.Surjective.comp") (new := "") (uses := "Function.comp_apply, Function.Injective.comp, Set.image_preimage_eq_inter_range, Set.mem_range, Set.image_comp, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (hg : Function.Surjective g) (hf : Function.Surjective f) : Function.Surjective (g ∘ f)") (lemma := "Function.Surjective.comp") (new := "") (uses := "Function.comp_apply, Function.Injective.comp, Set.image_preimage_eq_inter_range, Set.mem_range, Set.image_comp, exact, intro, obtain, rfl, rw, use")
 :::en
 *Surjective.* `Function.Surjective f` means `∀ y, ∃ x, f x = y`.
 :::
@@ -410,7 +445,7 @@ exact Nat.succ_ne_zero n hn
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Function.RightInverse.surjective, Function.LeftInverse.injective, Nat.add_right_cancel, Nat.succ_ne_zero, constructor, exact, ext, intro, obtain")
+::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Function.RightInverse.surjective, Function.LeftInverse.injective, Nat.add_right_cancel, Nat.succ_ne_zero, constructor, exact, ext, intro, obtain, rfl")
 :::en
 *Surjective: image of the preimage.* Every `y` is a value, `hf y : ∃ x, f x = y`.
 
@@ -437,7 +472,7 @@ exact ⟨x, hy, rfl⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.Injective f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.image_preimage_eq, Function.RightInverse.surjective, Nat.add_right_cancel, Nat.succ_ne_zero, constructor, exact, ext, intro, obtain, rw")
+::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.Injective f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.image_preimage_eq, Function.RightInverse.surjective, Nat.add_right_cancel, Nat.succ_ne_zero, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
 *Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
 

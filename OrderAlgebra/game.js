@@ -2447,9 +2447,11 @@
     return [it.name, ...(ok ? data : []), hyps].filter(Boolean).join(' ') + ' : ' + sig
   }
   // the tactics kept in every world, once earned (the others only in the worlds that use them)
-  const TACTICS_KEPT = new Set(['exact', 'apply', 'rw', 'intro', 'have', 'constructor', 'obtain'])
+  // (rfl too, known from the NNG: in every world, the user 2026-12-26, Functions 7)
+  const TACTICS_KEPT = new Set(['exact', 'apply', 'rw', 'intro', 'have', 'constructor', 'obtain', 'rfl'])
   const INVENTORY = [
     { name: 'exact', kind: 'tactic', insert: "exact ", sig: "exact h", en: "Closes the goal with h, when h says exactly what the goal says.", de: "Schließt das Ziel mit h, wenn h genau das sagt, was das Ziel sagt." },
+    { name: 'rfl', kind: 'tactic', insert: 'rfl', sig: 'rfl', en: 'Closes a goal a = b whose two sides become the same after reducing: Lean unfolds definitions before comparing both sides.', de: 'Schließt ein Ziel a = b, dessen beide Seiten nach dem Reduzieren gleich werden: Lean löst Definitionen auf, bevor es beide Seiten vergleicht.' },
     { name: 'apply', kind: 'tactic', insert: "apply ", sig: "apply h", en: "If h : P → Q and the goal is Q, then apply h leaves the goal P. The end of h has to match the goal; its assumptions become new goals.", de: "Ist h : P → Q und das Ziel Q, dann lässt apply h das Ziel P. Das Ende von h muss zum Ziel passen; seine Annahmen werden neue Ziele." },
     { name: 'rw', kind: 'tactic', insert: "rw []", sig: "rw [h]   rw [← h]   rw [h] at h₂", en: "Rewrites the goal with the equation or equivalence h: its left side becomes its right side (with ←, the other way round). Closes the goal when it then reads a = a, or a ≤ a. With at h₂ it rewrites the assumption h₂.", de: "Schreibt das Ziel mit der Gleichung oder Äquivalenz h um: Ihre linke Seite wird zu ihrer rechten (mit ← umgekehrt). Schließt das Ziel, wenn es danach a = a oder a ≤ a lautet. Mit at h₂ schreibt es die Annahme h₂ um." },
     { name: 'intro', kind: 'tactic', insert: "intro ", sig: "intro x h", en: "For a goal ∀ x, A x → B x (or a definition that says this, such as Monotone f or H ≤ K): takes x and h : A x, and leaves B x.", de: "Für ein Ziel ∀ x, A x → B x (oder eine Definition, die das sagt, wie Monotone f oder H ≤ K): nimmt x und h : A x und lässt B x." },

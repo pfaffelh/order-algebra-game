@@ -190,7 +190,7 @@ rw [MonoidHom.comp_apply, MonoidHom.id_apply]
 :::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : Function.Injective f ↔ ∀ a, f a = 1 → a = 1") (lemma := "injective_iff_map_eq_one") (new := "") (uses := "map_one, map_mul, map_inv, mul_inv_cancel, inv_inv, inv_eq_of_mul_eq_one_right, MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, apply, constructor, have, intro, rw")
+::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : Function.Injective f ↔ ∀ a, f a = 1 → a = 1") (lemma := "injective_iff_map_eq_one") (new := "") (uses := "map_one, map_mul, map_inv, mul_inv_cancel, inv_inv, inv_eq_of_mul_eq_one_right, MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, apply, constructor, have, intro, rfl, rw")
 :::en
 *Boss: injective exactly when the kernel is trivial.* For the way back: `f (a * b⁻¹) = 1`.
 

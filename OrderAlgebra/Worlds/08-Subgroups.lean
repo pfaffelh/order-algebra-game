@@ -274,7 +274,7 @@ exact hx
 :::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rw")
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rfl, rw")
 :::en
 *Image and preimage of subgroups.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
 :::

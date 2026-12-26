@@ -36,7 +36,7 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 ```
 ::::
 
-::::leanonly (proof := "{α : Type} (s : Set α) : s ⊆ s") (lemma := "Set.Subset.refl") (new := "intro, exact") (uses := "exact, intro")
+::::leanonly (proof := "{α : Type} (s : Set α) : s ⊆ s") (lemma := "Set.Subset.refl") (new := "intro, exact, rfl") (uses := "exact, intro")
 :::en
 *Subset.* `s ⊆ t` means: every `x ∈ s` lies in `t`.
 :::
