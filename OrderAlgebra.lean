@@ -61,19 +61,17 @@ Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen
 :::
 
 :::en
-*Sources.* The levels come from three sources, and each level names its own:
+*Sources.* Many levels come from two sources, and such a level names its source:
 
 - *Formalising Mathematics 2025* by Bhavik Mehta and Kevin Buzzard, Imperial College London
   (`github.com/b-mehta/formalising-mathematics-notes`, Sections 5 to 7; Apache 2.0): the group axioms, the
   weak and the bad group, lattices, subgroups and homomorphisms.
 - *Mathematics in Lean* by Jeremy Avigad and Patrick Massot (`github.com/leanprover-community/mathematics_in_lean`,
   Sections 2.2, 2.5 and 9.1; Apache 2.0): the ring axioms, lattices and distributivity, subgroups.
-- The exercise sheets 2.3-a, 2.3-b, 2.3-c (sets and functions), 2.4-a (orders and lattices) and 2.5-a (the algebraic hierarchy) and the notes of
-  Peter Pfaffelhuber's Lean course at the University of Freiburg, which this game replaces.
 :::
 
 :::de
-*Quellen.* Die Level stammen aus drei Quellen, und jedes Level nennt seine:
+*Quellen.* Viele Level stammen aus zwei Quellen, und ein solches Level nennt seine Quelle:
 
 - *Formalising Mathematics 2025* von Bhavik Mehta und Kevin Buzzard, Imperial College London
   (`github.com/b-mehta/formalising-mathematics-notes`, Abschnitte 5 bis 7; Apache 2.0): die Gruppenaxiome,
@@ -81,8 +79,6 @@ Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen
 - *Mathematics in Lean* von Jeremy Avigad und Patrick Massot
   (`github.com/leanprover-community/mathematics_in_lean`, Abschnitte 2.2, 2.5 und 9.1; Apache 2.0): die
   Ringaxiome, Verbände und Distributivität, Untergruppen.
-- Die Übungsblätter 2.3-a, 2.3-b, 2.3-c (Mengen und Funktionen), 2.4-a (Ordnungen und Verbände) und 2.5-a (die algebraische Hierarchie) und das Skript
-  von Peter Pfaffelhubers Lean-Kurs an der Universität Freiburg, die dieses Spiel ersetzt.
 :::
 
 :::en

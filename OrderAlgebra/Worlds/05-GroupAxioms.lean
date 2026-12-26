@@ -59,13 +59,13 @@ rw [one_mul]
 :::en
 *Left cancellation.* `b` is `a⁻¹ * (a * b)`.
 
-Source: Lean course, sheet 2.5-a, exercise 2; *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Linkskürzung.* `b` ist `a⁻¹ * (a * b)`.
 
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 2; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::solution

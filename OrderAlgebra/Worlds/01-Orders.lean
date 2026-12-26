@@ -60,14 +60,10 @@ exact hcd
 ::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ t) (h2 : t ⊆ u) : s ⊆ u") (new := "") (uses := "le_trans, exact")
 :::en
 *Sets again.* On sets, `⊆` is the order `≤`: Lean reads `s ⊆ t` as `s ≤ t`. So `le_trans` proves what you proved in *Sets* with elements.
-
-Source: Lean course, sheet 2.3-a, exercise 4; world *Sets*.
 :::
 
 :::de
 *Wieder Mengen.* Auf Mengen ist `⊆` die Ordnung `≤`: Lean liest `s ⊆ t` als `s ≤ t`. Also beweist `le_trans`, was du in *Mengen* mit Elementen bewiesen hast.
-
-Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 4; Welt *Mengen*.
 :::
 
 :::solution
@@ -136,14 +132,10 @@ exact (h a).mp (le_refl a)
 ::::leanonly (proof := "{α : Type} [PartialOrder α] : Monotone (id : α → α)") (lemma := "monotone_id") (new := "") (uses := "eq_of_forall_ge_iff, le_refl, le_antisymm, le_trans, exact, intro")
 :::en
 *The identity is monotone.*
-
-Source: Lean course, sheet 2.4-a, exercise 6.
 :::
 
 :::de
 *Die Identität ist monoton.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 6.
 :::
 
 :::solution
@@ -157,14 +149,10 @@ exact h
 ::::leanonly (proof := "{α β : Type} [PartialOrder α] [PartialOrder β] (c : β) : Monotone (fun _ : α ↦ c)") (lemma := "monotone_const") (new := "") (uses := "le_refl, le_antisymm, le_trans, monotone_id, eq_of_forall_ge_iff, exact, intro")
 :::en
 *A constant is monotone.*
-
-Source: Lean course, sheet 2.4-a, exercise 9.
 :::
 
 :::de
 *Eine Konstante ist monoton.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 9.
 :::
 
 :::solution
@@ -178,14 +166,10 @@ exact le_refl c
 ::::leanonly (proof := "{α β γ : Type} [PartialOrder α] [PartialOrder β] [PartialOrder γ] {g : β → γ} {f : α → β} (hg : Monotone g) (hf : Monotone f) : Monotone (g ∘ f)") (lemma := "Monotone.comp") (new := "") (uses := "monotone_const, monotone_id, le_refl, eq_of_forall_ge_iff, apply, exact, intro")
 :::en
 *Composition.* `(g ∘ f) a` is `g (f a)`.
-
-Source: Lean course, sheet 2.4-a, exercise 8.
 :::
 
 :::de
 *Verkettung.* `(g ∘ f) a` ist `g (f a)`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 8.
 :::
 
 :::solution
@@ -228,14 +212,10 @@ exact Set.preimage_mono h
 ::::leanonly (proof := ": Monotone (fun n : ℕ ↦ 2 * n)") (new := "Nat.mul_le_mul_left") (uses := "Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, le_refl, apply, exact, intro")
 :::en
 *An example in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
-
-Source: Lean course, sheet 2.4-a, exercise 7.
 :::
 
 :::de
 *Ein Beispiel in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 7.
 :::
 
 :::solution
@@ -256,14 +236,10 @@ exact h
 ::::leanonly (proof := "{X : Type} : Antitone (fun s : Set X ↦ sᶜ)") (lemma := "compl_antitone") (new := "Set.compl_subset_compl") (uses := "Set.compl_subset_compl, Monotone.comp, monotone_const, Nat.mul_le_mul_left, monotone_id, exact, intro, rw")
 :::en
 *Complements.* A larger set has a smaller complement. On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
-
-Source: Lean course, sheet 2.4-a, exercise 10.
 :::
 
 :::de
 *Komplemente.* Eine größere Menge hat ein kleineres Komplement. Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 10.
 :::
 
 :::solution
@@ -313,14 +289,10 @@ exact h
 ::::leanonly (proof := "{X : Type} : Monotone (fun s : Set X ↦ sᶜᶜ)") (new := "") (uses := "Antitone.comp, compl_antitone, Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, apply, exact")
 :::en
 *Boss: the double complement.* Without looking at elements: from the last two levels.
-
-Source: Lean course, sheet 2.4-a, exercise 10.
 :::
 
 :::de
 *Boss: das doppelte Komplement.* Ohne Elemente anzuschauen: aus den letzten beiden Leveln.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 10.
 :::
 
 :::solution

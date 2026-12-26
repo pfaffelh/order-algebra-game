@@ -190,14 +190,10 @@ rw [neg_add_cancel]
 ::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : -a * b = -(a * b)") (lemma := "neg_mul") (new := "") (uses := "neg_eq_of_add_eq_zero_right, add_mul, add_comm, neg_add_cancel, zero_mul, mul_add, mul_zero, add_assoc, add_left_cancel, neg_neg, zero_add, apply, rw, symm")
 :::en
 *A sign in front.*
-
-Source: Lean course, sheet 2.5-a, exercise 5.
 :::
 
 :::de
 *Ein Vorzeichen vorne.*
-
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 5.
 :::
 
 :::solution
@@ -212,14 +208,10 @@ rw [← add_mul, add_comm a (-a), neg_add_cancel, zero_mul]
 ::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_neg, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, rw")
 :::en
 *Subtracting.* This holds in every commutative group, written with `+`.
-
-Source: Lean course, sheet 2.5-a, exercise 3.
 :::
 
 :::de
 *Abziehen.* Das gilt in jeder kommutativen Gruppe, mit `+` geschrieben.
-
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 3.
 :::
 
 :::solution
@@ -233,13 +225,13 @@ rw [sub_eq_add_neg, add_comm a b, add_assoc, add_comm a (-a), neg_add_cancel, ad
 :::en
 *Your reward: the tactic `ring`.* In a commutative ring it proves every equation that follows from the axioms by computing. From now on it is in your inventory.
 
-Source: Lean course, sheet 2.5-a, exercise 6; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Deine Belohnung: die Taktik `ring`.* In einem kommutativen Ring beweist sie jede Gleichung, die durch Rechnen aus den Axiomen folgt. Ab jetzt ist sie in deinem Inventar.
 
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 6; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -252,14 +244,10 @@ ring
 ::::leanonly (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', ring, rw")
 :::en
 *A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
-
-Source: Lean course, sheet 2.3-a, exercise 12.
 :::
 
 :::de
 *Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; dann `ring`.
-
-Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 12.
 :::
 
 :::solution
@@ -276,14 +264,10 @@ ring
 ::::leanonly (proof := "{R S : Type} [Ring R] [Ring S] (f : R →+* S) : f 0 = 0") (lemma := "map_zero") (new := "map_add") (uses := "add_left_cancel, map_add, add_zero, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, rw")
 :::en
 *Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
-
-Source: Lean course, sheet 2.5-a, exercise 10 and 11.
 :::
 
 :::de
 *Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`: `map_add f a b : f (a + b) = f a + f b`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
-
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 10 and 11.
 :::
 
 :::solution

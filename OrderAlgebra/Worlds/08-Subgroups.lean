@@ -32,13 +32,13 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::en
 *The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
 
-Source: Lean course, sheet 2.5-a, exercise 14 and 15; *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Die kleinste und die größte Untergruppe.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
 
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 14 and 15; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::solution
@@ -60,13 +60,13 @@ exact ⟨Subgroup.mem_bot.mp ha, Subgroup.mem_top a⟩
 :::en
 *Closed.*
 
-Source: Lean course, sheet 2.5-a, exercise 16 and 17; *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Abgeschlossen.*
 
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 16 and 17; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::solution
@@ -159,14 +159,10 @@ exact mul_mem ha h
 ::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a, a ∈ H ↔ a ∈ K) : H = K") (new := "Subgroup.ext") (uses := "Subgroup.ext, mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, exact, ext")
 :::en
 *The same elements, the same subgroup.*
-
-Source: Lean course, sheet 2.5-a, exercise 18.
 :::
 
 :::de
 *Dieselben Elemente, dieselbe Untergruppe.*
-
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 18.
 :::
 
 :::solution
@@ -281,14 +277,10 @@ exact hx
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rw")
 :::en
 *Image and preimage of subgroups.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
-
-Source: Lean course, notes chapter 2.4.
 :::
 
 :::de
 *Bild und Urbild von Untergruppen.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
-
-Quelle: Lean-Kurs, Skript Kapitel 2.4.
 :::
 
 :::solution

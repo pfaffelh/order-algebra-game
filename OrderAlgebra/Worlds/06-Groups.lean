@@ -81,13 +81,13 @@ rw [← mul_assoc, h1, one_mul]
 :::en
 *The inverse is unique.*
 
-Source: Lean course, sheet 2.5-a, exercise 4; *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Das Inverse ist eindeutig.*
 
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 4; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::solution
@@ -156,13 +156,13 @@ rw [inv_mul_cancel]
 :::en
 *The inverse of a product.* The order turns around.
 
-Source: Lean course, sheet 2.5-a, exercise 1; *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Das Inverse eines Produkts.* Die Reihenfolge dreht sich um.
 
-Quelle: Lean-Kurs, Blatt 2.5-a, Aufgabe 1; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution

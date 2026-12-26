@@ -29,14 +29,10 @@ gfp_def : gfp f = sSup {a | a ≤ f a}
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : a ≤ f a) : a ≤ gfp f") (lemma := "OrderHom.le_gfp") (new := "gfp_def") (uses := "gfp_def, le_sSup, sSup_le, sSup_empty, sSup_le_sSup, sup_inf_self, inf_sup_self, apply, exact, rw")
 :::en
 *Above every point that `f` moves up.*
-
-Source: Lean course, sheet 2.4-a, exercise 19.
 :::
 
 :::de
 *Über jedem Punkt, den `f` nach oben schiebt.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 19.
 :::
 
 :::solution
@@ -87,14 +83,10 @@ exact h
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (gfp f) = gfp f") (lemma := "OrderHom.map_gfp") (new := "") (uses := "OrderHom.gfp_le, le_trans, OrderHom.monotone, OrderHom.le_gfp, le_antisymm, gfp_def, Nat.le_div_iff_mul_le, le_bot_iff, le_top, apply, exact, have, intro")
 :::en
 *Knaster–Tarski, upside down.*
-
-Source: Lean course, sheet 2.4-a, exercise 18.
 :::
 
 :::de
 *Knaster–Tarski, auf den Kopf gestellt.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 18.
 :::
 
 :::solution
@@ -114,14 +106,10 @@ exact h
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] : gfp (OrderHom.id : α →o α) = ⊤") (new := "top_le_iff") (uses := "top_le_iff, OrderHom.le_gfp, le_refl, le_antisymm, le_top, bot_le, OrderHom.gfp_le, gfp_def, Nat.le_div_iff_mul_le, OrderHom.monotone, apply, exact, rw")
 :::en
 *The identity.* `top_le_iff : ⊤ ≤ a ↔ a = ⊤`.
-
-Source: Lean course, sheet 2.4-a, exercise 22.
 :::
 
 :::de
 *Die Identität.* `top_le_iff : ⊤ ≤ a ↔ a = ⊤`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 22.
 :::
 
 :::solution
@@ -144,14 +132,10 @@ exact le_top
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : lfp f ≤ gfp f") (lemma := "OrderHom.lfp_le_gfp") (new := "") (uses := "OrderHom.lfp_le_fixed, OrderHom.map_gfp, OrderHom.gfp_le, gfp_def, OrderHom.le_gfp, OrderHom.map_lfp, apply, exact")
 :::en
 *Least below greatest.*
-
-Source: Lean course, sheet 2.4-a, exercise 20.
 :::
 
 :::de
 *Der kleinste unter dem größten.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 20.
 :::
 
 :::solution
@@ -170,14 +154,10 @@ exact OrderHom.map_gfp f
 ::::leanonly (proof := "{X : Type} (f : Set X →o Set X) : ∃ A : Set X, f A = A") (new := "") (uses := "OrderHom.map_lfp, OrderHom.map_gfp, OrderHom.gfp_le, gfp_def, OrderHom.le_gfp, OrderHom.lfp_le_fixed, exact, use")
 :::en
 *Boss: a fixed point.* Every monotone map of the subsets of `X` has a fixed point.
-
-Source: Lean course, sheet 2.4-a, exercise 23.
 :::
 
 :::de
 *Boss: ein Fixpunkt.* Jede monotone Abbildung der Teilmengen von `X` hat einen Fixpunkt.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 23.
 :::
 
 :::solution

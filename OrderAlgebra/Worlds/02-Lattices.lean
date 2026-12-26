@@ -32,14 +32,10 @@ le_inf       : a ≤ b → a ≤ c → a ≤ b ⊓ c
 ::::leanonly (proof := "{α : Type} [Lattice α] (a b : α) : a ≤ a ⊔ b") (new := "le_sup_left") (uses := "le_sup_left, exact")
 :::en
 *Above `a`.* The first rule of `⊔`.
-
-Source: Lean course, sheet 2.4-a, exercise 3.
 :::
 
 :::de
 *Über `a`.* Die erste Regel von `⊔`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 3.
 :::
 
 :::solution
@@ -53,13 +49,13 @@ exact le_sup_left
 :::en
 *Commutative.* Two inequalities, each with `sup_le`.
 
-Source: Lean course, sheet 2.4-a, exercise 1; *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
 *Kommutativ.* Zwei Ungleichungen, jede mit `sup_le`.
 
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 1; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::solution
@@ -86,13 +82,13 @@ exact sup_le le_sup_right le_sup_left
 :::en
 *And the infimum.* The same, upside down.
 
-Source: Lean course, sheet 2.4-a, exercise 2; *Mathematics in Lean* (Avigad, Massot), Section 2.5.
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
 *Und das Infimum.* Dasselbe, auf den Kopf gestellt.
 
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::solution
@@ -118,14 +114,10 @@ exact le_inf inf_le_right inf_le_left
 ::::leanonly (proof := "{α : Type} (s t : Set α) : s ∩ t ⊆ s") (new := "") (uses := "inf_le_left, inf_le_right, le_inf, inf_comm, sup_comm, le_sup_right, exact")
 :::en
 *Sets again.* On sets, `∩` is the infimum `⊓` and `∪` the supremum `⊔`.
-
-Source: Lean course, sheet 2.3-a, exercise 2; world *Sets*.
 :::
 
 :::de
 *Wieder Mengen.* Auf Mengen ist `∩` das Infimum `⊓` und `∪` das Supremum `⊔`.
-
-Quelle: Lean-Kurs, Blatt 2.3-a, Aufgabe 2; Welt *Mengen*.
 :::
 
 :::solution
@@ -138,14 +130,10 @@ exact inf_le_left
 ::::leanonly (proof := "{α : Type} [Lattice α] (a : α) : a ⊔ a = a") (lemma := "sup_idem") (new := "") (uses := "le_antisymm, sup_le, le_refl, le_sup_left, le_inf, le_sup_right, inf_le_left, inf_le_right, inf_comm, sup_comm, apply, exact")
 :::en
 *Idempotent.*
-
-Source: Lean course, sheet 2.4-a, exercise 5.
 :::
 
 :::de
 *Idempotent.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 5.
 :::
 
 :::solution
@@ -238,13 +226,13 @@ exact le_sup_right
 :::en
 *Absorption.*
 
-Source: Lean course, sheet 2.4-a, exercise 4; *Mathematics in Lean* (Avigad, Massot), Section 2.5.
+Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
 *Absorption.*
 
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 4; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
+Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::solution

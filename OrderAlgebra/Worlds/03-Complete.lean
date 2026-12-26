@@ -35,13 +35,13 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 :::en
 *Bottom and top.*
 
-Source: Lean course, sheet 2.4-a, exercise 11 and 12; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
+Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Unten und oben.*
 
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 11 and 12; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
+Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::solution
@@ -61,14 +61,10 @@ exact ⟨bot_le, le_top⟩
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (s : Set α) (a : α) (ha : a ∈ s) : a ≤ sSup s") (new := "le_sSup") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, apply, exact")
 :::en
 *Below the supremum.*
-
-Source: Lean course, sheet 2.4-a, exercise 13.
 :::
 
 :::de
 *Unter dem Supremum.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 13.
 :::
 
 :::solution
@@ -172,14 +168,10 @@ exact h hb
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] : sSup (∅ : Set α) = ⊥") (lemma := "sSup_empty") (new := "") (uses := "le_bot_iff, sSup_le, Set.notMem_empty, le_antisymm, bot_le, le_sSup, le_top, sup_inf_self, inf_sup_self, sup_assoc, sSup_le_sSup, apply, exact, exfalso, intro, rw")
 :::en
 *The empty set.* `Set.notMem_empty x : x ∉ ∅`.
-
-Source: Lean course, sheet 2.4-a, exercise 14.
 :::
 
 :::de
 *Die leere Menge.* `Set.notMem_empty x : x ∉ ∅`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 14.
 :::
 
 :::solution
@@ -226,14 +218,10 @@ exact sSup_empty
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) : lfp f ≤ a") (lemma := "OrderHom.lfp_le") (new := "lfp_def, sInf_le") (uses := "lfp_def, sInf_le, sSup_empty, sSup_le_sSup, inf_le_inf_left, inf_le_left, apply, exact, rw")
 :::en
 *Below every point that `f` moves down.*
-
-Source: Lean course, sheet 2.4-a, exercise 16.
 :::
 
 :::de
 *Unter jedem Punkt, den `f` nach unten schiebt.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 16.
 :::
 
 :::solution
@@ -254,14 +242,10 @@ exact sInf_le h
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : ∀ b, f b ≤ b → a ≤ b) : a ≤ lfp f") (lemma := "OrderHom.le_lfp") (new := "le_sInf") (uses := "lfp_def, le_sInf, sInf_le, inf_le_inf_left, inf_le_left, OrderHom.lfp_le, sSup_empty, apply, exact, intro, rw")
 :::en
 *Above it.*
-
-Source: Lean course, notes chapter 2.4.
 :::
 
 :::de
 *Darüber.*
-
-Quelle: Lean-Kurs, Skript Kapitel 2.4.
 :::
 
 :::solution
@@ -284,14 +268,10 @@ exact h
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a = a) : lfp f ≤ a") (lemma := "OrderHom.lfp_le_fixed") (new := "") (uses := "OrderHom.lfp_le, lfp_def, OrderHom.le_lfp, le_sInf, sInf_le, apply, rw")
 :::en
 *Below every fixed point.*
-
-Source: Lean course, sheet 2.4-a, exercise 17.
 :::
 
 :::de
 *Unter jedem Fixpunkt.*
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 17.
 :::
 
 :::solution
@@ -311,14 +291,10 @@ rw [h]
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, le_top, OrderHom.le_lfp, lfp_def, OrderHom.lfp_le_fixed, Antitone.comp, apply, exact, rw")
 :::en
 *The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
-
-Source: Lean course, sheet 2.4-a, exercise 21.
 :::
 
 :::de
 *Die Identität.* Jeder Punkt ist ein Fixpunkt von `OrderHom.id`, und `OrderHom.id a` ist `a`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 21.
 :::
 
 :::solution
@@ -341,14 +317,10 @@ exact bot_le
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_succ_apply', OrderHom.monotone") (uses := "le_refl, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_bot_iff, le_top, Antitone.comp, le_antisymm, apply, exact, induction', rw")
 :::en
 *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
-
-Source: Lean course, sheet 2.4-a, exercise 24.
 :::
 
 :::de
 *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 24.
 :::
 
 :::solution
@@ -373,14 +345,10 @@ exact h
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, le_refl, apply, exact, have, intro")
 :::en
 *Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
-
-Source: Lean course, sheet 2.4-a, exercise 15; Lean course, notes chapter 2.4.
 :::
 
 :::de
 *Boss: Knaster–Tarski.* Zuerst `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` macht daraus ein eigenes Ziel. Die andere Ungleichung folgt dann daraus.
-
-Quelle: Lean-Kurs, Blatt 2.4-a, Aufgabe 15; Lean-Kurs, Skript Kapitel 2.4.
 :::
 
 :::solution

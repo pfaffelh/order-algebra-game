@@ -33,11 +33,9 @@ namespace `WeakGroup`.
 | 10 | Fields and Ideals | 8 | a field has only the ideals `⊥` and `⊤` |
 | 11 | The Greatest Fixed Point (extra) | 6 | every monotone map of `Set X` has a fixed point |
 
-`PLAN.md` has the plan the game was built from, and where the game differs from it.
-
 ## Sources
 
-Every level names its source in its text. The sources:
+A level taken from one of these sources names it in its text:
 
 - *Formalising Mathematics 2025* by Bhavik Mehta and Kevin Buzzard, Imperial College London,
   https://github.com/b-mehta/formalising-mathematics-notes (folder `FormalisingMathematics2025`,
@@ -50,10 +48,6 @@ Every level names its source in its text. The sources:
   https://github.com/leanprover-community/mathematics_in_lean (Apache 2.0; version cff0128 of
   28 October 2026). From there: the ring axioms and their first consequences (Section 2.2), lattices,
   absorption and distributivity (Section 2.5), subgroups and preimages (Section 9.1).
-- The exercise sheets 2.4-a *Orders and lattices* and 2.5-a *The algebraic hierarchy* and the notes
-  (chapters 2.4 and 2.5) of Peter Pfaffelhuber's Lean course at the University of Freiburg,
-  https://pfaffelh.github.io/leancourse/. Every exercise of the two sheets is a level of this game,
-  except 2.5-a, exercise 22 (see `PLAN.md`).
 - Mathlib itself, where a level proves a lemma under its Mathlib name that is in none of the above
   (`eq_of_forall_ge_iff`, `sup_le_iff`, `injective_iff_map_eq_one`, `Ideal.eq_bot_or_top`, …).
 
