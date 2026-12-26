@@ -4983,8 +4983,9 @@
   // [0, 1], the user)
   const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'Gfp': ['Complete'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
-  // (the rings beside the subgroups, from the groups on; the extra world beside all, from the complete lattices)
-  const COLUMN = { 'Rings': 1, 'Fields': 1, 'Gfp': 2 }
+  // (the rings beside the subgroups, from the groups on; the extra world right after Galois Connections, beside
+  // it, from the complete lattices: at the end its line ran past all of the algebra, the user 2026-12-26)
+  const COLUMN = { 'Rings': 1, 'Fields': 1, 'Gfp': 1 }
   const fetched = new Set()
   function worldMap() {
     const toc = document.querySelector('#toc'), worlds = worldLinks()

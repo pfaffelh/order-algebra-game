@@ -109,6 +109,8 @@ dein Spielstand bleibt in deinem Browser.
 
 {include 1 OrderAlgebra.Worlds.«04-Galois»}
 
+{include 1 OrderAlgebra.Worlds.«11-Gfp»}
+
 {include 1 OrderAlgebra.Worlds.«05-GroupAxioms»}
 
 {include 1 OrderAlgebra.Worlds.«06-Groups»}
@@ -120,7 +122,5 @@ dein Spielstand bleibt in deinem Browser.
 {include 1 OrderAlgebra.Worlds.«09-Rings»}
 
 {include 1 OrderAlgebra.Worlds.«10-Fields»}
-
-{include 1 OrderAlgebra.Worlds.«11-Gfp»}
 
 {include 1 OrderAlgebra.Lexicon}
