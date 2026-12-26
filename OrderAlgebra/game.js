@@ -5012,7 +5012,8 @@
   // and the comap of a homomorphism are a Galois connection; the user 2026-12-26: the map shows that both parts
   // are one game)
   // (and the Chinese Remainder Theorem at the end needs the lattices: ⊔, ⊓ and ⊤ of ideals, the user 2026-12-27)
-  const LANE = { 'Galois>Subgroups': 2, 'Lattices>CRT': 3 }
+  // (lanes may lie between columns: the names beside the tree keep their room)
+  const LANE = { 'Galois>Subgroups': 1.5, 'Lattices>CRT': 2 }
   const fetched = new Set()
   function worldMap() {
     const toc = document.querySelector('#toc'), worlds = worldLinks()
