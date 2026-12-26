@@ -4981,11 +4981,15 @@
   // drawing without putting back is a multi-stage experiment (each draw depends on the ones before). Since
   // 2026-12-07 (later) Binomial comes first, with Sequences in it; the side way in the middle column under
   // [0, 1], the user)
-  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'Gfp': ['Complete'] }
+  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms', 'Galois'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'Gfp': ['Complete'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
   // (the rings beside the subgroups, from the groups on; the extra world right after Galois Connections, beside
   // it, from the complete lattices: at the end its line ran past all of the algebra, the user 2026-12-26)
   const COLUMN = { 'Rings': 1, 'Fields': 1, 'Gfp': 1 }
+  // (a way over many rows in a lane of its own, beside all columns: Subgroups needs Galois Connections, the map
+  // and the comap of a homomorphism are a Galois connection; the user 2026-12-26: the map shows that both parts
+  // are one game)
+  const LANE = { 'Galois>Subgroups': 2 }
   const fetched = new Set()
   function worldMap() {
     const toc = document.querySelector('#toc'), worlds = worldLinks()
@@ -5010,7 +5014,7 @@
     const slug = w => /([^/]+)\/$/.exec(w.path)?.[1] ?? ''
     const r = 16, dx = 36, dy = 54, x0 = 22, y0 = 24
     const col = w => COLUMN[slug(w)] ?? 0
-    const cols = Math.max(...worlds.map(col)) + 1
+    const cols = Math.max(...worlds.map(col), ...Object.values(LANE)) + 1
     const at = i => ({ x: x0 + col(worlds[i]) * dx, y: y0 + i * dy })
     const lx = x0 + (cols - 1) * dx + r + 9
     const W2 = 250, H = y0 + (worlds.length - 1) * dy + 30
@@ -5024,9 +5028,10 @@
         if (j < 0) continue
         // (over more than one row: the S in the first row, then straight down in the column of the world, so
         // that the way does not touch the worlds in between, e.g. Binomial between Bernoulli and Multi-Stage)
-        const a = at(j), b = at(i), m = a.y + dy / 2, e = a.y + dy
+        const a = at(j), b = at(i), m = a.y + dy / 2, e = a.y + dy, lane = LANE[`${p}>${slug(w)}`], L = x0 + lane * dx
         map.append(svg('path', { class: 'pg-map-edge' + (finished(worlds[j]) ? ' pg-map-edge-done' : ''),
-          d: a.x === b.x ? `M${a.x},${a.y}L${b.x},${b.y}` : `M${a.x},${a.y}C${a.x},${m} ${b.x},${m} ${b.x},${e}L${b.x},${b.y}` }))
+          d: lane != null ? `M${a.x},${a.y}C${a.x},${m} ${L},${m} ${L},${e}L${L},${b.y - dy}C${L},${b.y - dy / 2} ${b.x},${b.y - dy / 2} ${b.x},${b.y}`
+          : a.x === b.x ? `M${a.x},${a.y}L${b.x},${b.y}` : `M${a.x},${a.y}C${a.x},${m} ${b.x},${m} ${b.x},${e}L${b.x},${b.y}` }))
       }
     })
     worlds.forEach((w, i) => {
