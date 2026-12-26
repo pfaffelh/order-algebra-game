@@ -2769,6 +2769,9 @@
       if (/^GaloisConnection\b/.test(t)) { names.push(pick('a', 'a1', 'a2'), pick('b', 'b1', 'b2')); break }
       if (/^Function\.(LeftInverse|RightInverse)\b/.test(t)) { names.push(pick('a', 'x', 'a1')); break }
       if (/^Function\.Surjective\b/.test(t)) { names.push(pick('b', 'y', 'b1')); break }
+      // (an equivalence, A ↔ B, ↔ binding weaker than ⊆ and →: nothing more to take; f '' a ⊆ b ↔ … gave
+      // intro a b x hx, which Lean refused, the user 2026-12-26, Galois Connections 7)
+      if (top(t, '↔') > 0) break
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
