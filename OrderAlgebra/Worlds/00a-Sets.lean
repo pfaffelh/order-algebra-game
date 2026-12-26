@@ -430,13 +430,78 @@ use s
 :::
 ::::
 
-::::leanonly (proof := ": (⋃ n : ℕ, Set.Icc (0 : ℝ) n) = Set.Ici 0") (new := "Set.mem_iUnion, Set.mem_Icc, Set.mem_Ici, exists_nat_ge") (uses := "Set.mem_iUnion, Set.mem_Ici, Set.mem_Icc, exists_nat_ge, Set.subset_sUnion_of_mem, Set.inter_union_distrib_left, Set.mem_sUnion, not_exists, constructor, exact, ext, intro, obtain, rw, use")
+::::leanonly (proof := "{α ι : Type} (s : ι → Set α) (i : ι) : s i ⊆ ⋃ i, s i") (lemma := "Set.subset_iUnion") (new := "Set.mem_iUnion") (uses := "Set.mem_iUnion, Set.subset_sUnion_of_mem, Set.inter_union_distrib_left, Set.mem_sUnion, not_exists, exact, intro, rw, use")
 :::en
-*Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
+*An indexed union.* `⋃ i, s i` is the union of the sets `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
 :::
 
 :::de
-*Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
+*Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+:::
+
+:::solution
+```
+intro x hx
+rw [Set.mem_iUnion]
+use i
+```
+:::
+:::solution
+```
+intro x hx
+rw [Set.mem_iUnion]
+exact ⟨i, hx⟩
+```
+:::
+:::solution
+```
+intro x hx
+exact Set.mem_iUnion.mpr ⟨i, hx⟩
+```
+:::
+::::
+
+::::leanonly (proof := "(x : ℝ) (hx : x ∈ Set.Ici 0) : ∃ n : ℕ, x ∈ Set.Icc (0 : ℝ) n") (new := "Set.mem_Icc, Set.mem_Ici, exists_nat_ge, simp_rw") (uses := "Set.mem_Ici, exists_nat_ge, Set.mem_Icc, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_iUnion, Set.mem_sUnion, exact, obtain, rw, simp_rw, use")
+:::en
+*In some interval [0, n].* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
+:::
+
+:::de
+*In einem Intervall [0, n].* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` schreibt um wie `rw`, auch unter einem gebundenen Namen wie dem `n` in `∃ n, …`.
+:::
+
+:::solution
+```
+rw [Set.mem_Ici] at hx
+obtain ⟨n, hn⟩ := exists_nat_ge x
+use n
+rw [Set.mem_Icc]
+exact ⟨hx, hn⟩
+```
+:::
+:::solution
+```
+simp_rw [Set.mem_Icc]
+rw [Set.mem_Ici] at hx
+obtain ⟨n, hn⟩ := exists_nat_ge x
+use n
+```
+:::
+:::solution
+```
+obtain ⟨n, hn⟩ := exists_nat_ge x
+exact ⟨n, hx, hn⟩
+```
+:::
+::::
+
+::::leanonly (proof := ": (⋃ n : ℕ, Set.Icc (0 : ℝ) n) = Set.Ici 0") (new := "") (uses := "Set.mem_iUnion, Set.mem_Ici, Set.mem_Icc, exists_nat_ge, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_sUnion, constructor, exact, ext, intro, obtain, rw, simp_rw, use")
+:::en
+*Boss: a union of intervals.* Every real number lies below a natural one.
+:::
+
+:::de
+*Boss: eine Vereinigung von Intervallen.* Jede reelle Zahl liegt unter einer natürlichen.
 :::
 
 :::solution
@@ -466,6 +531,19 @@ exact hn.1
 intro hx
 obtain ⟨n, hn⟩ := exists_nat_ge x
 exact ⟨n, hx, hn⟩
+```
+:::
+:::solution
+```
+ext x
+simp_rw [Set.mem_iUnion, Set.mem_Icc, Set.mem_Ici]
+constructor
+intro h
+obtain ⟨n, hn⟩ := h
+exact hn.1
+intro hx
+obtain ⟨n, hn⟩ := exists_nat_ge x
+use n
 ```
 :::
 ::::

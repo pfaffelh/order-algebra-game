@@ -234,11 +234,27 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 16.* *Boss: a union of intervals.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
+*Level 16.* *An indexed union.* `⋃ i, s i` is the union of the sets `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
 :::
 
 :::de
-*Level 16.* *Boss: eine Vereinigung von Intervallen.* `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`.
+*Level 16.* *Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+:::
+
+:::en
+*Level 17.* *In some interval [0, n].* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
+:::
+
+:::de
+*Level 17.* *In einem Intervall [0, n].* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` schreibt um wie `rw`, auch unter einem gebundenen Namen wie dem `n` in `∃ n, …`.
+:::
+
+:::en
+*Level 18.* *Boss: a union of intervals.* Every real number lies below a natural one.
+:::
+
+:::de
+*Level 18.* *Boss: eine Vereinigung von Intervallen.* Jede reelle Zahl liegt unter einer natürlichen.
 :::
 
 :::en
@@ -1447,13 +1463,21 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2; *Mathe
 :::
 
 :::en
-*Level 12.* *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+*Level 12.* *Inside, or an element outside.* `by_cases h : P` splits the proof in two cases: one with `h : P`, one with `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+:::
+
+:::de
+*Level 12.* *Enthalten, oder ein Element außerhalb.* `by_cases h : P` teilt den Beweis in zwei Fälle: einen mit `h : P`, einen mit `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+:::
+
+:::en
+*Level 13.* *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
 
 Source: a classic of algebra.
 :::
 
 :::de
-*Level 12.* *Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+*Level 13.* *Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
 
 Quelle: ein Klassiker der Algebra.
 :::
@@ -1604,13 +1628,21 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
-*Level 12.* *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
+*Level 12.* *Cancelling on the right.*
+:::
+
+:::de
+*Level 12.* *Kürzen von rechts.*
+:::
+
+:::en
+*Level 13.* *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 
 Source: a classic of algebra.
 :::
 
 :::de
-*Level 12.* *Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
+*Level 13.* *Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
 
 Quelle: ein Klassiker der Algebra.
 :::
@@ -1694,13 +1726,29 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 :::
 
 :::en
-*Level 8.* *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`. `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`, `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Level 8.* *Above a nonzero ideal.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+:::
+
+:::de
+*Level 8.* *Über einem Ideal ungleich null.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+:::
+
+:::en
+*Level 9.* *An ideal with a unit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+:::
+
+:::de
+*Level 9.* *Ein Ideal mit einer Einheit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+:::
+
+:::en
+*Level 10.* *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
 
 Source: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::de
-*Level 8.* *Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`. `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`, `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Level 10.* *Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`.
 
 Quelle: Mathlib, `Ideal.eq_bot_or_top`.
 :::

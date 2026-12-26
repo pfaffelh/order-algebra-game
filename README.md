@@ -19,7 +19,7 @@ namespace `WeakGroup`.
 
 | # | World | Levels | Boss |
 |---|---|---|---|
-| S | Sets | 16 | a union of intervals: `⋃ n, [0, n] = [0, ∞)` |
+| S | Sets | 18 | a union of intervals: `⋃ n, [0, n] = [0, ∞)` |
 | F | Functions | 17 | injective: the preimage of the image is the set |
 | 1 | Orders | 12 | the double complement is monotone |
 | 2 | Lattices | 13 | distributive one way, so the other way too |
@@ -28,9 +28,9 @@ namespace `WeakGroup`.
 | 5 | Group Axioms | 7 | a weak group is a group |
 | 6 | Groups | 8 | `g * g = 1` for all `g` makes a group commutative (then the tactic `group`) |
 | 7 | Homomorphisms | 7 | injective exactly when the kernel is trivial |
-| 8 | Subgroups | 12 | a union of two subgroups closed under `*`: one contains the other |
-| 9 | Rings | 12 | a Boolean ring is commutative (`ring` on the way) |
-| 10 | Fields and Ideals | 8 | a field has only the ideals `⊥` and `⊤` |
+| 8 | Subgroups | 13 | a union of two subgroups closed under `*`: one contains the other |
+| 9 | Rings | 13 | a Boolean ring is commutative (`ring` on the way) |
+| 10 | Fields and Ideals | 10 | a field has only the ideals `⊥` and `⊤` |
 | 11 | The Greatest Fixed Point (extra) | 6 | every monotone map of `Set X` has a fixed point |
 
 ## Sources

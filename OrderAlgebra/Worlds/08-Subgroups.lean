@@ -337,15 +337,55 @@ exact Subgroup.gc_map_comap f
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ≤ K ∨ ∃ a ∈ H, a ∉ K") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, Subgroup.gc_map_comap, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.l_sup, by_cases, exact, exfalso, intro, left, right")
 :::en
-*Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+*Inside, or an element outside.* `by_cases h : P` splits the proof in two cases: one with `h : P`, one with `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+:::
+
+:::de
+*Enthalten, oder ein Element außerhalb.* `by_cases h : P` teilt den Beweis in zwei Fälle: einen mit `h : P`, einen mit `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+:::
+
+:::solution
+```
+by_cases hHK : H ≤ K
+left
+exact hHK
+right
+exact exists_of_not_le hHK
+```
+:::
+:::solution
+```
+by_cases hHK : H ≤ K
+exact Or.inl hHK
+exact Or.inr (exists_of_not_le hHK)
+```
+:::
+:::solution
+```
+by_cases h : ∃ a ∈ H, a ∉ K
+right
+exact h
+left
+intro a ha
+by_cases haK : a ∈ K
+exact haK
+exfalso
+exact h ⟨a, ha, haK⟩
+```
+:::
+::::
+
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
+:::en
+*Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
 
 Source: a classic of algebra.
 :::
 
 :::de
-*Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`; `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+*Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
 
 Quelle: ein Klassiker der Algebra.
 :::

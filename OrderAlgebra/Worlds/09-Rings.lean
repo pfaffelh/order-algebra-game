@@ -284,7 +284,39 @@ rw [← map_add, zero_add, add_zero]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "add_right_cancel") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = c + b) : a = c") (lemma := "add_right_cancel") (new := "") (uses := "add_comm, add_left_cancel, add_assoc, neg_add_cancel, add_zero, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, exact, have, rw")
+:::en
+*Cancelling on the right.*
+:::
+
+:::de
+*Kürzen von rechts.*
+:::
+
+:::solution
+```
+rw [add_comm a b, add_comm c b] at h
+exact add_left_cancel h
+```
+:::
+:::solution
+```
+apply add_left_cancel (a := b)
+rw [add_comm b a, add_comm b c]
+exact h
+```
+:::
+:::solution
+```
+have h2 : a + b + -b = c + b + -b
+rw [h]
+rw [add_assoc, add_assoc, add_comm b (-b), neg_add_cancel, add_zero, add_zero] at h2
+exact h2
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
 :::en
 *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 

@@ -168,15 +168,75 @@ decide
 :::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, Ideal.mul_mem_left") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, div_mul_cancel₀, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, Subgroup.mem_map, by_cases, exact, left, obtain, right, rw")
+::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, apply, constructor, exact, intro, obtain, rw, use")
 :::en
-*Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`. `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`, `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Above a nonzero ideal.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+:::
+
+:::de
+*Über einem Ideal ungleich null.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+:::
+
+:::solution
+```
+rw [Submodule.ne_bot_iff] at hI ⊢
+obtain ⟨x, hx, hx0⟩ := hI
+use x
+constructor
+exact hIJ hx
+exact hx0
+```
+:::
+:::solution
+```
+obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff I).mp hI
+exact (Submodule.ne_bot_iff J).mpr ⟨x, hIJ hx, hx0⟩
+```
+:::
+:::solution
+```
+intro hJ
+apply hI
+rw [hJ] at hIJ
+exact le_bot_iff.mp hIJ
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) (hx : x ∈ I) (h : y * x = 1) : I = ⊤") (lemma := "Ideal.eq_top_of_unit_mem") (new := "Ideal.eq_top_iff_one, Ideal.mul_mem_left") (uses := "Ideal.eq_top_iff_one, Ideal.mul_mem_left, div_mul_cancel₀, ne_bot_of_le_ne_bot, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, exact, have, rw")
+:::en
+*An ideal with a unit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+:::
+
+:::de
+*Ein Ideal mit einer Einheit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+:::
+
+:::solution
+```
+rw [Ideal.eq_top_iff_one, ← h]
+exact Ideal.mul_mem_left I y hx
+```
+:::
+:::solution
+```
+rw [Ideal.eq_top_iff_one]
+have h1 := Ideal.mul_mem_left I y hx
+rw [h] at h1
+exact h1
+```
+:::
+::::
+
+::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, div_mul_cancel₀, ne_bot_of_le_ne_bot, apply, by_cases, exact, left, obtain, right, rw")
+:::en
+*Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
 
 Source: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::de
-*Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`. `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`, `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`.
 
 Quelle: Mathlib, `Ideal.eq_bot_or_top`.
 :::
@@ -190,6 +250,18 @@ right
 obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff I).mp h
 rw [Ideal.eq_top_iff_one, ← mul_inv_cancel₀ hx0, mul_comm]
 exact Ideal.mul_mem_left I x⁻¹ hx
+```
+:::
+:::solution
+```
+by_cases h : I = ⊥
+left
+exact h
+right
+obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff I).mp h
+apply Ideal.eq_top_of_unit_mem I x x⁻¹ hx
+rw [mul_comm]
+exact mul_inv_cancel₀ hx0
 ```
 :::
 ::::
