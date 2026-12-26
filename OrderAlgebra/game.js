@@ -2772,6 +2772,8 @@
       // (an equivalence, A ↔ B, ↔ binding weaker than ⊆ and →: nothing more to take; f '' a ⊆ b ↔ … gave
       // intro a b x hx, which Lean refused, the user 2026-12-26, Galois Connections 7)
       if (top(t, '↔') > 0) break
+      // (and at A ∧ B, A ∨ B: s = t → s ⊆ t ∧ t ⊆ s gave intro h a ha, the user 2026-12-26, Sets 9)
+      if (top(t, '∧') > 0 || top(t, '∨') > 0) break
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
