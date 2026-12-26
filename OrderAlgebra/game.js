@@ -3839,7 +3839,8 @@
       const bool = /\b(Bool|true|false|Ber)\b/.test(String(this.goals?.[0] ?? this.statement ?? ''))
       // (in the real numbers: the numbers of the goal and ×, for a factor as in linear_combination 2 * h)
       const goal = String(this.goals?.[0] ?? this.statement ?? '')
-      const nums = /ℝ/.test(goal) ? [...new Set(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])].slice(0, 4) : []
+      // (and in ℕ and ℤ, with 0 and 1 always: h 0 for a surjection onto ℕ, the user 2026-12-26, Functions 15)
+      const nums = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? '')) ? [...new Set(['0', '1', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : []
       // (a name of a fact, a hypothesis as h : P true = Q true, is used as a theorem of the inventory:
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
       const facts = new Set(this.vars().filter(v => isFact(v.type)).map(v => v.name))

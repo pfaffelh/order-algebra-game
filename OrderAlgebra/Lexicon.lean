@@ -402,13 +402,13 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 16.* *Surjective: image of the preimage.* Every `y` is a value, `hf y : ∃ x, f x = y`.
+*Level 16.* *Surjective: image of the preimage.*
 
 Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
-*Level 16.* *Surjektiv: Bild des Urbilds.* Jedes `y` ist ein Wert, `hf y : ∃ x, f x = y`.
+*Level 16.* *Surjektiv: Bild des Urbilds.*
 
 Quelle: Mathlib, `Set.image_preimage_eq`.
 :::

@@ -538,7 +538,7 @@ exact h y
 :::
 ::::
 
-::::leanonly (proof := ": Function.Injective (fun n : ℕ ↦ n + 1) ∧ ¬ Function.Surjective (fun n : ℕ ↦ n + 1)") (new := "Nat.add_right_cancel, Nat.succ_ne_zero") (uses := "Nat.add_right_cancel, Nat.succ_ne_zero, Function.RightInverse.surjective, Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, apply, constructor, exact, intro, obtain")
+::::leanonly (proof := ": Function.Injective (fun n : ℕ ↦ n + 1) ∧ ¬ Function.Surjective (fun n : ℕ ↦ n + 1)") (new := "Nat.add_right_cancel, Nat.succ_ne_zero") (uses := "Nat.add_right_cancel, Nat.succ_ne_zero, Function.RightInverse.surjective, Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, apply, constructor, exact, have, intro, obtain")
 :::en
 *The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
 :::
@@ -569,17 +569,28 @@ apply Nat.succ_ne_zero n
 exact hn
 ```
 :::
+:::solution
+```
+constructor
+intro a b h
+exact Nat.add_right_cancel h
+intro h
+have h2 := h 0
+obtain ⟨n, hn⟩ := h2
+exact Nat.succ_ne_zero n hn
+```
+:::
 ::::
 
 ::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
-*Surjective: image of the preimage.* Every `y` is a value, `hf y : ∃ x, f x = y`.
+*Surjective: image of the preimage.*
 
 Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
-*Surjektiv: Bild des Urbilds.* Jedes `y` ist ein Wert, `hf y : ∃ x, f x = y`.
+*Surjektiv: Bild des Urbilds.*
 
 Quelle: Mathlib, `Set.image_preimage_eq`.
 :::
