@@ -266,11 +266,11 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-Image and preimage of a function `f : α → β`, and the properties *injective* and *surjective*. The preimage keeps all operations on sets; the image keeps unions, but intersections only up to `⊆`.
+Image and preimage of a function `f : α → β`, and the properties *injective* and *surjective*. In many levels you first choose what holds: tap the gap ▢ in the statement.
 :::
 
 :::de
-Bild und Urbild einer Funktion `f : α → β`, und die Eigenschaften *injektiv* und *surjektiv*. Das Urbild verträgt sich mit allen Mengenoperationen; das Bild mit Vereinigungen, mit Durchschnitten aber nur bis auf `⊆`.
+Bild und Urbild einer Funktion `f : α → β`, und die Eigenschaften *injektiv* und *surjektiv*. In vielen Leveln wählst du zuerst, was gilt: Tippe auf die Lücke ▢ in der Aussage.
 :::
 
 ```
@@ -346,81 +346,97 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 9.* *Injective.* `Function.Injective f` means `∀ a b, f a = f b → a = b`; `intro a b h` takes `a`, `b` and the equation. `rw [Function.injective_def] at hf` writes the definition out.
+*Level 9.* *Image of the preimage, for every `f`.*
 :::
 
 :::de
-*Level 9.* *Injektiv.* `Function.Injective f` heißt `∀ a b, f a = f b → a = b`; `intro a b h` nimmt `a`, `b` und die Gleichung. `rw [Function.injective_def] at hf` schreibt die Definition aus.
+*Level 9.* *Bild des Urbilds, für jedes `f`.*
 :::
 
 :::en
-*Level 10.* *Surjective.* `Function.Surjective f` means `∀ y, ∃ x, f x = y`.
+*Level 10.* *Preimage of the image, for every `f`.*
 :::
 
 :::de
-*Level 10.* *Surjektiv.* `Function.Surjective f` heißt `∀ y, ∃ x, f x = y`.
+*Level 10.* *Urbild des Bilds, für jedes `f`.*
 :::
 
 :::en
-*Level 11.* *Back from the composition (1).* If `g ∘ f` is injective, so is `f`.
+*Level 11.* *Injective.* `Function.Injective f` means `∀ a b, f a = f b → a = b`; `intro a b h` takes `a`, `b` and the equation. `rw [Function.injective_def] at hf` writes the definition out.
 :::
 
 :::de
-*Level 11.* *Zurück aus der Verkettung (1).* Ist `g ∘ f` injektiv, dann auch `f`.
+*Level 11.* *Injektiv.* `Function.Injective f` heißt `∀ a b, f a = f b → a = b`; `intro a b h` nimmt `a`, `b` und die Gleichung. `rw [Function.injective_def] at hf` schreibt die Definition aus.
 :::
 
 :::en
-*Level 12.* *Back from the composition (2).* If `g ∘ f` is surjective, so is `g`.
+*Level 12.* *Surjective.* `Function.Surjective f` means `∀ y, ∃ x, f x = y`.
 :::
 
 :::de
-*Level 12.* *Zurück aus der Verkettung (2).* Ist `g ∘ f` surjektiv, dann auch `g`.
+*Level 12.* *Surjektiv.* `Function.Surjective f` heißt `∀ y, ∃ x, f x = y`.
 :::
 
 :::en
-*Level 13.* *A left inverse.* `Function.LeftInverse k f` means `∀ x, k (f x) = x`; so `h a : k (f a) = a`.
+*Level 13.* *Back from the composition (1).* If `g ∘ f` is injective, so is `f`.
 :::
 
 :::de
-*Level 13.* *Ein Linksinverses.* `Function.LeftInverse k f` heißt `∀ x, k (f x) = x`; also ist `h a : k (f a) = a`.
+*Level 13.* *Zurück aus der Verkettung (1).* Ist `g ∘ f` injektiv, dann auch `f`.
 :::
 
 :::en
-*Level 14.* *A right inverse.* `Function.RightInverse k f` means `∀ y, f (k y) = y`.
+*Level 14.* *Back from the composition (2).* If `g ∘ f` is surjective, so is `g`.
 :::
 
 :::de
-*Level 14.* *Ein Rechtsinverses.* `Function.RightInverse k f` heißt `∀ y, f (k y) = y`.
+*Level 14.* *Zurück aus der Verkettung (2).* Ist `g ∘ f` surjektiv, dann auch `g`.
 :::
 
 :::en
-*Level 15.* *The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+*Level 15.* *A left inverse.* `Function.LeftInverse k f` means `∀ x, k (f x) = x`; so `h a : k (f a) = a`.
 :::
 
 :::de
-*Level 15.* *Der Nachfolger.* Injektiv, aber `0` ist kein Wert. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+*Level 15.* *Ein Linksinverses.* `Function.LeftInverse k f` heißt `∀ x, k (f x) = x`; also ist `h a : k (f a) = a`.
 :::
 
 :::en
-*Level 16.* *Surjective: image of the preimage.*
+*Level 16.* *A right inverse.* `Function.RightInverse k f` means `∀ y, f (k y) = y`.
+:::
+
+:::de
+*Level 16.* *Ein Rechtsinverses.* `Function.RightInverse k f` heißt `∀ y, f (k y) = y`.
+:::
+
+:::en
+*Level 17.* *The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+:::
+
+:::de
+*Level 17.* *Der Nachfolger.* Injektiv, aber `0` ist kein Wert. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+:::
+
+:::en
+*Level 18.* *Surjective: image of the preimage.*
 
 Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
-*Level 16.* *Surjektiv: Bild des Urbilds.*
+*Level 18.* *Surjektiv: Bild des Urbilds.*
 
 Quelle: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::en
-*Level 17.* *Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
+*Level 19.* *Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
 
 Source: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::de
-*Level 17.* *Boss: injektiv, Urbild des Bilds.* Für eine nicht injektive Funktion stimmt das nicht: `f '' s` erfasst auch die anderen Punkte mit demselben Wert.
+*Level 19.* *Boss: injektiv, Urbild des Bilds.* Für eine nicht injektive Funktion stimmt das nicht: `f '' s` erfasst auch die anderen Punkte mit demselben Wert.
 
 Quelle: Mathlib, `Set.preimage_image_eq`.
 :::

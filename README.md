@@ -20,7 +20,7 @@ namespace `WeakGroup`.
 | # | World | Levels | Boss |
 |---|---|---|---|
 | S | Sets | 18 | a union of intervals: `⋃ n, [0, n] = [0, ∞)` |
-| F | Functions | 17 | injective: the preimage of the image is the set |
+| F | Functions | 19 | injective: the preimage of the image is the set |
 | 1 | Orders | 12 | the double complement is monotone |
 | 2 | Lattices | 13 | distributive one way, so the other way too |
 | 3 | Complete Lattices | 13 | Knaster–Tarski: `f (lfp f) = lfp f` |

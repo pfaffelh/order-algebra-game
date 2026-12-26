@@ -43,8 +43,9 @@ def levels_of(path):
             key, default = CONTEXT[kind]
             out.append({'kind': kind, 'edition': edition, 'play': attr(l, 'play') or '', 'start': attr(l, 'start') or '',
                         # (gaps ⟦…⟧: Lean gets the statement filled as meant; the filling, for the playthrough)
-                        # (⟦!x ‖ x, !x, false⟧: what is meant, before ‖)
-                        'proof': re.sub(r'⟦([^⟧‖]*)(‖[^⟧]*)?⟧', lambda m: '(' + m.group(1).strip() + ')', attr(l, 'proof')) if attr(l, 'proof') else None,
+                        # (⟦!x ‖ x, !x, false⟧: what is meant, before ‖; in parentheses only with a blank: ⟦⊆ ‖ ⊆, =, ⊇⟧ is a
+                        # relation, (⊆) would not parse)
+                        'proof': re.sub(r'⟦([^⟧‖]*)(‖[^⟧]*)?⟧', lambda m: ('(' + m.group(1).strip() + ')') if ' ' in m.group(1).strip() else m.group(1).strip(), attr(l, 'proof')) if attr(l, 'proof') else None,
                         'gaps': [g.strip() for g in re.findall(r'⟦([^⟧‖]*)(?:‖[^⟧]*)?⟧', attr(l, 'proof') or '')],
                         'lemma': attr(l, 'lemma'), 'board': attr(l, 'board') or '', 'solution': solution, 'solutions': solutions,
                         'new': [x.strip() for x in (attr(l, 'new') or '').split(',') if x.strip()],

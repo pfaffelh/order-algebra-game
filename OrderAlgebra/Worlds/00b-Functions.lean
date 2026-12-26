@@ -14,11 +14,11 @@ file := "Functions"
 
 ::::hint (anchor := "intro")
 :::en
-Image and preimage of a function `f : α → β`, and the properties *injective* and *surjective*. The preimage keeps all operations on sets; the image keeps unions, but intersections only up to `⊆`.
+Image and preimage of a function `f : α → β`, and the properties *injective* and *surjective*. In many levels you first choose what holds: tap the gap ▢ in the statement.
 :::
 
 :::de
-Bild und Urbild einer Funktion `f : α → β`, und die Eigenschaften *injektiv* und *surjektiv*. Das Urbild verträgt sich mit allen Mengenoperationen; das Bild mit Vereinigungen, mit Durchschnitten aber nur bis auf `⊆`.
+Bild und Urbild einer Funktion `f : α → β`, und die Eigenschaften *injektiv* und *surjektiv*. In vielen Leveln wählst du zuerst, was gilt: Tippe auf die Lücke ▢ in der Aussage.
 :::
 
 ```
@@ -30,7 +30,7 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 ```
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (U V : Set β) : f ⁻¹' (U ∩ V) = f ⁻¹' U ∩ f ⁻¹' V") (lemma := "Set.preimage_inter") (new := "Set.mem_preimage") (uses := "Set.mem_preimage, Set.mem_inter_iff, constructor, exact, ext, intro, rfl, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U V : Set β) : f ⁻¹' (U ∩ V) = f ⁻¹' U ⟦∩ ‖ ∩, ∪⟧ f ⁻¹' V") (lemma := "Set.preimage_inter") (new := "Set.mem_preimage") (uses := "Set.mem_preimage, Set.mem_inter_iff, constructor, exact, ext, intro, rfl, rw")
 :::en
 *Preimage.* `f ⁻¹' U` is the set of all `x` with `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
 :::
@@ -63,7 +63,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (U V : Set β) : f ⁻¹' (U ∪ V) = f ⁻¹' U ∪ f ⁻¹' V") (lemma := "Set.preimage_union") (new := "") (uses := "Set.mem_preimage, Set.mem_union, Set.preimage_inter, Set.mem_inter_iff, constructor, exact, ext, intro, rfl, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U V : Set β) : f ⁻¹' (U ∪ V) = f ⁻¹' U ⟦∪ ‖ ∪, ∩⟧ f ⁻¹' V") (lemma := "Set.preimage_union") (new := "") (uses := "Set.mem_preimage, Set.mem_union, Set.preimage_inter, Set.mem_inter_iff, constructor, exact, ext, intro, rfl, rw")
 :::en
 *Preimage of a union.*
 :::
@@ -96,7 +96,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} {U V : Set β} (h : U ⊆ V) : f ⁻¹' U ⊆ f ⁻¹' V") (lemma := "Set.preimage_mono") (new := "") (uses := "Set.mem_preimage, Set.preimage_inter, Set.preimage_union, Set.mem_union, Set.mem_inter_iff, apply, exact, intro, rw")
+::::leanonly (proof := "{α β : Type} {f : α → β} {U V : Set β} (h : U ⊆ V) : f ⁻¹' U ⟦⊆ ‖ ⊆, =, ⊇⟧ f ⁻¹' V") (lemma := "Set.preimage_mono") (new := "") (uses := "Set.mem_preimage, Set.preimage_inter, Set.preimage_union, Set.mem_union, Set.mem_inter_iff, apply, exact, intro, rw")
 :::en
 *The preimage keeps `⊆`.*
 :::
@@ -161,7 +161,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⊆ f '' t") (lemma := "Set.image_mono") (new := "Set.mem_image") (uses := "Set.mem_image, Set.mem_preimage, Set.preimage_mono, Set.preimage_union, Set.preimage_inter, Set.preimage_comp, exact, intro, obtain, rfl, rw, use")
+::::leanonly (proof := "{α β : Type} {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⟦⊆ ‖ ⊆, =, ⊇⟧ f '' t") (lemma := "Set.image_mono") (new := "Set.mem_image") (uses := "Set.mem_image, Set.mem_preimage, Set.preimage_mono, Set.preimage_union, Set.preimage_inter, Set.preimage_comp, exact, intro, obtain, rfl, rw, use")
 :::en
 *Image.* `f '' s` is the set of all `f x` with `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` takes the `x` and puts `f x` for `y` everywhere.
 :::
@@ -196,7 +196,7 @@ exact ⟨h hx, rfl⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t") (lemma := "Set.image_inter_subset") (new := "") (uses := "Set.mem_inter_iff, Set.subset_inter, Set.image_mono, Set.inter_subset_left, Set.mem_image, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, apply, constructor, exact, intro, obtain, rfl, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∩ t) ⟦⊆ ‖ ⊆, =, ⊇⟧ f '' s ∩ f '' t") (lemma := "Set.image_inter_subset") (new := "") (uses := "Set.mem_inter_iff, Set.subset_inter, Set.image_mono, Set.inter_subset_left, Set.mem_image, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, apply, constructor, exact, intro, obtain, rfl, rw")
 :::en
 *Image of an intersection.* Only `⊆`: two different points can have the same image.
 :::
@@ -292,7 +292,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) = U ∩ Set.range f") (lemma := "Set.image_preimage_eq_inter_range") (new := "Set.mem_range") (uses := "Set.mem_image, Set.mem_inter_iff, Set.mem_range, Set.mem_preimage, Set.image_mono, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, constructor, exact, ext, intro, obtain, rfl, rw, use")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) = U ⟦∩ ‖ ∩, ∪⟧ Set.range f") (lemma := "Set.image_preimage_eq_inter_range") (new := "Set.mem_range") (uses := "Set.mem_image, Set.mem_inter_iff, Set.mem_range, Set.mem_preimage, Set.image_mono, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, constructor, exact, ext, intro, obtain, rfl, rw, use")
 :::en
 *Image of the preimage.* `Set.range f` is the set of all values: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
 :::
@@ -345,7 +345,71 @@ exact ⟨hy, rfl⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f)") (lemma := "Function.Injective.comp") (new := "Function.injective_def") (uses := "Function.injective_def, Set.image_preimage_eq_inter_range, Set.image_comp, Set.mem_range, Set.mem_image, apply, exact, intro, rw")
+::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⟦⊆ ‖ ⊆, =, ⊇⟧ U") (lemma := "Set.image_preimage_subset") (new := "") (uses := "Set.image_preimage_eq_inter_range, Set.inter_subset_left, Set.mem_image, Set.mem_preimage, Set.image_mono, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, exact, intro, obtain, rfl, rw")
+:::en
+*Image of the preimage, for every `f`.*
+:::
+
+:::de
+*Bild des Urbilds, für jedes `f`.*
+:::
+
+:::solution
+```
+intro y hy
+obtain ⟨x, hx, rfl⟩ := hy
+exact hx
+```
+:::
+:::solution
+```
+rw [Set.image_preimage_eq_inter_range]
+exact Set.inter_subset_left
+```
+:::
+:::solution
+```
+intro y hy
+rw [Set.mem_image] at hy
+obtain ⟨x, hx, h⟩ := hy
+rw [← h]
+exact hx
+```
+:::
+::::
+
+::::leanonly (proof := "{α β : Type} (f : α → β) (s : Set α) : s ⟦⊆ ‖ ⊆, =, ⊇⟧ f ⁻¹' (f '' s)") (lemma := "Set.subset_preimage_image") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.image_preimage_eq_inter_range, Set.image_mono, Set.preimage_comp, Set.preimage_mono, exact, intro, rfl, rw, use")
+:::en
+*Preimage of the image, for every `f`.*
+:::
+
+:::de
+*Urbild des Bilds, für jedes `f`.*
+:::
+
+:::solution
+```
+intro x hx
+exact ⟨x, hx, rfl⟩
+```
+:::
+:::solution
+```
+intro x hx
+rw [Set.mem_preimage]
+exact ⟨x, hx, rfl⟩
+```
+:::
+:::solution
+```
+intro x hx
+rw [Set.mem_preimage, Set.mem_image]
+use x
+```
+:::
+::::
+
+::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f)") (lemma := "Function.Injective.comp") (new := "Function.injective_def") (uses := "Function.injective_def, Set.image_preimage_eq_inter_range, Set.mem_image, Set.image_mono, Set.preimage_comp, apply, exact, intro, rw")
 :::en
 *Injective.* `Function.Injective f` means `∀ a b, f a = f b → a = b`; `intro a b h` takes `a`, `b` and the equation. `rw [Function.injective_def] at hf` writes the definition out.
 :::
@@ -377,7 +441,7 @@ exact hf a b (hg (f a) (f b) h)
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (hg : Function.Surjective g) (hf : Function.Surjective f) : Function.Surjective (g ∘ f)") (lemma := "Function.Surjective.comp") (new := "") (uses := "Function.comp_apply, Function.Injective.comp, Set.image_preimage_eq_inter_range, Function.injective_def, Set.mem_range, exact, intro, obtain, rfl, rw, use")
+::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (hg : Function.Surjective g) (hf : Function.Surjective f) : Function.Surjective (g ∘ f)") (lemma := "Function.Surjective.comp") (new := "") (uses := "Function.comp_apply, Function.Injective.comp, Function.injective_def, Set.image_preimage_eq_inter_range, Set.mem_image, exact, intro, obtain, rfl, rw, use")
 :::en
 *Surjective.* `Function.Surjective f` means `∀ y, ∃ x, f x = y`.
 :::
@@ -414,7 +478,7 @@ exact ⟨x, hy⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (h : Function.Injective (g ∘ f)) : Function.Injective f") (lemma := "Function.Injective.of_comp") (new := "") (uses := "Function.comp_apply, Function.injective_def, Function.Surjective.comp, Function.Injective.comp, Set.mem_range, Set.image_preimage_eq_inter_range, apply, exact, have, intro, rw")
+::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (h : Function.Injective (g ∘ f)) : Function.Injective ⟦f ‖ f, g⟧") (lemma := "Function.Injective.of_comp") (new := "") (uses := "Function.comp_apply, Function.injective_def, Function.Surjective.comp, Function.Injective.comp, Set.image_preimage_eq_inter_range, Set.mem_image, apply, exact, have, intro, rw")
 :::en
 *Back from the composition (1).* If `g ∘ f` is injective, so is `f`.
 :::
@@ -448,7 +512,7 @@ rw [Function.comp_apply, Function.comp_apply, hab]
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (h : Function.Surjective (g ∘ f)) : Function.Surjective g") (lemma := "Function.Surjective.of_comp") (new := "") (uses := "Function.Injective.of_comp, Function.Surjective.comp, Function.injective_def, Function.Injective.comp, exact, intro, obtain, rfl, use")
+::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (h : Function.Surjective (g ∘ f)) : Function.Surjective ⟦g ‖ g, f⟧") (lemma := "Function.Surjective.of_comp") (new := "") (uses := "Function.Injective.of_comp, Function.Surjective.comp, Function.injective_def, Function.Injective.comp, exact, intro, obtain, rfl, use")
 :::en
 *Back from the composition (2).* If `g ∘ f` is surjective, so is `g`.
 :::
@@ -481,7 +545,7 @@ exact ⟨f x, rfl⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} {k : β → α} (h : Function.LeftInverse k f) : Function.Injective f") (lemma := "Function.LeftInverse.injective") (new := "") (uses := "Function.Surjective.of_comp, Function.Injective.of_comp, Function.Surjective.comp, Function.injective_def, exact, have, intro, rw")
+::::leanonly (proof := "{α β : Type} {f : α → β} {k : β → α} (h : Function.LeftInverse k f) : Function.⟦Injective ‖ Injective, Surjective⟧ f") (lemma := "Function.LeftInverse.injective") (new := "") (uses := "Function.Surjective.of_comp, Function.Injective.of_comp, Function.Surjective.comp, Function.injective_def, exact, have, intro, rw")
 :::en
 *A left inverse.* `Function.LeftInverse k f` means `∀ x, k (f x) = x`; so `h a : k (f a) = a`.
 :::
@@ -514,7 +578,7 @@ exact h2
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} {k : β → α} (h : Function.RightInverse k f) : Function.Surjective f") (lemma := "Function.RightInverse.surjective") (new := "") (uses := "Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, Function.Surjective.comp, exact, intro, use")
+::::leanonly (proof := "{α β : Type} {f : α → β} {k : β → α} (h : Function.RightInverse k f) : Function.⟦Surjective ‖ Surjective, Injective⟧ f") (lemma := "Function.RightInverse.surjective") (new := "") (uses := "Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, Function.Surjective.comp, exact, intro, use")
 :::en
 *A right inverse.* `Function.RightInverse k f` means `∀ y, f (k y) = y`.
 :::
@@ -582,7 +646,7 @@ exact Nat.succ_ne_zero n hn
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Set.Subset.antisymm_iff, Set.inter_subset_left, Set.mem_inter_iff, Set.mem_range, Set.subset_inter, Set.Subset.refl, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, apply, constructor, exact, ext, intro, obtain, rfl, rw")
+::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.⟦Surjective ‖ Surjective, Injective⟧ f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Set.Subset.antisymm_iff, Set.inter_subset_left, Set.mem_inter_iff, Set.mem_range, Set.subset_inter, Set.Subset.refl, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, apply, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
 *Surjective: image of the preimage.*
 
@@ -657,7 +721,7 @@ exact hf y
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.Injective f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.Subset.antisymm_iff, Set.image_preimage_eq_inter_range, Set.image_comp, Set.image_inter_subset, Set.image_preimage_eq, constructor, exact, ext, intro, obtain, rfl, rw, use")
+::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.⟦Injective ‖ Injective, Surjective⟧ f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.Subset.antisymm_iff, Set.image_preimage_eq_inter_range, Set.image_comp, Set.image_inter_subset, Set.image_preimage_eq, constructor, exact, ext, intro, obtain, rfl, rw, use")
 :::en
 *Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
 
