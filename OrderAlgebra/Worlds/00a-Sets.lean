@@ -361,7 +361,7 @@ exact hu
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (s : Set α) : (∀ x, x ∈ s) ↔ ¬∃ x, x ∈ sᶜ") (new := "have, not_exists") (uses := "Set.mem_compl_iff, not_exists, not_not, Set.inter_union_distrib_left, Set.compl_union, Or.inl, Or.inr, constructor, exact, have, intro, obtain, rw")
+::::leanonly (proof := "{α : Type} (s : Set α) : (∀ x, x ∈ s) ↔ ¬∃ x, x ∈ sᶜ") (new := "have, not_exists") (uses := "Set.mem_compl_iff, not_exists, not_not, compl_compl, Set.inter_union_distrib_left, Set.compl_union, Or.inl, Or.inr, constructor, exact, have, intro, obtain, rw")
 :::en
 *Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
 :::
@@ -382,6 +382,19 @@ rw [not_exists] at h
 have hx := h x
 rw [Set.mem_compl_iff, not_not] at hx
 exact hx
+```
+:::
+:::solution
+```
+constructor
+intro h hex
+obtain ⟨x, hx⟩ := hex
+rw [Set.mem_compl_iff] at hx
+exact hx (h x)
+intro h x
+rw [not_exists] at h
+rw [← compl_compl s, Set.mem_compl_iff]
+exact h x
 ```
 :::
 ::::
