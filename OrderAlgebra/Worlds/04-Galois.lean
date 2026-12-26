@@ -130,11 +130,11 @@ exact (gc (u a) b).mp (le_trans h2 h)
 
 ::::leanonly (proof := "{α β : Type} [PartialOrder α] [Preorder β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (a : α) : u (l (u (l a))) = u (l a)") (new := "") (uses := "le_antisymm, GaloisConnection.monotone_u, GaloisConnection.l_u_le, GaloisConnection.le_u_l, GaloisConnection.monotone_l, gc_def, OrderHom.monotone, le_bot_iff, le_top, apply, exact")
 :::en
-*Twice is once.* `u ∘ l` is idempotent.
+*Twice is once.*
 :::
 
 :::de
-*Zweimal ist einmal.* `u ∘ l` ist idempotent.
+*Zweimal ist einmal.*
 :::
 
 :::solution

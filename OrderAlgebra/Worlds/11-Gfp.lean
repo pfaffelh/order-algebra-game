@@ -174,11 +174,11 @@ rw [OrderHom.map_gfp]
 
 ::::leanonly (proof := "{X : Type} (f : Set X →o Set X) : ∃ A : Set X, f A = A") (new := "") (uses := "OrderHom.map_lfp, OrderHom.map_gfp, OrderHom.gfp_le, gfp_def, OrderHom.le_gfp, OrderHom.lfp_le_fixed, exact, use")
 :::en
-*Boss: a fixed point.* Every monotone map of the subsets of `X` has a fixed point.
+*Boss: a fixed point.*
 :::
 
 :::de
-*Boss: ein Fixpunkt.* Jede monotone Abbildung der Teilmengen von `X` hat einen Fixpunkt.
+*Boss: ein Fixpunkt.*
 :::
 
 :::solution

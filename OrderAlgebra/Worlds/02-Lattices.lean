@@ -167,13 +167,13 @@ exact le_sup_left
 
 ::::leanonly (proof := "{α : Type} [Lattice α] {a b c : α} : a ⊔ b ≤ c ↔ a ≤ c ∧ b ≤ c") (lemma := "sup_le_iff") (new := "") (uses := "le_trans, le_sup_left, le_sup_right, sup_le, le_inf, inf_le_left, inf_le_right, inf_comm, sup_comm, constructor, exact, intro, obtain")
 :::en
-*Below `c`.* The supremum is below `c` exactly when both are.
+*Below `c`.*
 
 Source: Mathlib, `sup_le_iff`.
 :::
 
 :::de
-*Unter `c`.* Das Supremum liegt genau dann unter `c`, wenn beide es tun.
+*Unter `c`.*
 
 Quelle: Mathlib, `sup_le_iff`.
 :::
@@ -426,13 +426,13 @@ exact le_trans inf_le_right le_sup_right
 
 ::::leanonly (proof := "{α : Type} [Lattice α] (a b c : α) (h : ∀ x y z : α, x ⊓ (y ⊔ z) = x ⊓ y ⊔ x ⊓ z) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)") (new := "") (uses := "inf_comm, inf_sup_self, sup_assoc, sup_inf_self, inf_le_inf_left, sup_le_iff, inf_le_left, inf_le_right, rw")
 :::en
-*Boss: distributive both ways.* If `⊓` distributes over `⊔`, then also `⊔` over `⊓`. Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
+*Boss: distributive both ways.* Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
 
 Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 3.
 :::
 
 :::de
-*Boss: distributiv in beide Richtungen.* Verteilt sich `⊓` über `⊔`, dann auch `⊔` über `⊓`. Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
+*Boss: distributiv in beide Richtungen.* Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
 
 Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 3.
 :::

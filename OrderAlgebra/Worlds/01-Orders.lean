@@ -270,11 +270,11 @@ exact h
 
 ::::leanonly (proof := "{X : Type} : Antitone (fun s : Set X ↦ sᶜ)") (lemma := "compl_antitone") (new := "Set.compl_subset_compl") (uses := "Set.compl_subset_compl, Monotone.comp, monotone_const, Nat.mul_le_mul_left, monotone_id, exact, intro, rw")
 :::en
-*Complements.* A larger set has a smaller complement. On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
+*Complements.* On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
 :::
 
 :::de
-*Komplemente.* Eine größere Menge hat ein kleineres Komplement. Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
+*Komplemente.* Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
 :::
 
 :::solution
@@ -300,13 +300,13 @@ exact hx (h hxs)
 
 ::::leanonly (proof := "{α β γ : Type} [PartialOrder α] [PartialOrder β] [PartialOrder γ] {g : β → γ} {f : α → β} (hg : Antitone g) (hf : Antitone f) : Monotone (g ∘ f)") (lemma := "Antitone.comp") (new := "") (uses := "compl_antitone, Monotone.comp, Set.compl_subset_compl, Nat.mul_le_mul_left, apply, exact, intro")
 :::en
-*Twice around.* Two antitone functions in a row keep the order.
+*Twice around.*
 
 Source: Mathlib, `Antitone.comp`.
 :::
 
 :::de
-*Zweimal umgedreht.* Zwei antitone Funktionen hintereinander erhalten die Ordnung.
+*Zweimal umgedreht.*
 
 Quelle: Mathlib, `Antitone.comp`.
 :::

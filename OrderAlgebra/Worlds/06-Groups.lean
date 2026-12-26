@@ -180,13 +180,13 @@ rw [← mul_one a⁻¹⁻¹, ← inv_mul_cancel a, ← mul_assoc, inv_mul_cancel
 
 ::::leanonly (proof := "{G : Type} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹") (lemma := "mul_inv_rev") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, one_mul, apply, rw")
 :::en
-*The inverse of a product.* The order turns around.
+*The inverse of a product.*
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
-*Das Inverse eines Produkts.* Die Reihenfolge dreht sich um.
+*Das Inverse eines Produkts.*
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
@@ -215,13 +215,13 @@ rw [← mul_assoc, mul_assoc a, mul_inv_cancel, mul_one, mul_inv_cancel]
 
 ::::leanonly (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_one, mul_assoc, one_mul, mul_inv_cancel_left, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, have, intro, rw")
 :::en
-*Boss: every element its own inverse.* Then the group is commutative.
+*Boss: every element its own inverse.*
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
-*Boss: jedes Element sein eigenes Inverses.* Dann ist die Gruppe kommutativ.
+*Boss: jedes Element sein eigenes Inverses.*
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::

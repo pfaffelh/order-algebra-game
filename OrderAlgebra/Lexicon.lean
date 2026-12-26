@@ -298,11 +298,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 3.* *The preimage keeps `⊆`.*
+*Level 3.* *Preimage of a smaller set.*
 :::
 
 :::de
-*Level 3.* *Das Urbild erhält `⊆`.*
+*Level 3.* *Urbild einer kleineren Menge.*
 :::
 
 :::en
@@ -322,11 +322,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 6.* *Image of an intersection.* Only `⊆`: two different points can have the same image.
+*Level 6.* *Image of an intersection.*
 :::
 
 :::de
-*Level 6.* *Bild eines Durchschnitts.* Nur `⊆`: Zwei verschiedene Punkte können dasselbe Bild haben.
+*Level 6.* *Bild eines Durchschnitts.*
 :::
 
 :::en
@@ -378,19 +378,19 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 13.* *Back from the composition (1).* If `g ∘ f` is injective, so is `f`.
+*Level 13.* *Back from the composition (1).*
 :::
 
 :::de
-*Level 13.* *Zurück aus der Verkettung (1).* Ist `g ∘ f` injektiv, dann auch `f`.
+*Level 13.* *Zurück aus der Verkettung (1).*
 :::
 
 :::en
-*Level 14.* *Back from the composition (2).* If `g ∘ f` is surjective, so is `g`.
+*Level 14.* *Back from the composition (2).*
 :::
 
 :::de
-*Level 14.* *Zurück aus der Verkettung (2).* Ist `g ∘ f` surjektiv, dann auch `g`.
+*Level 14.* *Zurück aus der Verkettung (2).*
 :::
 
 :::en
@@ -418,25 +418,25 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 18.* *Surjective: image of the preimage.*
+*Level 18.* *Image of the preimage, with a property of `f`.*
 
 Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
-*Level 18.* *Surjektiv: Bild des Urbilds.*
+*Level 18.* *Bild des Urbilds, mit einer Eigenschaft von `f`.*
 
 Quelle: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::en
-*Level 19.* *Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
+*Level 19.* *Boss: preimage of the image, with a property of `f`.*
 
 Source: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::de
-*Level 19.* *Boss: injektiv, Urbild des Bilds.* Für eine nicht injektive Funktion stimmt das nicht: `f '' s` erfasst auch die anderen Punkte mit demselben Wert.
+*Level 19.* *Boss: Urbild des Bilds, mit einer Eigenschaft von `f`.*
 
 Quelle: Mathlib, `Set.preimage_image_eq`.
 :::
@@ -554,21 +554,21 @@ Quelle: Welt *Funktionen*.
 :::
 
 :::en
-*Level 10.* *Complements.* A larger set has a smaller complement. On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
+*Level 10.* *Complements.* On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
 :::
 
 :::de
-*Level 10.* *Komplemente.* Eine größere Menge hat ein kleineres Komplement. Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
+*Level 10.* *Komplemente.* Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
 :::
 
 :::en
-*Level 11.* *Twice around.* Two antitone functions in a row keep the order.
+*Level 11.* *Twice around.*
 
 Source: Mathlib, `Antitone.comp`.
 :::
 
 :::de
-*Level 11.* *Zweimal umgedreht.* Zwei antitone Funktionen hintereinander erhalten die Ordnung.
+*Level 11.* *Zweimal umgedreht.*
 
 Quelle: Mathlib, `Antitone.comp`.
 :::
@@ -653,13 +653,13 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
-*Level 6.* *Below `c`.* The supremum is below `c` exactly when both are.
+*Level 6.* *Below `c`.*
 
 Source: Mathlib, `sup_le_iff`.
 :::
 
 :::de
-*Level 6.* *Unter `c`.* Das Supremum liegt genau dann unter `c`, wenn beide es tun.
+*Level 6.* *Unter `c`.*
 
 Quelle: Mathlib, `sup_le_iff`.
 :::
@@ -737,13 +737,13 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
-*Level 13.* *Boss: distributive both ways.* If `⊓` distributes over `⊔`, then also `⊔` over `⊓`. Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
+*Level 13.* *Boss: distributive both ways.* Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
 
 Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 3.
 :::
 
 :::de
-*Level 13.* *Boss: distributiv in beide Richtungen.* Verteilt sich `⊓` über `⊔`, dann auch `⊔` über `⊓`. Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
+*Level 13.* *Boss: distributiv in beide Richtungen.* Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
 
 Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 3.
 :::
@@ -950,11 +950,11 @@ gc_def : GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b
 :::
 
 :::en
-*Level 5.* *Twice is once.* `u ∘ l` is idempotent.
+*Level 5.* *Twice is once.*
 :::
 
 :::de
-*Level 5.* *Zweimal ist einmal.* `u ∘ l` ist idempotent.
+*Level 5.* *Zweimal ist einmal.*
 :::
 
 :::en
@@ -1200,25 +1200,25 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
-*Level 6.* *The inverse of a product.* The order turns around.
+*Level 6.* *The inverse of a product.*
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
-*Level 6.* *Das Inverse eines Produkts.* Die Reihenfolge dreht sich um.
+*Level 6.* *Das Inverse eines Produkts.*
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
-*Level 7.* *Boss: every element its own inverse.* Then the group is commutative.
+*Level 7.* *Boss: every element its own inverse.*
 
 Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
-*Level 7.* *Boss: jedes Element sein eigenes Inverses.* Dann ist die Gruppe kommutativ.
+*Level 7.* *Boss: jedes Element sein eigenes Inverses.*
 
 Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
@@ -1652,13 +1652,13 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
-*Level 13.* *Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
+*Level 13.* *Boss: a Boolean ring.* Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 
 Source: a classic of algebra.
 :::
 
 :::de
-*Level 13.* *Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
+*Level 13.* *Boss: ein Boolescher Ring.* Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
 
 Quelle: ein Klassiker der Algebra.
 :::
@@ -1834,9 +1834,9 @@ Quelle: Mathlib, `OrderHom.gfp_le`.
 :::
 
 :::en
-*Level 6.* *Boss: a fixed point.* Every monotone map of the subsets of `X` has a fixed point.
+*Level 6.* *Boss: a fixed point.*
 :::
 
 :::de
-*Level 6.* *Boss: ein Fixpunkt.* Jede monotone Abbildung der Teilmengen von `X` hat einen Fixpunkt.
+*Level 6.* *Boss: ein Fixpunkt.*
 :::

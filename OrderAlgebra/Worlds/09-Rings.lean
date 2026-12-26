@@ -376,13 +376,13 @@ exact h2
 
 ::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
 :::en
-*Boss: a Boolean ring.* If `a * a = a` for every `a`, then `a + a = 0`, and the ring is commutative. Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
+*Boss: a Boolean ring.* Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 
 Source: a classic of algebra.
 :::
 
 :::de
-*Boss: ein Boolescher Ring.* Ist `a * a = a` für jedes `a`, dann ist `a + a = 0`, und der Ring ist kommutativ. Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
+*Boss: ein Boolescher Ring.* Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
 
 Quelle: ein Klassiker der Algebra.
 :::

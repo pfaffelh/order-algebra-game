@@ -98,11 +98,11 @@ rfl
 
 ::::leanonly (proof := "{α β : Type} {f : α → β} {U V : Set β} (h : U ⊆ V) : f ⁻¹' U ⟦⊆ ‖ ⊆, =, ⊇⟧ f ⁻¹' V") (lemma := "Set.preimage_mono") (new := "") (uses := "Set.mem_preimage, Set.preimage_inter, Set.preimage_union, Set.mem_union, Set.mem_inter_iff, apply, exact, intro, rw")
 :::en
-*The preimage keeps `⊆`.*
+*Preimage of a smaller set.*
 :::
 
 :::de
-*Das Urbild erhält `⊆`.*
+*Urbild einer kleineren Menge.*
 :::
 
 :::solution
@@ -198,11 +198,11 @@ exact ⟨h hx, rfl⟩
 
 ::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∩ t) ⟦⊆ ‖ ⊆, =, ⊇⟧ f '' s ∩ f '' t") (lemma := "Set.image_inter_subset") (new := "") (uses := "Set.mem_inter_iff, Set.subset_inter, Set.image_mono, Set.inter_subset_left, Set.mem_image, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, apply, constructor, exact, intro, obtain, rfl, rw")
 :::en
-*Image of an intersection.* Only `⊆`: two different points can have the same image.
+*Image of an intersection.*
 :::
 
 :::de
-*Bild eines Durchschnitts.* Nur `⊆`: Zwei verschiedene Punkte können dasselbe Bild haben.
+*Bild eines Durchschnitts.*
 :::
 
 :::solution
@@ -480,11 +480,11 @@ exact ⟨x, hy⟩
 
 ::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (h : Function.Injective (g ∘ f)) : Function.Injective ⟦f ‖ f, g⟧") (lemma := "Function.Injective.of_comp") (new := "") (uses := "Function.comp_apply, Function.injective_def, Function.Surjective.comp, Function.Injective.comp, Set.image_preimage_eq_inter_range, Set.mem_image, apply, exact, have, intro, rw")
 :::en
-*Back from the composition (1).* If `g ∘ f` is injective, so is `f`.
+*Back from the composition (1).*
 :::
 
 :::de
-*Zurück aus der Verkettung (1).* Ist `g ∘ f` injektiv, dann auch `f`.
+*Zurück aus der Verkettung (1).*
 :::
 
 :::solution
@@ -514,11 +514,11 @@ rw [Function.comp_apply, Function.comp_apply, hab]
 
 ::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (h : Function.Surjective (g ∘ f)) : Function.Surjective ⟦g ‖ g, f⟧") (lemma := "Function.Surjective.of_comp") (new := "") (uses := "Function.Injective.of_comp, Function.Surjective.comp, Function.injective_def, Function.Injective.comp, exact, intro, obtain, rfl, use")
 :::en
-*Back from the composition (2).* If `g ∘ f` is surjective, so is `g`.
+*Back from the composition (2).*
 :::
 
 :::de
-*Zurück aus der Verkettung (2).* Ist `g ∘ f` surjektiv, dann auch `g`.
+*Zurück aus der Verkettung (2).*
 :::
 
 :::solution
@@ -648,13 +648,13 @@ exact Nat.succ_ne_zero n hn
 
 ::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.⟦Surjective ‖ Surjective, Injective⟧ f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Set.Subset.antisymm_iff, Set.inter_subset_left, Set.mem_inter_iff, Set.mem_range, Set.subset_inter, Set.Subset.refl, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, apply, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
-*Surjective: image of the preimage.*
+*Image of the preimage, with a property of `f`.*
 
 Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
-*Surjektiv: Bild des Urbilds.*
+*Bild des Urbilds, mit einer Eigenschaft von `f`.*
 
 Quelle: Mathlib, `Set.image_preimage_eq`.
 :::
@@ -723,13 +723,13 @@ exact hf y
 
 ::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.⟦Injective ‖ Injective, Surjective⟧ f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.Subset.antisymm_iff, Set.image_preimage_eq_inter_range, Set.image_comp, Set.image_inter_subset, Set.image_preimage_eq, constructor, exact, ext, intro, obtain, rfl, rw, use")
 :::en
-*Boss: injective, preimage of the image.* For a function that is not injective this fails: `f '' s` also catches the other points with the same value.
+*Boss: preimage of the image, with a property of `f`.*
 
 Source: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::de
-*Boss: injektiv, Urbild des Bilds.* Für eine nicht injektive Funktion stimmt das nicht: `f '' s` erfasst auch die anderen Punkte mit demselben Wert.
+*Boss: Urbild des Bilds, mit einer Eigenschaft von `f`.*
 
 Quelle: Mathlib, `Set.preimage_image_eq`.
 :::
