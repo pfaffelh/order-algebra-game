@@ -2785,7 +2785,9 @@
     go(n, type, 0)
     return out
   }
-  const isFact = type => /[=≠≤≥<>↔∧∨¬∃∀∈∉⊆]|\bTrue\b|\bFalse\b|^IsProbabilityMeasure\b|\.Nodup\b/.test(String(type).replace(/ℝ≥0∞?/g, ''))
+  // (and a statement by its name, gc : GaloisConnection l u or h : Tendsto f l₁ l₂: rw [gc_def] at gc by
+  // taps too; without it the choice had no `rw at gc`, the user 2026-12-26)
+  const isFact = type => /[=≠≤≥<>↔∧∨¬∃∀∈∉⊆]|\bTrue\b|\bFalse\b|^IsProbabilityMeasure\b|\.Nodup\b|^(?:Filter\.)?(?:GaloisConnection|Monotone|Antitone|StrictMono|StrictAnti|MonotoneOn|AntitoneOn|Function\.(?:Injective|Surjective|Bijective|LeftInverse|RightInverse)|Tendsto|Continuous|ContinuousAt|ContinuousOn|IsLUB|IsGLB|IsLeast|IsGreatest|IsOpen|IsClosed|IsCompact|Odd|Even|Nat\.Prime|Prime)\b/.test(String(type).replace(/ℝ≥0∞?/g, '').trim())
   const leanText = m => m.replace(/MeasureTheory\.(?:DiscreteMeasure\.|Measure\.)?/g, '').replace(/OrderAlgebra\./g, '').replace(/↑I/g, 'I')
   // Hovering over a part of a goal (or tapping it) shows what Lean knows about it, as in VS Code: its
   // type, its form with the implicit arguments, and the docstring of its constant. The bridge sends the
