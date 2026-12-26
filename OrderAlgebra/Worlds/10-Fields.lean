@@ -168,7 +168,7 @@ decide
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, apply, constructor, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, le_bot_iff, div_mul_cancel₀, top_le_iff, Nat.le_div_iff_mul_le, OrderHom.monotone, apply, constructor, exact, intro, obtain, rw, use")
 :::en
 *Above a nonzero ideal.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
 :::

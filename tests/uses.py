@@ -94,6 +94,8 @@ for n, L in enumerate(levels):
         text = L['sol']
         used = []
         for t in re.findall(r"[A-Za-z_][\w.'₀-₉]*", text):
+            # (a rule with a dot after it, le_bot_iff.mp h or foo.symm: the rule; it was missed, 2026-12-26)
+            while t not in theorems and '.' in t: t = t.rsplit('.', 1)[0]
             if t in theorems and t not in used: used.append(t)
         shown = list(used)
         for t in used:
