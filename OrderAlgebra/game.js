@@ -3617,7 +3617,9 @@
       // (the caret inside the line, as in the brackets of an argument (Nat.le_add_right k ▏)): the name there)
       // (only a name of the goal, ih hl' hx: a rule of the inventory goes on at the end, rw [… (…), next])
       // (and any rule when the caret stands in open parentheses, rw [foo (▏)], from the key (…))
-      if (this.caret != null && this.caret < v.length && v.trim() && (this.vars().some(x => x.name === n) || /\([^()]*$/.test(v.slice(0, this.caret)))) return this.putTerm(n)
+      // (also in an open tuple, exact ⟨▏⟩ from the key ⟨…⟩: there the rule went behind ⟩, the user 2026-12-26)
+      const open = h => { let d = 0; for (const ch of h) { if (ch === '(' || ch === '⟨') d++; else if (ch === ')' || ch === '⟩') d-- } return d > 0 }
+      if (this.caret != null && this.caret < v.length && v.trim() && (this.vars().some(x => x.name === n) || open(v.slice(0, this.caret)))) return this.putTerm(n)
       this.choice = null; this.caret = null
       // (after ␣ in a line with a rule: the tapped rule is an argument of the one before, in parentheses,
       // with the caret inside for its own arguments, rw [← Nat.choose_mul_factorial_mul_factorial
@@ -3766,7 +3768,7 @@
     // it through; no caret set, or at the end: at the end)
     atCaret() { const v = this.input?.value ?? '', c = this.caret; return c == null || c >= v.length ? [v, ''] : [v.slice(0, c), v.slice(c)] }
     around(head, tail) {
-      const glue = tail && head && !/\s$/.test(head) && !/^[\s\]),]/.test(tail) ? ' ' : ''
+      const glue = tail && head && !/\s$/.test(head) && !/^[\s\]),⟩]/.test(tail) ? ' ' : ''
       this.input.value = this.typed = head + glue + tail; this.caret = tail ? head.length : null
       this.render(); if (tail) this.input?.focus({ preventScroll: true })
     }
