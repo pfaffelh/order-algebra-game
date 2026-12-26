@@ -2763,6 +2763,12 @@
         names.push(a, pick('h' + a), b, pick('h' + b), pick('hab', 'h' + a + b)); break
       }
       if (/^Function\.Injective\b/.test(t)) { names.push(pick('a', 'a1', 'a2'), pick('b', 'b1', 'b2'), pick('h', 'h2')); break }
+      // (the other statements by name: what intro takes from their definition, Monotone l is ∀ a b, a ≤ b →
+      // l a ≤ l b; plain intro h named the point h, the user 2026-12-26, Galois Connections)
+      if (/^(Monotone|Antitone|StrictMono|StrictAnti)\b/.test(t)) { names.push(pick('a', 'a1', 'a2'), pick('b', 'b1', 'b2'), pick('h', 'hab', 'h2')); break }
+      if (/^GaloisConnection\b/.test(t)) { names.push(pick('a', 'a1', 'a2'), pick('b', 'b1', 'b2')); break }
+      if (/^Function\.(LeftInverse|RightInverse)\b/.test(t)) { names.push(pick('a', 'x', 'a1')); break }
+      if (/^Function\.Surjective\b/.test(t)) { names.push(pick('b', 'y', 'b1')); break }
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
