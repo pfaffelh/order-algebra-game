@@ -3793,7 +3793,9 @@
       if (t === ' ') return set(r + ' ')
       // (after rw [x] or simp_rw [x], put together by taps: an argument of x, inside the brackets)
       if (!tail && /^(rw|simp_rw|simp only|simp|norm_num|nth_rewrite \d+) \[[^\]]*\S\]$/.test(r)) return set(r.replace(/\]$/, ` ${t}]`))
-      set(/(^|[\[(]|←)$/.test(r) ? r + (r.endsWith('←') ? ' ' : '') + t : /,$/.test(r) ? r + ' ' + t : r + ' ' + t)
+      // (the next part of a tuple ⟨x, hx, rfl⟩, from the key ,)
+      if (t === ',') return set(r + ', ')
+      set(/(^|[\[(⟨]|←)$/.test(r) ? r + (r.endsWith('←') ? ' ' : '') + t : /,$/.test(r) ? r + ' ' + t : r + ' ' + t)
     }
     // the last word (or sign) of the input away
     erase() {
@@ -3845,6 +3847,13 @@
       }
       key('←', tr('backwards (in rw)'), () => this.putTerm('←'), ' pg-key-name pg-key-back')
       key('(…)', tr('An argument in parentheses'), () => this.openArg(), ' pg-key-name')
+      // (a tuple, exact ⟨x, hx, rfl⟩ for a goal ∃ x, x ∈ s ∧ f x = y, where the goal has ∃, ∧ or an image f '' s:
+      // without them, Galois Connections 7 needed the keyboard, the user 2026-12-26)
+      if (/∃|∧|''/.test(goal)) {
+        key('⟨…⟩', tr('A tuple ⟨…, …⟩'), () => { const [v, tail] = this.atCaret(), r = v.replace(/\s+$/, ''); this.choice = null; this.around(r ? `${r} ⟨` : '⟨', `⟩${tail}`) }, ' pg-key-name')
+        key(',', tr('The next part of the tuple'), () => this.putTerm(','), ' pg-key-name')
+        key('rfl', 'rfl', () => this.putTerm('rfl'), ' pg-key-name')
+      }
       key('⌫', tr('Delete the last word'), () => this.erase(), ' pg-key-op')
       key('✕', tr('Clear the input'), () => { this.choice = null; this.input.value = this.typed = ''; this.render() }, ' pg-key-op')
       // (the keyboard: on a touch screen only; elsewhere one types anyway)
@@ -4203,7 +4212,7 @@
     'no goals': 'keine Ziele', '+ {n} more': '+ {n} weitere', 'the statement': 'die Aussage', 'goal 1 of {n}': 'Ziel 1 von {n}',
     '→ {n} goals': '→ {n} Ziele', '✓ goal closed, {n} left': '✓ Ziel geschlossen, noch {n}', 'Remove the proof from this line on': 'Den Beweis ab dieser Zeile entfernen',
     'goal 1 of {n}: the next line works on this one': 'Ziel 1 von {n}: die nächste Zeile arbeitet an diesem',
-    'backwards (in rw)': 'rückwärts (in rw)', 'An argument in parentheses': 'Ein Argument in Klammern', 'Delete the last word': 'Das letzte Wort löschen', 'Clear the input': 'Die Eingabe leeren',
+    'backwards (in rw)': 'rückwärts (in rw)', 'An argument in parentheses': 'Ein Argument in Klammern', 'A tuple ⟨…, …⟩': 'Ein Tupel ⟨…, …⟩', 'The next part of the tuple': 'Der nächste Teil des Tupels', 'Delete the last word': 'Das letzte Wort löschen', 'Clear the input': 'Die Eingabe leeren',
     'Keyboard': 'Tastatur', 'No keyboard': 'Keine Tastatur',
     'Zoom in': 'Vergrößern', 'Zoom out': 'Verkleinern', 'Whole board': 'Ganzes Spielfeld',
     'To prove': 'Zu zeigen', 'Fill the gap ▢ in the statement first.': 'Erst die Lücke ▢ in der Aussage füllen.', 'First, fill in the gaps in the statement.': 'Fülle zuerst die Lücken in der Aussage.', 'Fill the gaps anew': 'Lücken neu füllen',
