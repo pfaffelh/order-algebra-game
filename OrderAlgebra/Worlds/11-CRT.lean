@@ -133,7 +133,7 @@ rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "") (uses := "Ideal.Quotient.eq, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, sub_eq_zero, exact, have, ring, rw")
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, sub_eq_zero, exact, have, ring, rw")
 :::en
 *Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
 :::
@@ -165,7 +165,7 @@ exact Ideal.mul_mem_left I (y - x) ha
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
 :::en
 *Boss: the Chinese Remainder Theorem.*
 :::
