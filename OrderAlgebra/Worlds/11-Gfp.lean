@@ -193,9 +193,4 @@ use gfp f
 exact OrderHom.map_gfp f
 ```
 :::
-:::solution
-```
-exact ⟨lfp f, OrderHom.map_lfp f⟩
-```
-:::
 ::::
