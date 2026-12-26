@@ -582,7 +582,7 @@ exact Nat.succ_ne_zero n hn
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, constructor, exact, ext, intro, obtain, rfl, rw")
+::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Set.Subset.antisymm_iff, Set.inter_subset_left, Set.mem_inter_iff, Set.mem_range, Set.subset_inter, Set.Subset.refl, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, apply, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
 *Surjective: image of the preimage.*
 
@@ -629,6 +629,30 @@ intro hy
 obtain ⟨x, hx⟩ := hf y
 rw [← hx] at hy
 exact ⟨x, hy, hx⟩
+```
+:::
+:::solution
+```
+rw [Set.image_preimage_eq_inter_range]
+rw [Set.Subset.antisymm_iff]
+constructor
+exact Set.inter_subset_left
+intro y hy
+rw [Set.mem_inter_iff, Set.mem_range]
+exact ⟨hy, hf y⟩
+```
+:::
+:::solution
+```
+rw [Set.image_preimage_eq_inter_range]
+rw [Set.Subset.antisymm_iff]
+constructor
+exact Set.inter_subset_left
+apply Set.subset_inter
+exact Set.Subset.refl U
+intro y hy
+rw [Set.mem_range]
+exact hf y
 ```
 :::
 ::::
