@@ -31,11 +31,11 @@ le_inf       : a ≤ b → a ≤ c → a ≤ b ⊓ c
 
 ::::leanonly (proof := "{α : Type} [Lattice α] (a b : α) : a ≤ a ⊔ b") (new := "le_sup_left") (uses := "le_sup_left, exact")
 :::en
-*Above `a`.* The first rule of `⊔`.
+*Above `a`.*
 :::
 
 :::de
-*Über `a`.* Die erste Regel von `⊔`.
+*Über `a`.*
 :::
 
 :::solution
@@ -255,13 +255,13 @@ exact le_sup_left
 
 ::::leanonly (proof := "{α : Type} (s t : Set α) : s ∩ (s ∪ t) = s") (new := "") (uses := "inf_sup_self, sup_le_iff, sup_idem, le_sup_right, sup_le, exact")
 :::en
-*Absorption for sets.* In *Sets* this would take elements; here it is the last level but one.
+*Absorption for sets.* In *Sets* this would take elements.
 
 Source: world *Sets*.
 :::
 
 :::de
-*Absorption für Mengen.* In *Mengen* bräuchte das Elemente; hier ist es das vorletzte Level.
+*Absorption für Mengen.* In *Mengen* bräuchte das Elemente.
 
 Quelle: Welt *Mengen*.
 :::

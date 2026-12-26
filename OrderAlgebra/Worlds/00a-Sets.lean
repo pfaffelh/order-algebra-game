@@ -33,11 +33,11 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 
 ::::leanonly (proof := "{α : Type} (s : Set α) : s ⊆ s") (lemma := "Set.Subset.refl") (new := "intro, exact") (uses := "exact, intro")
 :::en
-*Subset.* `s ⊆ t` means: every `x ∈ s` lies in `t`. `intro x hx` gives you an `x` and `hx : x ∈ s`; then the goal is `x ∈ s`, and `exact hx` closes it.
+*Subset.* `s ⊆ t` means: every `x ∈ s` lies in `t`.
 :::
 
 :::de
-*Teilmenge.* `s ⊆ t` heißt: Jedes `x ∈ s` liegt in `t`. `intro x hx` gibt dir ein `x` und `hx : x ∈ s`; dann ist das Ziel `x ∈ s`, und `exact hx` schließt es.
+*Teilmenge.* `s ⊆ t` heißt: Jedes `x ∈ s` liegt in `t`.
 :::
 
 :::solution
@@ -75,11 +75,11 @@ exact hx
 
 ::::leanonly (proof := "{α : Type} {s t : Set α} : s ∩ t ⊆ s") (lemma := "Set.inter_subset_left") (new := "rw, Set.mem_inter_iff") (uses := "Set.mem_inter_iff, Set.Subset.trans, Set.Subset.refl, exact, intro, rw")
 :::en
-*Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`. `rw [Set.mem_inter_iff] at hx` turns `hx` into an `∧`, and `hx.1` is its left part.
+*Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
 :::
 
 :::de
-*Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`. `rw [Set.mem_inter_iff] at hx` macht aus `hx` ein `∧`, und `hx.1` ist sein linker Teil.
+*Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
 :::
 
 :::solution

@@ -305,11 +305,11 @@ rw [Nat.le_div_iff_mul_le hk]
 
 ::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t") (new := "") (uses := "GaloisConnection.l_sup, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, gc_def, apply, exact")
 :::en
-*Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`: Boss 1 for the Galois connection of image and preimage.
+*Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`.
 :::
 
 :::de
-*Boss 2: das Bild einer Vereinigung, ohne Elemente.* Auf Mengen ist `⊔` dasselbe wie `∪`: Boss 1 für die Galois-Verbindung von Bild und Urbild.
+*Boss 2: das Bild einer Vereinigung, ohne Elemente.* Auf Mengen ist `⊔` dasselbe wie `∪`.
 :::
 
 :::solution

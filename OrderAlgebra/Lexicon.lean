@@ -109,11 +109,11 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 ```
 
 :::en
-*Level 1.* *Subset.* `s ⊆ t` means: every `x ∈ s` lies in `t`. `intro x hx` gives you an `x` and `hx : x ∈ s`; then the goal is `x ∈ s`, and `exact hx` closes it.
+*Level 1.* *Subset.* `s ⊆ t` means: every `x ∈ s` lies in `t`.
 :::
 
 :::de
-*Level 1.* *Teilmenge.* `s ⊆ t` heißt: Jedes `x ∈ s` liegt in `t`. `intro x hx` gibt dir ein `x` und `hx : x ∈ s`; dann ist das Ziel `x ∈ s`, und `exact hx` schließt es.
+*Level 1.* *Teilmenge.* `s ⊆ t` heißt: Jedes `x ∈ s` liegt in `t`.
 :::
 
 :::en
@@ -125,11 +125,11 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 3.* *Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`. `rw [Set.mem_inter_iff] at hx` turns `hx` into an `∧`, and `hx.1` is its left part.
+*Level 3.* *Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
 :::
 
 :::de
-*Level 3.* *Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`. `rw [Set.mem_inter_iff] at hx` macht aus `hx` ein `∧`, und `hx.1` ist sein linker Teil.
+*Level 3.* *Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
 :::
 
 :::en
@@ -441,11 +441,11 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 1.
 :::
 
 :::en
-*Level 2.* *Sets again.* On sets, `⊆` is the order `≤`: Lean reads `s ⊆ t` as `s ≤ t`. So `le_trans` proves what you proved in *Sets* with elements.
+*Level 2.* *Sets again.* On sets, `⊆` is the order `≤`: Lean reads `s ⊆ t` as `s ≤ t`.
 :::
 
 :::de
-*Level 2.* *Wieder Mengen.* Auf Mengen ist `⊆` die Ordnung `≤`: Lean liest `s ⊆ t` als `s ≤ t`. Also beweist `le_trans`, was du in *Mengen* mit Elementen bewiesen hast.
+*Level 2.* *Wieder Mengen.* Auf Mengen ist `⊆` die Ordnung `≤`: Lean liest `s ⊆ t` als `s ≤ t`.
 :::
 
 :::en
@@ -568,11 +568,11 @@ le_inf       : a ≤ b → a ≤ c → a ≤ b ⊓ c
 ```
 
 :::en
-*Level 1.* *Above `a`.* The first rule of `⊔`.
+*Level 1.* *Above `a`.*
 :::
 
 :::de
-*Level 1.* *Über `a`.* Die erste Regel von `⊔`.
+*Level 1.* *Über `a`.*
 :::
 
 :::en
@@ -652,13 +652,13 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
-*Level 9.* *Absorption for sets.* In *Sets* this would take elements; here it is the last level but one.
+*Level 9.* *Absorption for sets.* In *Sets* this would take elements.
 
 Source: world *Sets*.
 :::
 
 :::de
-*Level 9.* *Absorption für Mengen.* In *Mengen* bräuchte das Elemente; hier ist es das vorletzte Level.
+*Level 9.* *Absorption für Mengen.* In *Mengen* bräuchte das Elemente.
 
 Quelle: Welt *Mengen*.
 :::
@@ -973,11 +973,11 @@ Quelle: Mathlib, `Set.image_injective`.
 :::
 
 :::en
-*Level 12.* *Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`: Boss 1 for the Galois connection of image and preimage.
+*Level 12.* *Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`.
 :::
 
 :::de
-*Level 12.* *Boss 2: das Bild einer Vereinigung, ohne Elemente.* Auf Mengen ist `⊔` dasselbe wie `∪`: Boss 1 für die Galois-Verbindung von Bild und Urbild.
+*Level 12.* *Boss 2: das Bild einer Vereinigung, ohne Elemente.* Auf Mengen ist `⊔` dasselbe wie `∪`.
 :::
 
 :::en
