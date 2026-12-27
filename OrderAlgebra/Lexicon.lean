@@ -705,11 +705,11 @@ le_inf       : a ≤ b → a ≤ c → a ≤ b ⊓ c
 :::
 
 :::en
-In a complete lattice every set `s` has a supremum `sSup s` and an infimum `sInf s`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point. The sets of a type form a complete lattice (`sSup` is `⋃₀`); the finite sets (`Finset`) form a lattice with `⊥ = ∅`, but not a complete one: the union of infinitely many finite sets need not be finite.
+In a complete lattice `α` every set of elements `s : Set α` has a supremum `sSup s : α` and an infimum `sInf s : α`; in particular there is a least element `⊥` and a greatest `⊤`. `f : α →o α` is a monotone function (`OrderHom.monotone f`). Its least fixed point `lfp f` is the infimum of all `a` with `f a ≤ a`. The boss is the theorem of Knaster and Tarski: `lfp f` is indeed a fixed point. Example: the sets of a type `β` form the complete lattice `Set β`; there `s` is a set of sets and `sSup s` is the union `⋃₀ s`; the finite sets (`Finset`) form a lattice with `⊥ = ∅`, but not a complete one: the union of infinitely many finite sets need not be finite.
 :::
 
 :::de
-In einem vollständigen Verband hat jede Menge `s` ein Supremum `sSup s` und ein Infimum `sInf s`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt. Die Mengen eines Typs bilden einen vollständigen Verband (`sSup` ist `⋃₀`); die endlichen Mengen (`Finset`) bilden einen Verband mit `⊥ = ∅`, aber keinen vollständigen: Die Vereinigung unendlich vieler endlicher Mengen muss nicht endlich sein.
+In einem vollständigen Verband `α` hat jede Menge von Elementen `s : Set α` ein Supremum `sSup s : α` und ein Infimum `sInf s : α`; insbesondere gibt es ein kleinstes Element `⊥` und ein größtes `⊤`. `f : α →o α` ist eine monotone Funktion (`OrderHom.monotone f`). Ihr kleinster Fixpunkt `lfp f` ist das Infimum aller `a` mit `f a ≤ a`. Der Boss ist der Satz von Knaster und Tarski: `lfp f` ist tatsächlich ein Fixpunkt. Beispiel: Die Mengen eines Typs `β` bilden den vollständigen Verband `Set β`; dort ist `s` eine Menge von Mengen und `sSup s` die Vereinigung `⋃₀ s`; die endlichen Mengen (`Finset`) bilden einen Verband mit `⊥ = ∅`, aber keinen vollständigen: Die Vereinigung unendlich vieler endlicher Mengen muss nicht endlich sein.
 :::
 
 ```
