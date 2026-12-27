@@ -2794,11 +2794,14 @@
     let t = tgt.trim()
     for (let k = 0; k < 12 && t; k++) {
       let m
+      // (∀ᶠ x in F is no ∀ that intro takes: intro a' < a1 ᶠ b in atTop, a playtest 2026-12-27)
+      if (/^∀ᶠ/.test(t)) break
       if ((m = /^∀\s*/.exec(t))) {
         const c = top(t, ',')
         if (c < 0) break
         const b = t.slice(m[0].length, c).trim(); t = t.slice(c + 1).trim()
-        const mem = /^(.+?)\s*∈\s*(.+)$/.exec(b.replace(/^[(⦃{]\s*|\s*[)⦄}]$/g, ''))
+        // (a bound with ∈, and with > ≥ < ≤ ≠ as in ∀ ε > 0, ∀ n ≥ N: the name and its fact, not intro ε > 0, a playtest 2026-12-27)
+        const mem = /^(.+?)\s*(?:∈|>|≥|<|≤|≠)\s*(.+)$/.exec(b.replace(/^[(⦃{]\s*|\s*[)⦄}]$/g, ''))
         if (mem) for (const v of mem[1].split(/\s+/).filter(Boolean)) { const x = pick(v, v + "'"); names.push(x, pick('h' + x, 'h' + x + "'")) }
         else for (const grp of b.match(/[(⦃{][^)⦄}]*[)⦄}]|[^\s(⦃{]+/g) ?? []) {
           const vs = grp.replace(/^[(⦃{]|[)⦄}]$/g, '').replace(/\s*:.*$/, '').split(/\s+/).filter(Boolean)
@@ -2825,7 +2828,7 @@
       if (top(t, '∧') > 0 || top(t, '∨') > 0) break
       // (H ≤ K for subgroups, ideals or sets is ∀ x ∈ H, x ∈ K: intro takes x and hx, not a fact h, a playtest 2026-12-27)
       // (only when ≤ is the whole goal and no number is in it: after (∃ i, …) → 0 ≤ x it gave intro h a ha, the user 2026-12-27)
-      if (!names.length && !/\d/.test(t) && top(t, '→') < 0 && top(t, '≤') > 0) { const a = pick('x', 'a', 'x1'); names.push(a, pick('h' + a)); break }
+      if (!names.length && !/\d/.test(t) && !/^¬/.test(t) && top(t, '→') < 0 && top(t, '≤') > 0) { const a = pick('x', 'a', 'x1'); names.push(a, pick('h' + a)); break }
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
@@ -3847,6 +3850,8 @@
         return
       }
       if (t === ' ') return set(r + ' ')
+      // (a sign after its term, sᶜ, a⁻¹; and digits after a digit: 2 then 3 is 23, Sunzi's riddle, a playtest 2026-12-27)
+      if (t === 'ᶜ' || t === '⁻¹' || (/^\d+$/.test(t) && /\d$/.test(r))) return set(r + t)
       // (after rw [x] or simp_rw [x], put together by taps: an argument of x, inside the brackets)
       if (!tail && /^(rw|simp_rw|simp only|simp|norm_num|nth_rewrite \d+) \[[^\]]*\S\]$/.test(r)) return set(r.replace(/\]$/, ` ${t}]`))
       // (the next part of a tuple ⟨x, hx, rfl⟩, from the key ,)
@@ -3905,6 +3910,13 @@
       // (max of two numbers, for a goal ∃ with two numbers at hand: use max a c, the boss of Building Filters,
       // a playtest 2026-12-27)
       if (/∃/.test(goal) && this.vars().filter(v => /^(ℕ|ℤ|ℝ)$/.test(String(v.type).trim())).length >= 2) key('max', 'max', () => this.putTerm('max'), ' pg-key-name')
+      // (the signs of the goal, to write a term by taps: inf_comm (a ⊔ b) c, hsq (a + b), by_cases h : H ≤ K; before, only
+      // names went in, and an argument a ⊔ b needed the keyboard, the user and a playtest, 2026-12-27)
+      const full = String(this.goals?.[0] ?? this.statement ?? '')
+      for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
+      key('_', tr('A placeholder: Lean finds it'), () => this.putTerm('_'), ' pg-key-name')
+      // (out of the parentheses of (…): what is tapped next goes after them)
+      if (/^\)/.test(this.atCaret()[1])) key(')', tr('Close the parentheses'), () => { const [v, tail] = this.atCaret(); this.choice = null; this.around(v.replace(/\s+$/, '') + ')', tail.slice(1)) }, ' pg-key-name')
       key('←', tr('backwards (in rw)'), () => this.putTerm('←'), ' pg-key-name pg-key-back')
       key('(…)', tr('An argument in parentheses'), () => this.openArg(), ' pg-key-name')
       // (a tuple, exact ⟨x, hx, rfl⟩ for a goal ∃ x, x ∈ s ∧ f x = y, where the goal has ∃, ∧ or an image f '' s:
@@ -4274,7 +4286,7 @@
     'no goals': 'keine Ziele', '+ {n} more': '+ {n} weitere', 'the statement': 'die Aussage', 'goal 1 of {n}': 'Ziel 1 von {n}',
     '→ {n} goals': '→ {n} Ziele', '✓ goal closed, {n} left': '✓ Ziel geschlossen, noch {n}', 'Remove the proof from this line on': 'Den Beweis ab dieser Zeile entfernen',
     'goal 1 of {n}: the next line works on this one': 'Ziel 1 von {n}: die nächste Zeile arbeitet an diesem',
-    'backwards (in rw)': 'rückwärts (in rw)', 'An argument in parentheses': 'Ein Argument in Klammern', 'A tuple ⟨…, …⟩': 'Ein Tupel ⟨…, …⟩', 'The next part of the tuple': 'Der nächste Teil des Tupels', 'Delete the last word': 'Das letzte Wort löschen', 'Clear the input': 'Die Eingabe leeren',
+    'backwards (in rw)': 'rückwärts (in rw)', 'A placeholder: Lean finds it': 'Ein Platzhalter: Lean findet ihn', 'Close the parentheses': 'Klammer schließen', 'An argument in parentheses': 'Ein Argument in Klammern', 'A tuple ⟨…, …⟩': 'Ein Tupel ⟨…, …⟩', 'The next part of the tuple': 'Der nächste Teil des Tupels', 'Delete the last word': 'Das letzte Wort löschen', 'Clear the input': 'Die Eingabe leeren',
     'Keyboard': 'Tastatur', 'No keyboard': 'Keine Tastatur',
     'Zoom in': 'Vergrößern', 'Zoom out': 'Verkleinern', 'Whole board': 'Ganzes Spielfeld',
     'To prove': 'Zu zeigen', 'Fill the gap ▢ in the statement first.': 'Erst die Lücke ▢ in der Aussage füllen.', 'First, fill in the gaps in the statement.': 'Fülle zuerst die Lücken in der Aussage.', 'Fill the gaps anew': 'Lücken neu füllen',
