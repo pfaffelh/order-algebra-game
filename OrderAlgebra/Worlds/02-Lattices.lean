@@ -388,7 +388,7 @@ exact le_trans inf_le_right le_sup_right
 :::
 ::::
 
-::::leanonly (label := "distributive_both_ways") (proof := "{α : Type} [Lattice α] (a b c : α) (h : ∀ x y z : α, x ⊓ (y ⊔ z) = x ⊓ y ⊔ x ⊓ z) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)") (new := "") (uses := "inf_comm, inf_sup_self, sup_assoc, sup_inf_self, inf_le_inf_left, sup_le_iff, inf_le_left, inf_le_right, rw")
+::::leanonly (label := "distributive_both_ways") (proof := "{α : Type} [Lattice α] (a b c : α) (h : ∀ x y z : α, x ⊓ (y ⊔ z) = x ⊓ y ⊔ x ⊓ z) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c)") (new := "") (uses := "inf_comm, inf_sup_self, sup_assoc, sup_inf_self, sup_idem, sup_comm, rw, -inf_le_inf_left, -sup_le_iff, -inf_le_left, -inf_le_right, -le_sup_left, -le_sup_right, -sup_le, -le_inf, -le_antisymm, -le_refl, -le_trans, -sup_le_sup_left, -inf_le_inf_right, -sup_le_sup_right")
 :::en
 *Boss: distributive both ways.* Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
 :::
@@ -409,19 +409,6 @@ rw [inf_comm (a ⊔ b) a, inf_sup_self]
 rw [inf_comm (a ⊔ b) c, h c a b]
 rw [← sup_assoc, inf_comm c a, sup_inf_self]
 rw [inf_comm c b]
-```
-:::
-:::solution
-```
-rw [h]
-rw [inf_comm _ a]
-rw [inf_sup_self]
-rw [inf_comm b c]
-rw [inf_comm _ c]
-rw [h c a b]
-rw [← sup_assoc]
-rw [inf_comm c a]
-rw [sup_inf_self]
 ```
 :::
 ::::
