@@ -4796,13 +4796,18 @@
         ?? (levels[k] instanceof Circuit ? visible(add) : null)
     }
     const atItem = (k, name) => () => visible([...roots[k].querySelectorAll('.pg-chip[data-item]')].find(b => b.dataset.item === name))
-    // (the user, 2026-12-28: a text of a level in Lean only that states a rule of the inventory, `name … : …`,
-    // hangs at the button of that rule, also when the rule is not new here)
+    // (the user, 2026-12-28: a text of a level in Lean only that names a rule of the inventory in its code,
+    // `sup_le_iff`, `apply mul_left_cancel (a := a⁻¹)`, hangs at the button of that rule, also when the rule is
+    // not new here; else one that shows a tactic at work, `by_cases ha : a = 0` (not a bare `ring`: "without ring");
+    // the first such button on screen, in the order of the text)
     const statedAt = k => {
       if (!(levels[k] instanceof LeanOnly)) return undefined
       const codes = levelText(k).flatMap(n => n.querySelectorAll ? [...n.querySelectorAll('code')] : []).map(c => c.textContent.trim())
-      const it = INVENTORY.find(i => i.kind !== 'tactic' && codes.some(c => c.startsWith(i.name + ' ') && c.includes(' : ')))
-      return it ? atItem(k, it.name) : undefined
+      const words = c => c.split(/[\s()\[\],⟨⟩]+/)
+      const rules = codes.flatMap(c => words(c).filter(w => INVENTORY.some(i => i.kind !== 'tactic' && i.name === w)))
+      const tactics = codes.flatMap(c => INVENTORY.filter(i => i.kind === 'tactic' && c.startsWith(i.name + ' ')).map(i => i.name))
+      const names = [...rules, ...tactics]
+      return names.length ? () => names.map(n => atItem(k, n)()).find(Boolean) ?? null : undefined
     }
     // (the first tip of a world, by itself: the short text of the world, when it has one)
     // (the tip that comes by itself: no text of the level when it has bubbles at the board, never the
