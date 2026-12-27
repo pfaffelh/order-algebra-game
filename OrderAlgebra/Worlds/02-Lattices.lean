@@ -411,4 +411,17 @@ rw [← sup_assoc, inf_comm c a, sup_inf_self]
 rw [inf_comm c b]
 ```
 :::
+:::solution
+```
+rw [h]
+rw [inf_comm _ a]
+rw [inf_sup_self]
+rw [inf_comm b c]
+rw [inf_comm _ c]
+rw [h c a b]
+rw [← sup_assoc]
+rw [inf_comm c a]
+rw [sup_inf_self]
+```
+:::
 ::::
