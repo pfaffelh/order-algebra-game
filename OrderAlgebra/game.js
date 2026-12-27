@@ -4830,13 +4830,14 @@
         ...cards(newItems(k).filter(it => !hinted.has(it.name)), k)]
       return [...(auto && steps.length ? [] : [{ nodes: clone(levels[k].proof?.texts ?? []) }]), ...steps]
     }
-    // (the new items as cards, one each; a package of four or more: one card with all of them)
+    // (the new items as cards, one each; a package of five or more: one card with all of them (four still one
+    // each, at their buttons: the user, 2026-12-28, Complete 12))
     // (an empty hint at an item, `:::hint (anchor := "item:prob_iff")` with no text: no card for it)
     // (many new at once: one tip of the level, not pinned to one of them)
     // (in a level in Lean only, its text goes on top of that one card: one tip, not two)
     const itemHinted = k => new Set([...roots[k].querySelectorAll(':scope > .pg-text > .pg-hint')].map(h => h.dataset.at).filter(a => a.startsWith('item:')).map(a => a.slice(5)))
-    const packed = k => levels[k] instanceof LeanOnly && newItems(k).filter(it => !itemHinted(k).has(it.name)).length >= 4
-    const cards = (its, k) => its.length >= 4 ? [{ head: tr('New in this proof'), nodes: [...(packed(k) ? levelText(k) : []), ...[...its].sort(byShortName).map(itemCard)] }]
+    const packed = k => levels[k] instanceof LeanOnly && newItems(k).filter(it => !itemHinted(k).has(it.name)).length >= 5
+    const cards = (its, k) => its.length >= 5 ? [{ head: tr('New in this proof'), nodes: [...(packed(k) ? levelText(k) : []), ...[...its].sort(byShortName).map(itemCard)] }]
       // (a level in Lean only with new items: its text on top of the first card; else it would not come at all,
       // since the cards at the inventory take the place of the tip of the level)
       // (the user, 2026-12-27, Sets 3 and 4: a text that states a new rule, `Set.mem_inter_iff : …`, goes on the
