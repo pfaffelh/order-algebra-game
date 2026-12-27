@@ -2390,6 +2390,9 @@
     "Subgroup.comap_mono": "theorem Subgroup.comap_mono {G : Type u_1} [Group G] {N : Type u_4} [Group N] {f : G →* N} {K K' : Subgroup N} : K ≤ K' → Subgroup.comap f K ≤ Subgroup.comap f K'",
     "Subgroup.mem_map": "theorem Subgroup.mem_map {G : Type u_1} [Group G] {N : Type u_4} [Group N] {f : G →* N} {K : Subgroup G} {y : N} : y ∈ Subgroup.map f K ↔ ∃ x ∈ K, (f : G → N) x = y",
     "Subgroup.gc_map_comap": "theorem Subgroup.gc_map_comap {G : Type u_1} [Group G] {N : Type u_4} [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)",
+    "Ideal.mem_span_singleton": "theorem Ideal.mem_span_singleton {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x",
+    "chinese_remainder_exists": "theorem chinese_remainder_exists {R : Type u_1} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, (Ideal.Quotient.mk I : R → R ⧸ I) z = (Ideal.Quotient.mk I : R → R ⧸ I) x ∧ (Ideal.Quotient.mk J : R → R ⧸ J) z = (Ideal.Quotient.mk J : R → R ⧸ J) y",
+    "chinese_remainder_unique": "theorem chinese_remainder_unique {R : Type u_1} [CommRing R] (I J : Ideal R) {z z' : R} (h1 : (Ideal.Quotient.mk I : R → R ⧸ I) z = (Ideal.Quotient.mk I : R → R ⧸ I) z') (h2 : (Ideal.Quotient.mk J : R → R ⧸ J) z = (Ideal.Quotient.mk J : R → R ⧸ J) z') : z - z' ∈ I ⊓ J",
     "exists_of_not_le": "theorem exists_of_not_le {G : Type u_1} [Group G] {H K : Subgroup G} (h : ¬H ≤ K) : ∃ a ∈ H, a ∉ K",
     "Or.inl": "theorem Or.inl {a b : Prop} (h : a) : a ∨ b",
     "Or.inr": "theorem Or.inr {a b : Prop} (h : b) : a ∨ b",
@@ -2646,6 +2649,9 @@
     { name: 'Subgroup.comap_mono', kind: 'lemma', sig: "S ≤ T → S.comap f ≤ T.comap f", en: "Proved by you in Subgroups: the preimage is monotone.", de: "Von dir bewiesen in „Untergruppen“: Das Urbild ist monoton." },
     { name: 'Subgroup.mem_map', kind: 'rule', sig: "y ∈ H.map f ↔ ∃ x ∈ H, f x = y", en: "In the image: the image of an element of H.", de: "Im Bild: das Bild eines Elements von H." },
     { name: 'Subgroup.gc_map_comap', kind: 'lemma', sig: "Subgroup.gc_map_comap f : GaloisConnection (Subgroup.map f) (Subgroup.comap f)", en: "Proved by you in Subgroups: image and preimage of subgroups.", de: "Von dir bewiesen in „Untergruppen“: Bild und Urbild von Untergruppen." },
+    { name: 'Ideal.mem_span_singleton', kind: 'rule', sig: "x ∈ Ideal.span {y} ↔ y ∣ x", en: "In the ideal of y: the multiples of y; y ∣ x means ∃ c, x = y * c.", de: "Im Ideal von y: die Vielfachen von y; y ∣ x heißt ∃ c, x = y * c." },
+    { name: 'chinese_remainder_exists', kind: 'lemma', sig: "chinese_remainder_exists I J h x y : ∃ z, mk I z = mk I x ∧ mk J z = mk J y", en: "Proved by you in The Chinese Remainder Theorem: for coprime I and J (h : I ⊔ J = ⊤), a z with both remainders.", de: "Von dir bewiesen in „Der Chinesische Restsatz“: Für teilerfremde I und J (h : I ⊔ J = ⊤) ein z mit beiden Resten." },
+    { name: 'chinese_remainder_unique', kind: 'lemma', sig: "chinese_remainder_unique I J : mk I z = mk I z' → mk J z = mk J z' → z - z' ∈ I ⊓ J", en: "Proved by you in The Chinese Remainder Theorem: the same remainders, the difference in I ⊓ J.", de: "Von dir bewiesen in „Der Chinesische Restsatz“: Dieselben Reste, die Differenz in I ⊓ J." },
     { name: 'exists_of_not_le', kind: 'rule', sig: "¬ H ≤ K → ∃ a ∈ H, a ∉ K", en: "Not inside: an element outside.", de: "Nicht enthalten: ein Element außerhalb." },
     { name: 'Or.inl', kind: 'rule', sig: "Or.inl : p → p ∨ q", en: "The left side of an or.", de: "Die linke Seite eines Oder." },
     { name: 'Or.inr', kind: 'rule', sig: "Or.inr : q → p ∨ q", en: "The right side of an or.", de: "Die rechte Seite eines Oder." },
@@ -3889,7 +3895,7 @@
       // (in the real numbers: the numbers of the goal and ×, for a factor as in linear_combination 2 * h)
       const goal = String(this.goals?.[0] ?? this.statement ?? '')
       // (and in ℕ and ℤ, with 0 and 1 always: h 0 for a surjection onto ℕ, the user 2026-12-26, Functions 15)
-      const nums = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? '')) ? [...new Set(['0', '1', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : []
+      const nums = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? '')) ? [...new Set(['0', '1', '2', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : []
       // (a name of a fact, a hypothesis as h : P true = Q true, is used as a theorem of the inventory:
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
       const facts = new Set(this.vars().filter(v => isFact(v.type)).map(v => v.name))
@@ -3916,7 +3922,9 @@
       // (the signs of the goal, to write a term by taps: inf_comm (a ⊔ b) c, hsq (a + b), by_cases h : H ≤ K; before, only
       // names went in, and an argument a ⊔ b needed the keyboard, the user and a playtest, 2026-12-27)
       const full = String(this.goals?.[0] ?? this.statement ?? '')
-      for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
+      // (with numbers + - * always, / over ℝ: a witness 3 * 2 or -5, a + 1, ε / 2, a playtest 2026-12-27)
+      const arith = op => nums.length && ('+-*'.includes(op) || (op === '/' && /ℝ/.test(full + String(this.statement ?? ''))))
+      for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op) || arith(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
       key('_', tr('A placeholder: Lean finds it'), () => this.putTerm('_'), ' pg-key-name')
       // (out of the parentheses of (…): what is tapped next goes after them)
       if (/^\)/.test(this.atCaret()[1])) key(')', tr('Close the parentheses'), () => { const [v, tail] = this.atCaret(); this.choice = null; this.around(v.replace(/\s+$/, '') + ')', tail.slice(1)) }, ' pg-key-name')

@@ -178,83 +178,91 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 9.* *Equal sets.* Two sets are equal when they have the same elements: `ext x` leaves `x ∈ s ↔ x ∈ t`. For a goal `A ↔ B`, `constructor` gives the two directions.
+*Level 9.* *By definition.* `s ⊆ t` is by definition `∀ x, x ∈ s → x ∈ t`, and `a ∈ tᶜ` is `a ∉ t`. Lean unfolds definitions itself: `exact h` closes a goal when `h` says the same after unfolding, without `rw`.
 :::
 
 :::de
-*Level 9.* *Gleiche Mengen.* Zwei Mengen sind gleich, wenn sie dieselben Elemente haben: `ext x` lässt `x ∈ s ↔ x ∈ t`. Bei einem Ziel `A ↔ B` gibt `constructor` die beiden Richtungen.
+*Level 9.* *Per Definition.* `s ⊆ t` ist per Definition `∀ x, x ∈ s → x ∈ t`, und `a ∈ tᶜ` ist `a ∉ t`. Lean löst Definitionen selbst auf: `exact h` schließt ein Ziel, wenn `h` nach dem Auflösen dasselbe sagt, ohne `rw`.
 :::
 
 :::en
-*Level 10.* *Twice the complement.* `not_not : ¬¬a ↔ a`. Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
+*Level 10.* *Equal sets.* Two sets are equal when they have the same elements: `ext x` leaves `x ∈ s ↔ x ∈ t`. For a goal `A ↔ B`, `constructor` gives the two directions.
 :::
 
 :::de
-*Level 10.* *Zweimal das Komplement.* `not_not : ¬¬a ↔ a`. Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
+*Level 10.* *Gleiche Mengen.* Zwei Mengen sind gleich, wenn sie dieselben Elemente haben: `ext x` lässt `x ∈ s ↔ x ∈ t`. Bei einem Ziel `A ↔ B` gibt `constructor` die beiden Richtungen.
 :::
 
 :::en
-*Level 11.* *Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
+*Level 11.* *Twice the complement.* `not_not : ¬¬a ↔ a`. Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
 :::
 
 :::de
-*Level 11.* *Leer.* `Set.notMem_empty x : x ∉ ∅`. Aus `x ∈ ∅` folgt alles: `exfalso` macht das Ziel zu `False`.
+*Level 11.* *Zweimal das Komplement.* `not_not : ¬¬a ↔ a`. Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
 :::
 
 :::en
-*Level 12.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+*Level 12.* *Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
 :::
 
 :::de
-*Level 12.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+*Level 12.* *Leer.* `Set.notMem_empty x : x ∉ ∅`. Aus `x ∈ ∅` folgt alles: `exfalso` macht das Ziel zu `False`.
 :::
 
 :::en
-*Level 13.* *Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+*Level 13.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
 :::
 
 :::de
-*Level 13.* *Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+*Level 13.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
 :::
 
 :::en
-*Level 14.* *Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
+*Level 14.* *Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
 :::
 
 :::de
-*Level 14.* *Alles, oder keine Ausnahme.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` behält `h x` als Annahme.
+*Level 14.* *Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
 :::
 
 :::en
-*Level 15.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. For a goal `∃ t, P t`, `use t` names the `t`.
+*Level 15.* *Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
 :::
 
 :::de
-*Level 15.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. Bei einem Ziel `∃ t, P t` nennt `use t` das `t`.
+*Level 15.* *Alles, oder keine Ausnahme.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` behält `h x` als Annahme.
 :::
 
 :::en
-*Level 16.* *An indexed union.* `⋃ i, s i` is the union of the sets `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+*Level 16.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. For a goal `∃ t, P t`, `use t` names the `t`.
 :::
 
 :::de
-*Level 16.* *Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+*Level 16.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. Bei einem Ziel `∃ t, P t` nennt `use t` das `t`.
 :::
 
 :::en
-*Level 17.* *In some interval `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
+*Level 17.* *An indexed union.* `⋃ i, s i` is the union of the sets `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
 :::
 
 :::de
-*Level 17.* *In einem Intervall `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` schreibt um wie `rw`, auch unter einem gebundenen Namen wie dem `n` in `∃ n, …`.
+*Level 17.* *Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
 :::
 
 :::en
-*Level 18.* *Boss: a union of intervals.* Every real number lies below a natural one.
+*Level 18.* *In some interval `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
 :::
 
 :::de
-*Level 18.* *Boss: eine Vereinigung von Intervallen.* Jede reelle Zahl liegt unter einer natürlichen.
+*Level 18.* *In einem Intervall `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` schreibt um wie `rw`, auch unter einem gebundenen Namen wie dem `n` in `∃ n, …`.
+:::
+
+:::en
+*Level 19.* *Boss: a union of intervals.* Every real number lies below a natural one.
+:::
+
+:::de
+*Level 19.* *Boss: eine Vereinigung von Intervallen.* Jede reelle Zahl liegt unter einer natürlichen.
 :::
 
 :::en
@@ -1591,9 +1599,33 @@ Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J
 :::
 
 :::en
-*Level 6.* *Boss: the Chinese Remainder Theorem.*
+*Level 6.* *Existence.*
 :::
 
 :::de
-*Level 6.* *Boss: der Chinesische Restsatz.*
+*Level 6.* *Die Existenz.*
+:::
+
+:::en
+*Level 7.* *(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, and `y ∣ x` means `∃ c, x = y * c`.
+:::
+
+:::de
+*Level 7.* *(3) und (5) sind teilerfremd.* `Ideal.span {y}` ist das Ideal der Vielfachen von `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, und `y ∣ x` heißt `∃ c, x = y * c`.
+:::
+
+:::en
+*Level 8.* *Uniqueness.*
+:::
+
+:::de
+*Level 8.* *Die Eindeutigkeit.*
+:::
+
+:::en
+*Level 9.* *Boss: the Chinese Remainder Theorem.*
+:::
+
+:::de
+*Level 9.* *Boss: der Chinesische Restsatz.*
 :::

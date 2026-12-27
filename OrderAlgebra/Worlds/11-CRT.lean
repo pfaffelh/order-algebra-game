@@ -165,13 +165,13 @@ exact Ideal.mul_mem_left I (y - x) ha
 :::
 ::::
 
-::::leanonly (label := "chinese_remainder_theorem") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
 :::en
-*Boss: the Chinese Remainder Theorem.*
+*Existence.*
 :::
 
 :::de
-*Boss: der Chinesische Restsatz.*
+*Die Existenz.*
 :::
 
 :::solution
@@ -211,6 +211,114 @@ have e : x * b + y * a - y = (x - y) * b + y * (a + b - 1)
 ring
 rw [e, hab, sub_self, mul_zero, add_zero]
 exact Ideal.mul_mem_left J (x - y) hb
+```
+:::
+::::
+
+::::leanonly (label := "coprime_three_five") (proof := ": Ideal.span {(3 : ℤ)} ⊔ Ideal.span {5} = ⊤") (new := "Ideal.mem_span_singleton") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.mem_span_singleton, chinese_remainder_exists, Ideal.Quotient.eq, div_eq_mul_inv, div_mul_cancel₀, constructor, exact, rfl, rw, use")
+:::en
+*(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, and `y ∣ x` means `∃ c, x = y * c`.
+:::
+
+:::de
+*(3) und (5) sind teilerfremd.* `Ideal.span {y}` ist das Ideal der Vielfachen von `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, und `y ∣ x` heißt `∃ c, x = y * c`.
+:::
+
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup]
+use 3 * 2
+constructor
+rw [Ideal.mem_span_singleton]
+exact ⟨2, rfl⟩
+use - 5
+constructor
+rw [Ideal.mem_span_singleton]
+exact ⟨- 1, rfl⟩
+rfl
+```
+:::
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup]
+exact ⟨6, Ideal.mem_span_singleton.mpr ⟨2, rfl⟩, -5, Ideal.mem_span_singleton.mpr ⟨-1, rfl⟩, rfl⟩
+```
+:::
+::::
+
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) {z z' : R} (h1 : Ideal.Quotient.mk I z = Ideal.Quotient.mk I z') (h2 : Ideal.Quotient.mk J z = Ideal.Quotient.mk J z') : z - z' ∈ I ⊓ J") (lemma := "chinese_remainder_unique") (new := "") (uses := "Submodule.mem_inf, Ideal.Quotient.eq, chinese_remainder_exists, le_sInf, sInf_le, inf_le_inf_left, constructor, exact, rw")
+:::en
+*Uniqueness.*
+:::
+
+:::de
+*Die Eindeutigkeit.*
+:::
+
+:::solution
+```
+rw [Submodule.mem_inf, ← Ideal.Quotient.eq, ← Ideal.Quotient.eq]
+exact ⟨h1, h2⟩
+```
+:::
+:::solution
+```
+rw [Submodule.mem_inf]
+constructor
+rw [← Ideal.Quotient.eq]
+exact h1
+rw [← Ideal.Quotient.eq]
+exact h2
+```
+:::
+::::
+
+::::leanonly (label := "chinese_remainder_theorem") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, (Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y) ∧ ∀ z', Ideal.Quotient.mk I z' = Ideal.Quotient.mk I x → Ideal.Quotient.mk J z' = Ideal.Quotient.mk J y → z' - z ∈ I ⊓ J") (new := "") (uses := "chinese_remainder_exists, chinese_remainder_unique, Submodule.mem_inf, Ideal.Quotient.eq, le_sInf, sInf_le, inf_le_inf_left, inf_le_left, apply, constructor, exact, have, intro, obtain, rfl, rw, use")
+:::en
+*Boss: the Chinese Remainder Theorem.*
+:::
+
+:::de
+*Boss: der Chinesische Restsatz.*
+:::
+
+:::solution
+```
+obtain ⟨z, h1, h2⟩ := chinese_remainder_exists I J h x y
+use z
+constructor
+exact ⟨h1, h2⟩
+intro z' h3 h4
+apply chinese_remainder_unique I J
+rw [h3, h1]
+rw [h4, h2]
+```
+:::
+:::solution
+```
+obtain ⟨z, h1, h2⟩ := chinese_remainder_exists I J h x y
+use z
+constructor
+constructor
+exact h1
+exact h2
+intro z' h3 h4
+have e1 : Ideal.Quotient.mk I z' = Ideal.Quotient.mk I z
+rw [h3, h1]
+have e2 : Ideal.Quotient.mk J z' = Ideal.Quotient.mk J z
+rw [h4, h2]
+exact chinese_remainder_unique I J e1 e2
+```
+:::
+:::solution
+```
+obtain ⟨z, h1, h2⟩ := chinese_remainder_exists I J h x y
+use z
+constructor
+exact ⟨h1, h2⟩
+intro z' h3 h4
+rw [Submodule.mem_inf, ← Ideal.Quotient.eq, ← Ideal.Quotient.eq, h3, h4, h1, h2]
+exact ⟨rfl, rfl⟩
 ```
 :::
 ::::

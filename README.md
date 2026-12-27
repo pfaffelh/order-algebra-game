@@ -19,7 +19,7 @@ namespace `WeakGroup`.
 
 | # | World | Levels | Boss |
 |---|---|---|---|
-| S | Sets | 18 | a union of intervals: `⋃ n, [0, n] = [0, ∞)` |
+| S | Sets | 19 | a union of intervals: `⋃ n, [0, n] = [0, ∞)` |
 | F | Functions | 19 | the preimage of the image, with a property of f |
 | 1 | Orders | 13 | a closure operator: a ≤ f b ↔ f a ≤ f b |
 | 2 | Lattices | 13 | distributive one way, so the other way too |
@@ -31,7 +31,7 @@ namespace `WeakGroup`.
 | 8 | Subgroups | 13 | a union of two subgroups closed under `*`: one contains the other |
 | 9 | Rings | 13 | a Boolean ring is commutative (`ring` on the way) |
 | 10 | Fields and Ideals | 10 | a field has only the ideals `⊥` and `⊤` |
-| 11 | The Chinese Remainder Theorem | 6 | coprime ideals: every pair of remainders comes from one element |
+| 11 | The Chinese Remainder Theorem | 9 | coprime ideals: every pair of remainders comes from one element, unique up to I ⊓ J |
 
 ## Sources
 

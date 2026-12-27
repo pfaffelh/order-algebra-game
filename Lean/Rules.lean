@@ -147,6 +147,30 @@ theorem ker_inv_mem (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1 := by
 
 end subgroups
 
+/-! ## The Chinese Remainder Theorem -/
+
+/-- Existence (a level of *The Chinese Remainder Theorem*). -/
+theorem chinese_remainder_exists {R : Type*} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) :
+    ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y := by
+  rw [Ideal.eq_top_iff_one, Submodule.mem_sup] at h
+  obtain ⟨a, ha, b, hb, hab⟩ := h
+  refine ⟨x * b + y * a, ?_, ?_⟩
+  · rw [Ideal.Quotient.eq]
+    have e : x * b + y * a - x = (y - x) * a + x * (a + b - 1) := by ring
+    rw [e, hab, sub_self, mul_zero, add_zero]
+    exact Ideal.mul_mem_left I (y - x) ha
+  · rw [Ideal.Quotient.eq]
+    have e : x * b + y * a - y = (x - y) * b + y * (a + b - 1) := by ring
+    rw [e, hab, sub_self, mul_zero, add_zero]
+    exact Ideal.mul_mem_left J (x - y) hb
+
+/-- Uniqueness up to `I ⊓ J` (a level of *The Chinese Remainder Theorem*). -/
+theorem chinese_remainder_unique {R : Type*} [CommRing R] (I J : Ideal R) {z z' : R}
+    (h1 : Ideal.Quotient.mk I z = Ideal.Quotient.mk I z') (h2 : Ideal.Quotient.mk J z = Ideal.Quotient.mk J z') :
+    z - z' ∈ I ⊓ J := by
+  rw [Submodule.mem_inf, ← Ideal.Quotient.eq, ← Ideal.Quotient.eq]
+  exact ⟨h1, h2⟩
+
 end OrderAlgebra
 
 open OrderAlgebra

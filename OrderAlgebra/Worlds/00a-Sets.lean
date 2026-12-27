@@ -263,6 +263,38 @@ exact h2
 :::
 ::::
 
+::::leanonly (label := "by_definition") (proof := "{α : Type} {s t : Set α} (a : α) (h : ∀ x, x ∈ s → x ∈ t) (ha : a ∉ t) : s ⊆ t ∧ a ∈ tᶜ") (new := "") (uses := "Set.mem_compl_iff, Set.sdiff_subset, Set.union_subset, Set.mem_sdiff, Set.subset_inter, constructor, exact, intro, rw")
+:::en
+*By definition.* `s ⊆ t` is by definition `∀ x, x ∈ s → x ∈ t`, and `a ∈ tᶜ` is `a ∉ t`. Lean unfolds definitions itself: `exact h` closes a goal when `h` says the same after unfolding, without `rw`.
+:::
+
+:::de
+*Per Definition.* `s ⊆ t` ist per Definition `∀ x, x ∈ s → x ∈ t`, und `a ∈ tᶜ` ist `a ∉ t`. Lean löst Definitionen selbst auf: `exact h` schließt ein Ziel, wenn `h` nach dem Auflösen dasselbe sagt, ohne `rw`.
+:::
+
+:::solution
+```
+exact ⟨h, ha⟩
+```
+:::
+:::solution
+```
+constructor
+exact h
+exact ha
+```
+:::
+:::solution
+```
+constructor
+intro x hx
+exact h x hx
+rw [Set.mem_compl_iff]
+exact ha
+```
+:::
+::::
+
 ::::leanonly (proof := "{α : Type} {s t : Set α} : s = t ↔ s ⊆ t ∧ t ⊆ s") (lemma := "Set.Subset.antisymm_iff") (new := "ext") (uses := "Set.Subset.refl, Set.sdiff_subset, Set.union_subset, Set.mem_compl_iff, Set.mem_sdiff, constructor, exact, ext, intro, obtain, rw")
 :::en
 *Equal sets.* Two sets are equal when they have the same elements: `ext x` leaves `x ∈ s ↔ x ∈ t`. For a goal `A ↔ B`, `constructor` gives the two directions.
