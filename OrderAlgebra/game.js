@@ -2147,30 +2147,59 @@
   const C = 'https://commons.wikimedia.org/wiki/File:'
   const PD = { en: 'public domain', de: 'gemeinfrei' }
   const PORTRAITS = {
-    'Circuits': { img: 'boole.jpg', name: 'George Boole', life: '1815–1864',
-      en: { at: 'Born in Lincoln, from 1849 professor in Cork, died near Cork.' },
-      de: { at: 'Geboren in Lincoln, ab 1849 Professor in Cork, gestorben bei Cork.' },
-      by: 'engraving, c. 1865', lic: PD, src: C + 'George_Boole.jpg' },
-    'Discrete': { img: 'kolmogorov.jpg', name: 'Andrey Kolmogorov', life: '1903–1987',
-      en: { at: 'Born in Tambov, professor in Moscow, died in Moscow.', world: 'His axioms of 1933: a distribution is a measure with total mass 1. A Measure with [IsProbabilityMeasure P] is exactly that.' },
-      de: { at: 'Geboren in Tambow, Professor in Moskau, gestorben in Moskau.', world: 'Seine Axiome von 1933: Eine Verteilung ist ein Maß mit Gesamtmasse 1. Ein Measure mit [IsProbabilityMeasure P] ist genau das.' },
-      by: 'Konrad Jacobs, Oberwolfach', lic: { en: 'CC BY-SA 2.0 de', de: 'CC BY-SA 2.0 de' }, src: C + 'Andrej_Nikolajewitsch_Kolmogorov.jpg' },
-    'Bernoulli': { img: 'bernoulli.jpg', name: 'Jakob Bernoulli', life: '1655–1705',
-      en: { at: 'Born and died in Basel, professor of mathematics in Basel; travels to France, the Netherlands and England.', world: 'Ber p is a Bernoulli trial: true with probability p. In his Ars Conjectandi (1713) he proved that the share of true comes close to p.' },
-      de: { at: 'Geboren und gestorben in Basel, Professor der Mathematik in Basel; Reisen nach Frankreich, in die Niederlande und nach England.', world: 'Ber p ist ein Bernoulli-Versuch: true mit Wahrscheinlichkeit p. In seiner Ars Conjectandi (1713) bewies er, dass der Anteil der true nahe an p kommt.' },
-      by: 'Niklaus Bernoulli, 1687', lic: PD, src: C + 'Jakob_Bernoulli.jpg' },
-    'Multi-Stage-Experiments': { img: 'de-moivre.jpg', name: 'Abraham de Moivre', life: '1667–1754',
-      en: { at: 'Born in Vitry-le-François in Champagne; as a Huguenot he fled to London in 1688, where he died.', world: 'In The Doctrine of Chances (1718) he multiplied along the stages: the chance of the second event given the first. That is the do-block of this world.' },
-      de: { at: 'Geboren in Vitry-le-François in der Champagne; als Hugenotte floh er 1688 nach London, wo er starb.', world: 'In The Doctrine of Chances (1718) multiplizierte er entlang der Stufen: die Chance des zweiten Ereignisses, wenn das erste eingetreten ist. Das ist der do-Block dieser Welt.' },
-      by: 'Joseph Highmore, 1736', lic: PD, src: C + 'Abraham_de_Moivre_by_Joseph_Highmore.jpg' },
-    'Several-Trials': { img: 'markov.jpg', name: 'Andrey Markov', life: '1856–1922',
-      en: { at: 'Born in Ryazan, professor in St. Petersburg, died in Petrograd.', world: 'Markov chains bear his name (1906): trials one after the other, where each one depends only on the one before.' },
-      de: { at: 'Geboren in Rjasan, Professor in Sankt Petersburg, gestorben in Petrograd.', world: 'Nach ihm sind die Markov-Ketten benannt (1906): Versuche nacheinander, von denen jeder nur vom vorigen abhängt.' },
-      by: 'photo, 1886', lic: PD, src: C + 'Andrei_Markov.jpg' },
-    'Binomial': { img: 'pascal.jpg', sig: 'pascal-signature.png', sigSrc: C + 'Blaise_Pascal_signature.svg', name: 'Blaise Pascal', life: '1623–1662',
-      en: { at: 'Born in Clermont in Auvergne, lived in Rouen and Paris, died in Paris.', world: 'His Traité du triangle arithmétique (1654) is the triangle of this world, and with Fermat he founded the calculus of chances in the same year.' },
-      de: { at: 'Geboren in Clermont in der Auvergne, lebte in Rouen und Paris, gestorben in Paris.', world: 'Sein Traité du triangle arithmétique (1654) ist das Dreieck dieser Welt, und mit Fermat begründete er im selben Jahr die Wahrscheinlichkeitsrechnung.' },
-      by: 'after François Quesnel', lic: PD, src: C + 'Blaise_Pascal_Versailles.JPG' },
+    'Sets': { img: 'cantor.jpg', name: "Georg Cantor", life: '1845–1918',
+      en: { at: "Born in St. Petersburg, professor in Halle, died in Halle.", world: "He founded set theory, from 1874 on, and showed that there are more real numbers than natural numbers." },
+      de: { at: "Geboren in Sankt Petersburg, Professor in Halle, gestorben in Halle.", world: "Er begründete ab 1874 die Mengenlehre und zeigte, dass es mehr reelle als natürliche Zahlen gibt." },
+      by: { en: "photo, c. 1910", de: "Foto, um 1910" }, lic: PD, src: C + "Georg_Cantor_(Portr\u00e4t).jpg" },
+    'Functions': { img: 'dedekind.jpg', name: "Richard Dedekind", life: '1831–1916',
+      en: { at: "Born in Braunschweig, professor in Zurich and then for fifty years in Braunschweig, died in Braunschweig.", world: "In Was sind und was sollen die Zahlen? (1888) he built the numbers from sets and maps; an injective map he called similar." },
+      de: { at: "Geboren in Braunschweig, Professor in Zürich und danach fünfzig Jahre in Braunschweig, gestorben in Braunschweig.", world: "In Was sind und was sollen die Zahlen? (1888) baute er die Zahlen aus Mengen und Abbildungen; eine injektive Abbildung nannte er ähnlich." },
+      by: { en: "photo, 1900s", de: "Foto, 1900er Jahre" }, lic: PD, src: C + "Richard_Dedekind_1900s.jpg" },
+    'Orders': { img: 'hausdorff.jpg', name: "Felix Hausdorff", life: '1868–1942',
+      en: { at: "Born in Breslau, professor in Greifswald and Bonn; facing deportation by the Nazis, he took his own life in Bonn.", world: "His Grundzüge der Mengenlehre (1914) introduced partially ordered sets, the orders of this world." },
+      de: { at: "Geboren in Breslau, Professor in Greifswald und Bonn; vor der Deportation durch die Nationalsozialisten nahm er sich in Bonn das Leben.", world: "Seine Grundzüge der Mengenlehre (1914) führten die teilweise geordneten Mengen ein, die Ordnungen dieser Welt." },
+      by: { en: "photo, 1913–1921", de: "Foto, 1913–1921" }, lic: PD, src: C + "Hausdorff_1913-1921.jpg" },
+    'Lattices': { img: 'birkhoff.jpg', name: "Garrett Birkhoff", life: '1911–1996',
+      en: { at: "Born in Princeton, professor at Harvard, died in Water Mill, New York.", world: "His book Lattice Theory (1940) made lattices a subject of their own." },
+      de: { at: "Geboren in Princeton, Professor in Harvard, gestorben in Water Mill, New York.", world: "Sein Buch Lattice Theory (1940) machte die Verbände zu einem eigenen Gebiet." },
+      by: { en: "Konrad Jacobs, Oberwolfach, cropped", de: "Konrad Jacobs, Oberwolfach, zugeschnitten" }, lic: { en: 'CC BY-SA 2.0 de', de: 'CC BY-SA 2.0 de' }, src: C + "Garrett_Birkhoff.jpeg" },
+    'Complete': { img: 'tarski.jpg', name: "Alfred Tarski", life: '1901–1983',
+      en: { at: "Born in Warsaw, from 1942 professor at Berkeley, died in Berkeley.", world: "The fixed point theorem of Knaster and Tarski: a monotone map of a complete lattice has a least fixed point, lfp f." },
+      de: { at: "Geboren in Warschau, ab 1942 Professor in Berkeley, gestorben in Berkeley.", world: "Der Fixpunktsatz von Knaster und Tarski: Eine monotone Abbildung eines vollständigen Verbands hat einen kleinsten Fixpunkt, lfp f." },
+      by: { en: "George Bergman, 1968", de: "George Bergman, 1968" }, lic: { en: 'CC BY-SA 4.0', de: 'CC BY-SA 4.0' }, src: C + "Alfred_Tarski_1968_(as-is,_cropped)_(cropped).jpg" },
+    'Galois': { img: 'galois.jpg', name: "Évariste Galois", life: '1811–1832',
+      en: { at: "Born in Bourg-la-Reine, died in Paris after a duel, at twenty.", world: "Subgroups and intermediate fields correspond, with the order reversed: the first Galois connection. Øystein Ore named the notion after him in 1944." },
+      de: { at: "Geboren in Bourg-la-Reine, gestorben in Paris nach einem Duell, mit zwanzig Jahren.", world: "Untergruppen und Zwischenkörper entsprechen einander, mit umgekehrter Ordnung: die erste Galois-Verbindung. Øystein Ore benannte den Begriff 1944 nach ihm." },
+      by: { en: "drawing, c. 1826", de: "Zeichnung, um 1826" }, lic: PD, src: C + "Evariste_galois.jpg" },
+    'GroupAxioms': { img: 'cayley.jpg', name: "Arthur Cayley", life: '1821–1895',
+      en: { at: "Born in Richmond, a lawyer for fourteen years, from 1863 professor in Cambridge, died in Cambridge.", world: "In 1854 he was the first to define a group abstractly: a set with a multiplication, given by its table." },
+      de: { at: "Geboren in Richmond, vierzehn Jahre lang Anwalt, ab 1863 Professor in Cambridge, gestorben in Cambridge.", world: "1854 definierte er als Erster eine Gruppe abstrakt: eine Menge mit einer Multiplikation, gegeben durch ihre Tafel." },
+      by: { en: "Herbert Barraud, before 1883", de: "Herbert Barraud, vor 1883" }, lic: PD, src: C + "Arthur_Cayley.jpg" },
+    'Groups': { img: 'abel.jpg', name: "Niels Henrik Abel", life: '1802–1829',
+      en: { at: "Born near Stavanger, studied in Christiania, travelled to Berlin and Paris, died of tuberculosis in Froland, at 26.", world: "Commutative groups are called abelian after him; the boss of this world finds one." },
+      de: { at: "Geboren bei Stavanger, studierte in Christiania, reiste nach Berlin und Paris, starb mit 26 Jahren in Froland an Tuberkulose.", world: "Nach ihm heißen kommutative Gruppen abelsch; der Boss dieser Welt findet eine." },
+      by: { en: "Johan Gørbitz, 1826", de: "Johan Gørbitz, 1826" }, lic: PD, src: C + "Niels_Henrik_Abel.jpg" },
+    'Homomorphisms': { img: 'jordan.jpg', name: "Camille Jordan", life: '1838–1922',
+      en: { at: "Born in Lyon, a mining engineer, professor at the École polytechnique and the Collège de France, died in Paris.", world: "His Traité des substitutions (1870) was the first book on groups; maps that respect the multiplication are in it." },
+      de: { at: "Geboren in Lyon, Bergbauingenieur, Professor an der École polytechnique und am Collège de France, gestorben in Paris.", world: "Sein Traité des substitutions (1870) war das erste Buch über Gruppen; Abbildungen, die die Multiplikation erhalten, stehen darin." },
+      by: { en: "Eugène Pirou, cropped", de: "Eugène Pirou, zugeschnitten" }, lic: PD, src: C + "Camille_Jordan,_dal_1889_al_1922_-_Accademia_delle_Scienze_di_Torino_0141_B.jpg" },
+    'Subgroups': { img: 'lagrange.jpg', name: "Joseph-Louis Lagrange", life: '1736–1813',
+      en: { at: "Born in Turin, from 1766 in Berlin, from 1787 in Paris, died in Paris.", world: "The theorem of Lagrange: in a finite group, the order of a subgroup divides the order of the group." },
+      de: { at: "Geboren in Turin, ab 1766 in Berlin, ab 1787 in Paris, gestorben in Paris.", world: "Der Satz von Lagrange: In einer endlichen Gruppe teilt die Ordnung einer Untergruppe die Ordnung der Gruppe." },
+      by: { en: "unknown artist", de: "unbekannt" }, lic: { en: 'CC0', de: 'CC0' }, src: C + "Lagrange_crop.jpg" },
+    'Rings': { img: 'fraenkel.jpg', name: "Abraham Fraenkel", life: '1891–1965',
+      en: { at: "Born in Munich, professor in Marburg and Kiel, from 1929 at the Hebrew University, died in Jerusalem.", world: "In 1914 he gave the first axioms of a ring; the F in ZF, the axioms of set theory, is his too." },
+      de: { at: "Geboren in München, Professor in Marburg und Kiel, ab 1929 an der Hebräischen Universität, gestorben in Jerusalem.", world: "1914 gab er die ersten Axiome eines Rings an; auch das F in ZF, den Axiomen der Mengenlehre, steht für ihn." },
+      by: { en: "photo, 1939–1949", de: "Foto, 1939–1949" }, lic: PD, src: C + "Adolf_Abraham_Halevi_Fraenkel.jpg" },
+    'Fields': { img: 'noether.jpg', name: "Emmy Noether", life: '1882–1935',
+      en: { at: "Born in Erlangen, from 1915 in Göttingen, dismissed by the Nazis in 1933, then at Bryn Mawr College, died in Bryn Mawr.", world: "Her Idealtheorie in Ringbereichen (1921) put ideals at the centre of algebra." },
+      de: { at: "Geboren in Erlangen, ab 1915 in Göttingen, 1933 von den Nationalsozialisten entlassen, danach am Bryn Mawr College, gestorben in Bryn Mawr.", world: "Ihre Idealtheorie in Ringbereichen (1921) stellte die Ideale in die Mitte der Algebra." },
+      by: { en: "photo, before 1910, cropped", de: "Foto, vor 1910, zugeschnitten" }, lic: PD, src: C + "Emmy_Noether_(3x4_cropped).jpg" },
+    'CRT': { img: 'gauss.jpg', name: "Carl Friedrich Gauß", life: '1777–1855',
+      en: { at: "Born in Braunschweig, professor and director of the observatory in Göttingen, died in Göttingen.", world: "His Disquisitiones Arithmeticae (1801) brought congruences and the sign ≡, and with them the remainder theorem for numbers." },
+      de: { at: "Geboren in Braunschweig, Professor und Direktor der Sternwarte in Göttingen, gestorben in Göttingen.", world: "Seine Disquisitiones Arithmeticae (1801) brachten die Kongruenzen und das Zeichen ≡, und mit ihnen den Restsatz für Zahlen." },
+      by: { en: "Christian Albrecht Jensen, 1840", de: "Christian Albrecht Jensen, 1840" }, lic: PD, src: C + "Carl_Friedrich_Gauss_1840_by_Jensen.jpg" },
+
   }
   const worldSlug = () => location.pathname.split('/').filter(Boolean).pop() ?? ''
   const imgBase = () => location.pathname.replace(/index\.html$/, '').replace(/[^/]+\/$/, '') + 'img/'
@@ -2181,7 +2210,9 @@
     cap.append(el('div', 'pg-portrait-name', `${p.name} (${p.life})`), el('div', 'pg-portrait-at', t.at))
     if (t.world) cap.append(el('div', 'pg-portrait-text', t.world))
     if (p.sig) { const s = el('img', 'pg-portrait-sig'); s.src = imgBase() + p.sig; s.alt = `${tr('Signature')}: ${p.name}`; s.loading = 'lazy'; cap.append(s) }
-    cred.append(link(p.src, `${tr('Picture')}: ${tr(p.by)}, ${p.lic[LANG] ?? p.lic.en}, Wikimedia Commons`))
+    const by = typeof p.by === 'string' ? tr(p.by) : (p.by[LANG] ?? p.by.en)
+    if (!p.src) cred.append(`${tr('Picture')}: ${by}`)
+    else cred.append(link(p.src, `${tr('Picture')}: ${by}, ${p.lic[LANG] ?? p.lic.en}, Wikimedia Commons`))
     if (p.sig) cred.append(' · ', link(p.sigSrc, `${tr('Signature')}: ${PD[LANG] ?? PD.en}, Wikimedia Commons`))
     cap.append(cred); f.append(img, cap)
     return f
