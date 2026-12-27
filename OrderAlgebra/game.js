@@ -4794,6 +4794,14 @@
         ?? (levels[k] instanceof Circuit ? visible(add) : null)
     }
     const atItem = (k, name) => () => visible([...roots[k].querySelectorAll('.pg-chip[data-item]')].find(b => b.dataset.item === name))
+    // (the user, 2026-12-28: a text of a level in Lean only that states a rule of the inventory, `name … : …`,
+    // hangs at the button of that rule, also when the rule is not new here)
+    const statedAt = k => {
+      if (!(levels[k] instanceof LeanOnly)) return undefined
+      const codes = levelText(k).flatMap(n => n.querySelectorAll ? [...n.querySelectorAll('code')] : []).map(c => c.textContent.trim())
+      const it = INVENTORY.find(i => i.kind !== 'tactic' && codes.some(c => c.startsWith(i.name + ' ') && c.includes(' : ')))
+      return it ? atItem(k, it.name) : undefined
+    }
     // (the first tip of a world, by itself: the short text of the world, when it has one)
     // (the tip that comes by itself: no text of the level when it has bubbles at the board, never the
     // text of the world, only its short hint)
@@ -4805,7 +4813,7 @@
       const first = auto && k === 0 && worldHint() ? [{ nodes: hintText(worldHint()) }]
         : packed(k) ? []
         : auto && at.length ? []
-        : [{ nodes: [...levelText(k), ...(withWorld && !auto && !introHint() && worldText().length ? [el('div', 'pg-tip-sub', tr('This world')), ...worldText()] : [])] }]
+        : [{ nodes: [...levelText(k), ...(withWorld && !auto && !introHint() && worldText().length ? [el('div', 'pg-tip-sub', tr('This world')), ...worldText()] : [])], anchor: statedAt(k) }]
       return [...first, ...at]
     }
     // (hints at an item of the inventory: `:::hint (anchor := "item:rfl")`; the tip that comes by
