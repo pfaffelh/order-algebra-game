@@ -2434,6 +2434,8 @@
     "bad_exists": "theorem bad_exists : ∃ a, a ≠ 1"
     }
   // LEAN_SIGS end
+  // (no prototype: LEAN_SIGS['constructor'] was Object's constructor, shown as the signature of the tactic constructor)
+  Object.setPrototypeOf(LEAN_SIGS, null)
   // (a theorem as it is written in a proof, the same way for every one, from a review of 2026-12-11:
   // "mass_le_one P b takes P explicitly, mass_ne_top has P and b implicit; one sees it only in the error"):
   // its name and its explicit arguments in front, `binomial_succ p n : binomial p (n + 1) = …`, the hypotheses
@@ -2821,6 +2823,8 @@
       if (top(t, '↔') > 0) break
       // (and at A ∧ B, A ∨ B: s = t → s ⊆ t ∧ t ⊆ s gave intro h a ha, the user 2026-12-26, Sets 9)
       if (top(t, '∧') > 0 || top(t, '∨') > 0) break
+      // (H ≤ K for subgroups, ideals or sets is ∀ x ∈ H, x ∈ K: intro takes x and hx, not a fact h, a playtest 2026-12-27)
+      if (top(t, '→') < 0 && top(t, '≤') > 0) { const a = pick('x', 'a', 'x1'); names.push(a, pick('h' + a)); break }
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
@@ -3897,11 +3901,15 @@
           }
         }
       }
+      // (max of two numbers, for a goal ∃ with two numbers at hand: use max a c, the boss of Building Filters,
+      // a playtest 2026-12-27)
+      if (/∃/.test(goal) && this.vars().filter(v => /^(ℕ|ℤ|ℝ)$/.test(String(v.type).trim())).length >= 2) key('max', 'max', () => this.putTerm('max'), ' pg-key-name')
       key('←', tr('backwards (in rw)'), () => this.putTerm('←'), ' pg-key-name pg-key-back')
       key('(…)', tr('An argument in parentheses'), () => this.openArg(), ' pg-key-name')
       // (a tuple, exact ⟨x, hx, rfl⟩ for a goal ∃ x, x ∈ s ∧ f x = y, where the goal has ∃, ∧ or an image f '' s:
       // without them, Galois Connections 7 needed the keyboard, the user 2026-12-26)
-      if (/∃|∧|''/.test(goal)) {
+      // (and for a goal that is a structure, ⊢ Filter α: its parts in a tuple, Building Filters 4, a playtest 2026-12-27)
+      if (/∃|∧|''/.test(goal) || /(^|⊢\s*)Filter\s/m.test(goal)) {
         key('⟨…⟩', tr('A tuple ⟨…, …⟩'), () => { const [v, tail] = this.atCaret(), r = v.replace(/\s+$/, ''); this.choice = null; this.around(r ? `${r} ⟨` : '⟨', `⟩${tail}`) }, ' pg-key-name')
         key(',', tr('The next part of the tuple'), () => this.putTerm(','), ' pg-key-name')
         key('rfl', 'rfl', () => this.putTerm('rfl'), ' pg-key-name')
