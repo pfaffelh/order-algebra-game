@@ -27,7 +27,7 @@ Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J
 ```
 ::::
 
-::::leanonly (proof := ": ∃ z : ℤ, z % 3 = 2 ∧ z % 5 = 3 ∧ z % 7 = 2") (new := "") (uses := "decide, exact, rfl, use")
+::::leanonly (label := "sunzi_riddle") (proof := ": ∃ z : ℤ, z % 3 = 2 ∧ z % 5 = 3 ∧ z % 7 = 2") (new := "") (uses := "decide, exact, rfl, use")
 :::en
 *Sunzi's riddle.* From the *Sunzi Suanjing*, a Chinese book of arithmetic of the 3rd to 5th century, which gave the theorem its name.
 :::
@@ -55,7 +55,7 @@ decide
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) : ∃ a ∈ I, ∃ b ∈ J, a + b = 1") (new := "Submodule.mem_sup") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, div_eq_mul_inv, div_mul_cancel₀, mul_comm, mul_inv_cancel₀, exact, have, rw")
+::::leanonly (label := "coprime_ideals_sum_one") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) : ∃ a ∈ I, ∃ b ∈ J, a + b = 1") (new := "Submodule.mem_sup") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, div_eq_mul_inv, div_mul_cancel₀, mul_comm, mul_inv_cancel₀, exact, have, rw")
 :::en
 *Coprime ideals.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
 :::
@@ -106,7 +106,7 @@ rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (z : R) : Ideal.Quotient.mk I z = 0 ∧ Ideal.Quotient.mk J z = 0 ↔ z ∈ I ⟦⊓ ‖ ⊓, ⊔⟧ J") (new := "Submodule.mem_inf") (uses := "Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq, Subgroup.mem_map, rw")
+::::leanonly (label := "zero_modulo_both") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (z : R) : Ideal.Quotient.mk I z = 0 ∧ Ideal.Quotient.mk J z = 0 ↔ z ∈ I ⟦⊓ ‖ ⊓, ⊔⟧ J") (new := "Submodule.mem_inf") (uses := "Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq, Subgroup.mem_map, rw")
 :::en
 *Zero modulo both.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
 :::
@@ -133,7 +133,7 @@ rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, sub_eq_zero, exact, have, ring, rw")
+::::leanonly (label := "half_of_the_solution") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, sub_eq_zero, exact, have, ring, rw")
 :::en
 *Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
 :::
@@ -165,7 +165,7 @@ exact Ideal.mul_mem_left I (y - x) ha
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
+::::leanonly (label := "chinese_remainder_theorem") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
 :::en
 *Boss: the Chinese Remainder Theorem.*
 :::

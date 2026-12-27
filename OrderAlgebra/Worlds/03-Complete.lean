@@ -31,17 +31,13 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 ```
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (a : α) : ⊥ ≤ a ∧ a ≤ ⊤") (new := "bot_le, le_top") (uses := "bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, constructor, exact")
+::::leanonly (label := "bot_le_and_le_top") (proof := "{α : Type} [CompleteLattice α] (a : α) : ⊥ ≤ a ∧ a ≤ ⊤") (new := "bot_le, le_top") (uses := "bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, constructor, exact")
 :::en
 *Bottom and top.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Unten und oben.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::solution
@@ -58,7 +54,7 @@ exact ⟨bot_le, le_top⟩
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (s : Set α) (a : α) (ha : a ∈ s) : a ≤ sSup s") (new := "le_sSup") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, apply, exact")
+::::leanonly (label := "le_sSup_of_mem") (proof := "{α : Type} [CompleteLattice α] (s : Set α) (a : α) (ha : a ∈ s) : a ≤ sSup s") (new := "le_sSup") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, apply, exact")
 :::en
 *Below the supremum.*
 :::
@@ -80,17 +76,13 @@ exact ha
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (S : Set (Set α)) (s : Set α) (h : s ∈ S) : s ⊆ ⋃₀ S") (new := "") (uses := "le_sSup, Set.subset_sUnion_of_mem, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, exact, intro")
+::::leanonly (label := "subset_sUnion_sets") (proof := "{α : Type} (S : Set (Set α)) (s : Set α) (h : s ∈ S) : s ⊆ ⋃₀ S") (new := "") (uses := "le_sSup, Set.subset_sUnion_of_mem, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, exact, intro")
 :::en
 *Sets again.* The sets of `α` form a complete lattice: `sSup S` is the union `⋃₀ S`.
-
-Source: world *Sets*.
 :::
 
 :::de
 *Wieder Mengen.* Die Mengen von `α` bilden einen vollständigen Verband: `sSup S` ist die Vereinigung `⋃₀ S`.
-
-Quelle: Welt *Mengen*.
 :::
 
 :::solution
@@ -114,14 +106,10 @@ exact ⟨s, h, hx⟩
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] {a : α} : a ≤ ⊥ ↔ a = ⊥") (lemma := "le_bot_iff") (new := "") (uses := "le_antisymm, bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, apply, constructor, exact, intro, rw")
 :::en
 *Below the bottom.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Unter dem Boden.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::solution
@@ -149,14 +137,10 @@ rw [h]
 ::::leanonly (proof := "{α : Type} [CompleteLattice α] {S T : Set α} (h : S ⊆ T) : sSup S ≤ sSup T") (lemma := "sSup_le_sSup") (new := "sSup_le") (uses := "sSup_le, le_sSup, le_bot_iff, sup_inf_self, inf_sup_self, sup_assoc, apply, exact, intro")
 :::en
 *A larger set, a larger supremum.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Größere Menge, größeres Supremum.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::solution
@@ -206,17 +190,13 @@ exact bot_le
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} : ⋃₀ (∅ : Set (Set α)) = ∅") (new := "") (uses := "sSup_empty, le_antisymm, sSup_le, Set.notMem_empty, bot_le, Set.mem_sUnion, le_sSup, le_top, sSup_le_sSup, le_bot_iff, sup_inf_self, inf_sup_self, apply, constructor, exact, exfalso, ext, intro, obtain, rw")
+::::leanonly (label := "sUnion_empty_sets") (proof := "{α : Type} : ⋃₀ (∅ : Set (Set α)) = ∅") (new := "") (uses := "sSup_empty, le_antisymm, sSup_le, Set.notMem_empty, bot_le, Set.mem_sUnion, le_sSup, le_top, sSup_le_sSup, le_bot_iff, sup_inf_self, inf_sup_self, apply, constructor, exact, exfalso, ext, intro, obtain, rw")
 :::en
 *The union of no sets.* `⊥` for sets is `∅`.
-
-Source: world *Sets*.
 :::
 
 :::de
 *Die Vereinigung keiner Menge.* `⊥` ist für Mengen `∅`.
-
-Quelle: Welt *Mengen*.
 :::
 
 :::solution
@@ -323,7 +303,7 @@ rw [h]
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, OrderHom.lfp_le_fixed, le_top, OrderHom.le_lfp, lfp_def, Antitone.comp, Nat.mul_le_mul_left, apply, exact, rfl, rw")
+::::leanonly (label := "lfp_id") (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, OrderHom.lfp_le_fixed, le_top, OrderHom.le_lfp, lfp_def, Antitone.comp, Nat.mul_le_mul_left, apply, exact, rfl, rw")
 :::en
 *The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
 :::
@@ -356,7 +336,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_succ_apply', OrderHom.monotone") (uses := "le_refl, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_bot_iff, le_top, Antitone.comp, Nat.mul_le_mul_left, apply, exact, induction', rw")
+::::leanonly (label := "iterate_le_of_map_le") (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_succ_apply', OrderHom.monotone") (uses := "le_refl, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_bot_iff, le_top, Antitone.comp, Nat.mul_le_mul_left, apply, exact, induction', rw")
 :::en
 *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 :::

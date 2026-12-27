@@ -932,3 +932,8 @@ header .header-logo-wrapper { display: flex; align-items: center; }
   header .header-logo-wrapper { display: flex; flex-basis: auto; flex-shrink: 0; padding-left: calc(var(--verso-burger-width, 1.5rem) + 1.6rem); padding-right: 0.4rem; }
   .pg-home { width: 28px; height: 28px; }
 }
+
+/* an expandable on the front page (the sources) */
+details.pg-expand { margin: 0.8em 0; border: 1px solid #d4dae6; border-radius: 6px; padding: 0.3em 0.8em; }
+details.pg-expand > summary { cursor: pointer; font-style: italic; color: #3f5378; }
+details.pg-expand[open] > summary { margin-bottom: 0.4em; }

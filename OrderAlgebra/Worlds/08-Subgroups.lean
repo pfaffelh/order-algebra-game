@@ -28,17 +28,13 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 ```
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a : G) (ha : a ∈ (⊥ : Subgroup G)) : a = 1 ∧ a ∈ (⊤ : Subgroup G)") (new := "Subgroup.mem_bot, Subgroup.mem_top") (uses := "Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, constructor, exact, rw")
+::::leanonly (label := "mem_bot_and_mem_top") (proof := "{G : Type} [Group G] (a : G) (ha : a ∈ (⊥ : Subgroup G)) : a = 1 ∧ a ∈ (⊤ : Subgroup G)") (new := "Subgroup.mem_bot, Subgroup.mem_top") (uses := "Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, constructor, exact, rw")
 :::en
 *The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Die kleinste und die größte Untergruppe.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::solution
@@ -56,17 +52,13 @@ exact ⟨Subgroup.mem_bot.mp ha, Subgroup.mem_top a⟩
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) (hb : b ∈ H) : a * b⁻¹ ∈ H") (new := "mul_mem, inv_mem") (uses := "mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, apply, exact")
+::::leanonly (label := "mul_inv_mem_closed") (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) (hb : b ∈ H) : a * b⁻¹ ∈ H") (new := "mul_mem, inv_mem") (uses := "mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, apply, exact")
 :::en
 *Closed.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Abgeschlossen.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::solution
@@ -87,14 +79,10 @@ exact hb
 ::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a : G} : a⁻¹ ∈ H ↔ a ∈ H") (lemma := "inv_mem_iff") (new := "") (uses := "inv_inv, inv_mem, mul_mem, Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, injective_iff_map_eq_one, constructor, exact, have, intro, rw")
 :::en
 *The inverse is in `H` exactly when the element is.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Das Inverse liegt genau dann in `H`, wenn das Element es tut.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::solution
@@ -123,14 +111,10 @@ exact inv_mem h
 ::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) : a * b ∈ H ↔ b ∈ H") (lemma := "Subgroup.mul_mem_cancel_left") (new := "") (uses := "mul_mem, inv_mem, inv_mul_cancel_left, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, inv_inv, constructor, exact, have, intro, rw")
 :::en
 *Cancelling in a subgroup.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Kürzen in einer Untergruppe.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::solution
@@ -156,7 +140,7 @@ exact mul_mem ha h
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a, a ∈ H ↔ a ∈ K) : H = K") (new := "Subgroup.ext") (uses := "Subgroup.ext, mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, exact, ext")
+::::leanonly (label := "subgroup_ext_mem") (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a, a ∈ H ↔ a ∈ K) : H = K") (new := "Subgroup.ext") (uses := "Subgroup.ext, mul_mem, inv_mem, Subgroup.mem_bot, Subgroup.mem_top, exact, ext")
 :::en
 *The same elements, the same subgroup.*
 :::
@@ -181,14 +165,10 @@ exact h a
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a b : G} (ha : f a = 1) (hb : f b = 1) : f (a * b) = 1") (lemma := "ker_mul_mem") (new := "") (uses := "map_mul, one_mul, mul_one, Subgroup.mul_mem_cancel_left, inv_mem_iff, injective_iff_map_eq_one, MonoidHom.comp_apply, rw")
 :::en
 *The kernel, closed under multiplication.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Der Kern, abgeschlossen unter Multiplikation.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::solution
@@ -206,14 +186,10 @@ rw [map_mul, ha, hb, mul_one]
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1") (lemma := "ker_inv_mem") (new := "") (uses := "map_inv, inv_one, injective_iff_map_eq_one, MonoidHom.comp_apply, map_mul, mul_one, exact, have, rw")
 :::en
 *The kernel, closed under inverses.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Der Kern, abgeschlossen unter Inversen.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::solution
@@ -236,17 +212,13 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : Subgroup G") (new := "") (uses := "ker_mul_mem, map_one, ker_inv_mem, MonoidHom.comp_apply, map_inv, map_mul, Subgroup.ext, exact")
+::::leanonly (label := "build_the_kernel") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : Subgroup G") (new := "") (uses := "ker_mul_mem, map_one, ker_inv_mem, MonoidHom.comp_apply, map_inv, map_mul, Subgroup.ext, exact")
 :::en
 *Build the kernel.* A subgroup is its set (`carrier`) with three proofs. `{a | f a = 1}` is the set of the `a` with `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib calls it `f.ker`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Bau den Kern.* Eine Untergruppe ist ihre Menge (`carrier`) mit drei Beweisen. `{a | f a = 1}` ist die Menge der `a` mit `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib nennt ihn `f.ker`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::solution
@@ -259,14 +231,10 @@ exact { carrier := {a | f a = 1}, mul_mem' := ker_mul_mem f, one_mem' := map_one
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {S T : Subgroup N} (h : S ≤ T) : S.comap f ≤ T.comap f") (lemma := "Subgroup.comap_mono") (new := "Subgroup.mem_comap") (uses := "Subgroup.mem_comap, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, exact, intro, rw")
 :::en
 *The preimage is monotone.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 9.1.
 :::
 
 :::de
 *Das Urbild ist monoton.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 9.1.
 :::
 
 :::solution
@@ -349,7 +317,7 @@ exact hx
 :::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.monotone_u, apply, exact")
+::::leanonly (label := "map_sup_subgroups") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.monotone_u, apply, exact")
 :::en
 *The image of a supremum.* Boss 1 of *Galois Connections* once more.
 :::
@@ -371,7 +339,7 @@ exact Subgroup.gc_map_comap f
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ≤ K ∨ ∃ a ∈ H, a ∉ K") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, Subgroup.gc_map_comap, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.l_sup, by_cases, exact, exfalso, intro, left, right")
+::::leanonly (label := "le_or_exists_not_mem") (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ≤ K ∨ ∃ a ∈ H, a ∉ K") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, Subgroup.gc_map_comap, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.l_sup, by_cases, exact, exfalso, intro, left, right")
 :::en
 *Inside, or an element outside.* `by_cases h : P` splits the proof in two cases: one with `h : P`, one with `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
 :::
@@ -411,17 +379,13 @@ exact h ⟨a, ha, haK⟩
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.mul_mem_cancel_left, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
+::::leanonly (label := "union_of_two_subgroups") (proof := "{G : Type} [Group G] (H K : Subgroup G) (h : ∀ a b, (a ∈ H ∨ a ∈ K) → (b ∈ H ∨ b ∈ K) → (a * b ∈ H ∨ a * b ∈ K)) : H ≤ K ∨ K ≤ H") (new := "") (uses := "exists_of_not_le, Or.inl, Or.inr, mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, mul_inv_cancel, mul_one, Subgroup.mul_mem_cancel_left, Subgroup.comap_mono, Subgroup.gc_map_comap, Subgroup.mem_map, Subgroup.mem_comap, apply, by_cases, exact, exfalso, have, intro, left, obtain, right, rw")
 :::en
 *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
-
-Source: a classic of algebra.
 :::
 
 :::de
 *Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
-
-Quelle: ein Klassiker der Algebra.
 :::
 
 :::solution

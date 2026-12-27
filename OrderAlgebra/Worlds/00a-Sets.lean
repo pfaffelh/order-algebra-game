@@ -231,7 +231,7 @@ exact h1
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ tᶜ") (new := "Set.mem_compl_iff") (uses := "Set.mem_sdiff, Set.mem_compl_iff, Set.sdiff_subset, Set.union_subset, Set.subset_inter, Set.mem_union, exact, intro, obtain, rw")
+::::leanonly (label := "sdiff_subset_compl") (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ tᶜ") (new := "Set.mem_compl_iff") (uses := "Set.mem_sdiff, Set.mem_compl_iff, Set.sdiff_subset, Set.union_subset, Set.subset_inter, Set.mem_union, exact, intro, obtain, rw")
 :::en
 *Complement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
 :::
@@ -336,7 +336,7 @@ exact not_not
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (s : Set α) : s = ∅ ↔ s ⊆ ∅") (new := "exfalso, Set.notMem_empty") (uses := "Set.notMem_empty, Set.Subset.antisymm_iff, compl_compl, not_not, Set.mem_compl_iff, Set.mem_sdiff, constructor, exact, exfalso, ext, intro, rw")
+::::leanonly (label := "eq_empty_iff_subset_empty") (proof := "{α : Type} (s : Set α) : s = ∅ ↔ s ⊆ ∅") (new := "exfalso, Set.notMem_empty") (uses := "Set.notMem_empty, Set.Subset.antisymm_iff, compl_compl, not_not, Set.mem_compl_iff, Set.mem_sdiff, constructor, exact, exfalso, ext, intro, rw")
 :::en
 *Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
 :::
@@ -470,7 +470,7 @@ exact ⟨h.1, Or.inr h.2⟩
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} (s : Set α) : (∀ x, x ∈ s) ↔ ¬∃ x, x ∈ sᶜ") (new := "have, not_exists") (uses := "Set.mem_compl_iff, not_exists, not_not, compl_compl, Set.inter_union_distrib_left, Set.compl_union, Or.inl, Or.inr, constructor, exact, have, intro, obtain, rw")
+::::leanonly (label := "forall_mem_iff_not_exists_compl") (proof := "{α : Type} (s : Set α) : (∀ x, x ∈ s) ↔ ¬∃ x, x ∈ sᶜ") (new := "have, not_exists") (uses := "Set.mem_compl_iff, not_exists, not_not, compl_compl, Set.inter_union_distrib_left, Set.compl_union, Or.inl, Or.inr, constructor, exact, have, intro, obtain, rw")
 :::en
 *Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
 :::
@@ -584,7 +584,7 @@ exact Set.mem_iUnion.mpr ⟨i, hx⟩
 :::
 ::::
 
-::::leanonly (proof := "(x : ℝ) (hx : x ∈ Set.Ici 0) : ∃ n : ℕ, x ∈ Set.Icc (0 : ℝ) n") (new := "Set.mem_Icc, Set.mem_Ici, exists_nat_ge, simp_rw") (uses := "Set.mem_Ici, exists_nat_ge, Set.mem_Icc, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_iUnion, Set.mem_sUnion, exact, obtain, rw, simp_rw, use")
+::::leanonly (label := "exists_nat_mem_Icc") (proof := "(x : ℝ) (hx : x ∈ Set.Ici 0) : ∃ n : ℕ, x ∈ Set.Icc (0 : ℝ) n") (new := "Set.mem_Icc, Set.mem_Ici, exists_nat_ge, simp_rw") (uses := "Set.mem_Ici, exists_nat_ge, Set.mem_Icc, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_iUnion, Set.mem_sUnion, exact, obtain, rw, simp_rw, use")
 :::en
 *In some interval `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
 :::
@@ -618,7 +618,7 @@ exact ⟨n, hx, hn⟩
 :::
 ::::
 
-::::leanonly (proof := ": (⋃ n : ℕ, Set.Icc (0 : ℝ) n) = Set.Ici 0") (new := "") (uses := "Set.mem_iUnion, Set.mem_Ici, Set.mem_Icc, exists_nat_ge, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_sUnion, constructor, exact, ext, intro, obtain, rw, simp_rw, use")
+::::leanonly (label := "iUnion_Icc_eq_Ici") (proof := ": (⋃ n : ℕ, Set.Icc (0 : ℝ) n) = Set.Ici 0") (new := "") (uses := "Set.mem_iUnion, Set.mem_Ici, Set.mem_Icc, exists_nat_ge, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_sUnion, constructor, exact, ext, intro, obtain, rw, simp_rw, use")
 :::en
 *Boss: a union of intervals.* Every real number lies below a natural one.
 :::

@@ -419,26 +419,18 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 
 :::en
 *Level 18.* *Image of the preimage, with a property of `f`.*
-
-Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
 *Level 18.* *Bild des Urbilds, mit einer Eigenschaft von `f`.*
-
-Quelle: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::en
 *Level 19.* *Boss: preimage of the image, with a property of `f`.*
-
-Source: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::de
 *Level 19.* *Boss: Urbild des Bilds, mit einer Eigenschaft von `f`.*
-
-Quelle: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::en
@@ -467,14 +459,10 @@ Antitone f  : ∀ a b, a ≤ b → f b ≤ f a
 
 :::en
 *Level 1.* *Three steps.* `le_trans` links two inequalities.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 1.
 :::
 
 :::de
 *Level 1.* *Drei Schritte.* `le_trans` verkettet zwei Ungleichungen.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 1.
 :::
 
 :::en
@@ -487,26 +475,18 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 1.
 
 :::en
 *Level 3.* *In a circle.* An equation from two inequalities: `le_antisymm`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 1.
 :::
 
 :::de
 *Level 3.* *Im Kreis.* Eine Gleichung aus zwei Ungleichungen: `le_antisymm`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 1.
 :::
 
 :::en
 *Level 4.* *Same upper bounds, same element.* Choose `c` well. You will need this lemma for the Galois connections.
-
-Source: Mathlib, `eq_of_forall_ge_iff`.
 :::
 
 :::de
 *Level 4.* *Gleiche obere Schranken, gleiches Element.* Wähle `c` geschickt. Dieses Lemma brauchst du bei den Galois-Verbindungen.
-
-Quelle: Mathlib, `eq_of_forall_ge_iff`.
 :::
 
 :::en
@@ -535,14 +515,10 @@ Quelle: Mathlib, `eq_of_forall_ge_iff`.
 
 :::en
 *Level 8.* *The preimage is monotone.* From *Functions*: `Set.preimage_mono : U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V`.
-
-Source: world *Functions*.
 :::
 
 :::de
 *Level 8.* *Das Urbild ist monoton.* Aus *Funktionen*: `Set.preimage_mono : U ⊆ V → f ⁻¹' U ⊆ f ⁻¹' V`.
-
-Quelle: Welt *Funktionen*.
 :::
 
 :::en
@@ -563,14 +539,10 @@ Quelle: Welt *Funktionen*.
 
 :::en
 *Level 11.* *Twice around.*
-
-Source: Mathlib, `Antitone.comp`.
 :::
 
 :::de
 *Level 11.* *Zweimal umgedreht.*
-
-Quelle: Mathlib, `Antitone.comp`.
 :::
 
 :::en
@@ -614,26 +586,18 @@ le_inf       : a ≤ b → a ≤ c → a ≤ b ⊓ c
 
 :::en
 *Level 2.* *Commutative.* Two inequalities, each with `sup_le`.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
 *Level 2.* *Kommutativ.* Zwei Ungleichungen, jede mit `sup_le`.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
 *Level 3.* *And the infimum.* The same, upside down.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
 *Level 3.* *Und das Infimum.* Dasselbe, auf den Kopf gestellt.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
@@ -654,98 +618,66 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 
 :::en
 *Level 6.* *Below `c`.*
-
-Source: Mathlib, `sup_le_iff`.
 :::
 
 :::de
 *Level 6.* *Unter `c`.*
-
-Quelle: Mathlib, `sup_le_iff`.
 :::
 
 :::en
 *Level 7.* *Associative.* `sup_le_iff` takes a supremum on the left apart.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
 *Level 7.* *Assoziativ.* `sup_le_iff` zerlegt ein Supremum auf der linken Seite.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
 *Level 8.* *Absorption.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
 *Level 8.* *Absorption.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
 *Level 9.* *Absorption for sets.* In *Sets* this would take elements.
-
-Source: world *Sets*.
 :::
 
 :::de
 *Level 9.* *Absorption für Mengen.* In *Mengen* bräuchte das Elemente.
-
-Quelle: Welt *Mengen*.
 :::
 
 :::en
 *Level 10.* *Absorption, the other way.* `a ⊔ a ⊓ b` is `a ⊔ (a ⊓ b)`.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5.
 :::
 
 :::de
 *Level 10.* *Absorption, andersherum.* `a ⊔ a ⊓ b` ist `a ⊔ (a ⊓ b)`.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5.
 :::
 
 :::en
 *Level 11.* *Monotone.* Mathlib writes it `inf_le_inf_left a h`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
 *Level 11.* *Monoton.* Mathlib schreibt es `inf_le_inf_left a h`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
 *Level 12.* *Half of distributivity.* This half holds in every lattice.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 2.
 :::
 
 :::de
 *Level 12.* *Die Hälfte der Distributivität.* Diese Hälfte gilt in jedem Verband.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 2.
 :::
 
 :::en
 *Level 13.* *Boss: distributive both ways.* Not every lattice is distributive: in the lattice of subspaces of ℝ², three lines through 0 are a counterexample. Rewrite the right side with `h`, then absorb.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.5; *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 3.
 :::
 
 :::de
 *Level 13.* *Boss: distributiv in beide Richtungen.* Nicht jeder Verband ist distributiv: Im Verband der Unterräume von ℝ² sind drei Geraden durch 0 ein Gegenbeispiel. Schreib die rechte Seite mit `h` um, dann absorbiere.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.5; *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 3.
 :::
 
 :::en
@@ -775,14 +707,10 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 
 :::en
 *Level 1.* *Bottom and top.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Level 1.* *Unten und oben.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::en
@@ -795,38 +723,26 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 
 :::en
 *Level 3.* *Sets again.* The sets of `α` form a complete lattice: `sSup S` is the union `⋃₀ S`.
-
-Source: world *Sets*.
 :::
 
 :::de
 *Level 3.* *Wieder Mengen.* Die Mengen von `α` bilden einen vollständigen Verband: `sSup S` ist die Vereinigung `⋃₀ S`.
-
-Quelle: Welt *Mengen*.
 :::
 
 :::en
 *Level 4.* *Below the bottom.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Level 4.* *Unter dem Boden.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::en
 *Level 5.* *A larger set, a larger supremum.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 6, Sheet 4.
 :::
 
 :::de
 *Level 5.* *Größere Menge, größeres Supremum.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 :::
 
 :::en
@@ -839,14 +755,10 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 6, Blatt 4.
 
 :::en
 *Level 7.* *The union of no sets.* `⊥` for sets is `∅`.
-
-Source: world *Sets*.
 :::
 
 :::de
 *Level 7.* *Die Vereinigung keiner Menge.* `⊥` ist für Mengen `∅`.
-
-Quelle: Welt *Mengen*.
 :::
 
 :::en
@@ -991,14 +903,10 @@ gc_def : GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b
 
 :::en
 *Level 10.* *An injective image.* From *Functions*: the preimage undoes the image, `Set.preimage_image_eq s hf`, and a left inverse makes a function injective, `Function.LeftInverse.injective`.
-
-Source: Mathlib, `Set.image_injective`.
 :::
 
 :::de
 *Level 10.* *Ein injektives Bild.* Aus *Funktionen*: Das Urbild macht das Bild rückgängig, `Set.preimage_image_eq s hf`, und ein Linksinverses macht eine Funktion injektiv, `Function.LeftInverse.injective`.
-
-Quelle: Mathlib, `Set.image_injective`.
 :::
 
 :::en
@@ -1041,86 +949,58 @@ inv_mul_cancel : a⁻¹ * a = 1
 
 :::en
 *Level 1.* *Cancel on the left.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 1.* *Links kürzen.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 2.* *Left cancellation.* `b` is `a⁻¹ * (a * b)`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Level 2.* *Linkskürzung.* `b` ist `a⁻¹ * (a * b)`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::en
 *Level 3.* *Solving for `b`.* `apply mul_left_cancel (a := a⁻¹)` cancels `a⁻¹` on both sides.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Level 3.* *Nach `b` auflösen.* `apply mul_left_cancel (a := a⁻¹)` kürzt `a⁻¹` auf beiden Seiten.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::en
 *Level 4.* *Neutral on the right.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 4.* *Rechtsneutral.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 5.* *Inverse on the right.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 5.* *Rechtsinvers.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 6.* *A bad group.* What if `1` is only neutral on the right? In `BadGroup` the elements are `true` (that is `1`) and `false`; `a * b` is `a`, and every `a⁻¹` is `1`. Then `a * b * c = a * (b * c)`, `a * 1 = a` and `a⁻¹ * a = 1` hold, but `1` is not neutral on the left. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Level 6.* *Eine schlechte Gruppe.* Was, wenn `1` nur von rechts neutral ist? In `BadGroup` sind die Elemente `true` (das ist `1`) und `false`; `a * b` ist `a`, und jedes `a⁻¹` ist `1`. Dann gelten `a * b * c = a * (b * c)`, `a * 1 = a` und `a⁻¹ * a = 1`, aber `1` ist nicht von links neutral. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::en
 *Level 7.* *Boss: a group.* A weak group with all axioms of Mathlib's groups: give each field its proof, `exact { mul_assoc := …, one_mul := …, mul_one := …, inv_mul_cancel := … }`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Level 7.* *Boss: eine Gruppe.* Eine schwache Gruppe mit allen Axiomen von Mathlibs Gruppen: Gib jedem Feld seinen Beweis, `exact { mul_assoc := …, one_mul := …, mul_one := …, inv_mul_cancel := … }`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::en
@@ -1141,98 +1021,66 @@ Ab jetzt Mathlibs Gruppen, `[Group G]`. Deine Lemmas aus *Gruppenaxiome* gelten 
 
 :::en
 *Level 1.* *Cancel on the left, the other way.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 1.* *Links kürzen, andersherum.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 2.* *A left and a right inverse are equal.* `b` is `b * 1`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 2.* *Ein Links- und ein Rechtsinverses sind gleich.* `b` ist `b * 1`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 3.* *The inverse is unique.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 3.* *Das Inverse ist eindeutig.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 4.* *The inverse of `1`.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 4.* *Das Inverse von `1`.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 5.* *Twice inverted.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 5.* *Zweimal invertiert.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 6.* *The inverse of a product.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 6.* *Das Inverse eines Produkts.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 7.* *Boss: every element its own inverse.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 7.* *Boss: jedes Element sein eigenes Inverses.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
 *Level 8.* *Your reward: the tactic `group`.* It proves every equation that holds in all groups, from your lemmas. From now on it is in your inventory.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Level 8.* *Deine Belohnung: die Taktik `group`.* Sie beweist jede Gleichung, die in allen Gruppen gilt, aus deinen Lemmas. Ab jetzt ist sie in deinem Inventar.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::en
@@ -1258,38 +1106,26 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 
 :::en
 *Level 1.* *`1` goes to `1`.* Cancel `f 1` in `f 1 * f 1 = f 1 * 1`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Level 1.* *`1` geht auf `1`.* Kürze `f 1` in `f 1 * f 1 = f 1 * 1`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::en
 *Level 2.* *Inverses go to inverses.* `symm` turns the goal around.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Level 2.* *Inverse gehen auf Inverse.* `symm` dreht das Ziel um.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::en
 *Level 3.* *Everything at once.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 3.
 :::
 
 :::de
 *Level 3.* *Alles auf einmal.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 3.
 :::
 
 :::en
@@ -1302,38 +1138,26 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 3.
 
 :::en
 *Level 5.* *Equal everywhere, equal.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 3.
 :::
 
 :::de
 *Level 5.* *Überall gleich, also gleich.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 3.
 :::
 
 :::en
 *Level 6.* *Composing with the identity.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Level 6.* *Verkettung mit der Identität.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::en
 *Level 7.* *Boss: injective exactly when the kernel is trivial.* For the way back: `f (a * b⁻¹) = 1`.
-
-Source: Mathlib, `injective_iff_map_eq_one`.
 :::
 
 :::de
 *Level 7.* *Boss: injektiv genau dann, wenn der Kern trivial ist.* Für die Rückrichtung: `f (a * b⁻¹) = 1`.
-
-Quelle: Mathlib, `injective_iff_map_eq_one`.
 :::
 
 :::en
@@ -1360,50 +1184,34 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 
 :::en
 *Level 1.* *The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Level 1.* *Die kleinste und die größte Untergruppe.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::en
 *Level 2.* *Closed.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Level 2.* *Abgeschlossen.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::en
 *Level 3.* *The inverse is in `H` exactly when the element is.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Level 3.* *Das Inverse liegt genau dann in `H`, wenn das Element es tut.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::en
 *Level 4.* *Cancelling in a subgroup.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 1.
 :::
 
 :::de
 *Level 4.* *Kürzen in einer Untergruppe.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 :::
 
 :::en
@@ -1416,50 +1224,34 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 1.
 
 :::en
 *Level 6.* *The kernel, closed under multiplication.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Level 6.* *Der Kern, abgeschlossen unter Multiplikation.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::en
 *Level 7.* *The kernel, closed under inverses.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Level 7.* *Der Kern, abgeschlossen unter Inversen.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::en
 *Level 8.* *Build the kernel.* A subgroup is its set (`carrier`) with three proofs. `{a | f a = 1}` is the set of the `a` with `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib calls it `f.ker`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Level 8.* *Bau den Kern.* Eine Untergruppe ist ihre Menge (`carrier`) mit drei Beweisen. `{a | f a = 1}` ist die Menge der `a` mit `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib nennt ihn `f.ker`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::en
 *Level 9.* *The preimage is monotone.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 9.1.
 :::
 
 :::de
 *Level 9.* *Das Urbild ist monoton.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 9.1.
 :::
 
 :::en
@@ -1488,14 +1280,10 @@ Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2; *Mathe
 
 :::en
 *Level 13.* *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
-
-Source: a classic of algebra.
 :::
 
 :::de
 *Level 13.* *Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
-
-Quelle: ein Klassiker der Algebra.
 :::
 
 :::en
@@ -1529,74 +1317,50 @@ sub_eq_add_neg : a - b = a + -b
 
 :::en
 *Level 1.* *Zero on the right.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 1.* *Null von rechts.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 2.* *Cancelling.* `b` is `-a + a + b`.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 2.* *Kürzen.* `b` ist `-a + a + b`.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 3.* *Times zero.* `a * 0 + a * 0 = a * 0 + 0`, then cancel.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 3.* *Mal null.* `a * 0 + a * 0 = a * 0 + 0`, dann kürzen.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 4.* *Zero times.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 4.* *Null mal.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 5.* *The negative is unique.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 5.* *Das Negative ist eindeutig.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
 *Level 6.* *Twice negated.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 6.* *Zweimal negiert.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
@@ -1617,14 +1381,10 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 
 :::en
 *Level 9.* *Your reward: the tactic `ring`.* In a commutative ring it proves every equation that follows from the axioms by computing. From now on it is in your inventory.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Level 9.* *Deine Belohnung: die Taktik `ring`.* In einem kommutativen Ring beweist sie jede Gleichung, die durch Rechnen aus den Axiomen folgt. Ab jetzt ist sie in deinem Inventar.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::en
@@ -1653,14 +1413,10 @@ Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 
 :::en
 *Level 13.* *Boss: a Boolean ring.* Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
-
-Source: a classic of algebra.
 :::
 
 :::de
 *Level 13.* *Boss: ein Boolescher Ring.* Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
-
-Quelle: ein Klassiker der Algebra.
 :::
 
 :::en
@@ -1759,14 +1515,10 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 
 :::en
 *Level 10.* *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
-
-Source: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::de
 *Level 10.* *Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`.
-
-Quelle: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::en

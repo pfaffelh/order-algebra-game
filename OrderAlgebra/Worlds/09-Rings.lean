@@ -38,14 +38,10 @@ sub_eq_add_neg : a - b = a + -b
 ::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a + 0 = a") (lemma := "add_zero") (new := "add_comm, zero_add") (uses := "add_comm, zero_add, pow_zero, Nat.add_right_cancel, Nat.succ_ne_zero, rw")
 :::en
 *Zero on the right.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Null von rechts.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -64,14 +60,10 @@ rw [zero_add]
 ::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, Nat.add_right_cancel, Nat.succ_ne_zero, exact, have, rw")
 :::en
 *Cancelling.* `b` is `-a + a + b`.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Kürzen.* `b` ist `-a + a + b`.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -92,14 +84,10 @@ exact h2
 ::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a * 0 = 0") (lemma := "mul_zero") (new := "mul_add") (uses := "add_left_cancel, mul_add, zero_add, add_zero, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, exact, have, rw")
 :::en
 *Times zero.* `a * 0 + a * 0 = a * 0 + 0`, then cancel.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Mal null.* `a * 0 + a * 0 = a * 0 + 0`, dann kürzen.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -128,14 +116,10 @@ exact add_left_cancel h
 ::::leanonly (proof := "{R : Type} [Ring R] (a : R) : 0 * a = 0") (lemma := "zero_mul") (new := "add_mul") (uses := "add_left_cancel, add_mul, zero_add, add_zero, mul_add, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, exact, have, rw")
 :::en
 *Zero times.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Null mal.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -156,14 +140,10 @@ exact add_left_cancel h
 ::::leanonly (proof := "{R : Type} [Ring R] {a b : R} (h : a + b = 0) : -a = b") (lemma := "neg_eq_of_add_eq_zero_right") (new := "") (uses := "add_zero, add_assoc, neg_add_cancel, zero_add, add_left_cancel, add_comm, add_mul, mul_add, pow_zero, zero_mul, apply, rw")
 :::en
 *The negative is unique.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Das Negative ist eindeutig.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -189,14 +169,10 @@ rw [h, add_comm, neg_add_cancel]
 ::::leanonly (proof := "{R : Type} [Ring R] (a : R) : - -a = a") (lemma := "neg_neg") (new := "") (uses := "neg_eq_of_add_eq_zero_right, neg_add_cancel, add_zero, add_assoc, zero_add, add_mul, zero_mul, mul_add, add_left_cancel, apply, exact, rw")
 :::en
 *Twice negated.*
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Zweimal negiert.*
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -250,7 +226,7 @@ rw [add_comm (a * b), ← add_mul, neg_add_cancel, zero_mul]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, mul_add, rw")
+::::leanonly (label := "add_sub_cancel_ring") (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, mul_add, rw")
 :::en
 *Subtracting.* This holds in every commutative group, written with `+`.
 :::
@@ -271,17 +247,13 @@ rw [sub_eq_add_neg, add_comm, ← add_assoc, neg_add_cancel, zero_add]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a ^ 2 - b ^ 2") (new := "ring") (uses := "neg_mul, neg_neg, sub_eq_add_neg, neg_eq_of_add_eq_zero_right, ring")
+::::leanonly (label := "reward_ring") (proof := "{R : Type} [CommRing R] (a b : R) : (a + b) * (a - b) = a ^ 2 - b ^ 2") (new := "ring") (uses := "neg_mul, neg_neg, sub_eq_add_neg, neg_eq_of_add_eq_zero_right, ring")
 :::en
 *Your reward: the tactic `ring`.* In a commutative ring it proves every equation that follows from the axioms by computing. From now on it is in your inventory.
-
-Source: *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Deine Belohnung: die Taktik `ring`.* In einem kommutativen Ring beweist sie jede Gleichung, die durch Rechnen aus den Axiomen folgt. Ab jetzt ist sie in deinem Inventar.
-
-Quelle: *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -291,7 +263,7 @@ ring
 :::
 ::::
 
-::::leanonly (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', rfl, ring, rw")
+::::leanonly (label := "sum_odd_eq_sq") (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', rfl, ring, rw")
 :::en
 *A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
 :::
@@ -374,17 +346,13 @@ exact h2
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
+::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
 :::en
 *Boss: a Boolean ring.* Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
-
-Source: a classic of algebra.
 :::
 
 :::de
 *Boss: ein Boolescher Ring.* Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
-
-Quelle: ein Klassiker der Algebra.
 :::
 
 :::solution

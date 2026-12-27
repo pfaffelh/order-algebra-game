@@ -31,14 +31,10 @@ inv_mul_cancel : a⁻¹ * a = 1
 ::::leanonly (proof := "{G : Type} [WeakGroup G] (a b : G) : a⁻¹ * (a * b) = b") (lemma := "inv_mul_cancel_left") (new := "mul_assoc, one_mul, inv_mul_cancel") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, inv_mul_cancel, one_mul, compl_antitone, rw")
 :::en
 *Cancel on the left.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 1.
 :::
 
 :::de
 *Links kürzen.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 1.
 :::
 
 :::solution
@@ -58,14 +54,10 @@ rw [one_mul]
 ::::leanonly (proof := "{G : Type} [WeakGroup G] {a b c : G} (h : a * b = a * c) : b = c") (lemma := "mul_left_cancel") (new := "") (context := "Lean/WeakGroup.lean") (uses := "inv_mul_cancel_left, mul_assoc, one_mul, inv_mul_cancel, compl_antitone, exact, have, rw")
 :::en
 *Left cancellation.* `b` is `a⁻¹ * (a * b)`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Linkskürzung.* `b` ist `a⁻¹ * (a * b)`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::solution
@@ -86,14 +78,10 @@ exact h2
 ::::leanonly (proof := "{G : Type} [WeakGroup G] {a b c : G} (h : b = a⁻¹ * c) : a * b = c") (lemma := "mul_eq_of_eq_inv_mul") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_left_cancel, inv_mul_cancel_left, mul_assoc, one_mul, inv_mul_cancel, compl_antitone, apply, exact, rw")
 :::en
 *Solving for `b`.* `apply mul_left_cancel (a := a⁻¹)` cancels `a⁻¹` on both sides.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Nach `b` auflösen.* `apply mul_left_cancel (a := a⁻¹)` kürzt `a⁻¹` auf beiden Seiten.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::solution
@@ -114,14 +102,10 @@ rw [inv_mul_cancel_left, h]
 ::::leanonly (proof := "{G : Type} [WeakGroup G] (a : G) : a * 1 = a") (lemma := "mul_one") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_eq_of_eq_inv_mul, inv_mul_cancel, mul_left_cancel, inv_mul_cancel_left, mul_assoc, one_mul, compl_antitone, apply, rw")
 :::en
 *Neutral on the right.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Rechtsneutral.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -141,14 +125,10 @@ rw [inv_mul_cancel_left, inv_mul_cancel]
 ::::leanonly (proof := "{G : Type} [WeakGroup G] (a : G) : a * a⁻¹ = 1") (lemma := "mul_inv_cancel") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_eq_of_eq_inv_mul, mul_one, mul_left_cancel, inv_mul_cancel_left, mul_assoc, one_mul, inv_mul_cancel, compl_antitone, apply, rw")
 :::en
 *Inverse on the right.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2; *Mathematics in Lean* (Avigad, Massot), Section 2.2.
 :::
 
 :::de
 *Rechtsinvers.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2; *Mathematics in Lean* (Avigad, Massot), Abschnitt 2.2.
 :::
 
 :::solution
@@ -165,17 +145,13 @@ rw [inv_mul_cancel_left, mul_one]
 :::
 ::::
 
-::::leanonly (proof := ": ¬ ∀ a : BadGroup, 1 * a = a") (new := "bad_mul, bad_exists") (context := "Lean/WeakGroup.lean") (uses := "bad_exists, bad_mul, mul_one, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_assoc, apply, have, intro, obtain, rw")
+::::leanonly (label := "bad_group") (proof := ": ¬ ∀ a : BadGroup, 1 * a = a") (new := "bad_mul, bad_exists") (context := "Lean/WeakGroup.lean") (uses := "bad_exists, bad_mul, mul_one, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_assoc, apply, have, intro, obtain, rw")
 :::en
 *A bad group.* What if `1` is only neutral on the right? In `BadGroup` the elements are `true` (that is `1`) and `false`; `a * b` is `a`, and every `a⁻¹` is `1`. Then `a * b * c = a * (b * c)`, `a * 1 = a` and `a⁻¹ * a = 1` hold, but `1` is not neutral on the left. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Eine schlechte Gruppe.* Was, wenn `1` nur von rechts neutral ist? In `BadGroup` sind die Elemente `true` (das ist `1`) und `false`; `a * b` ist `a`, und jedes `a⁻¹` ist `1`. Dann gelten `a * b * c = a * (b * c)`, `a * 1 = a` und `a⁻¹ * a = 1`, aber `1` ist nicht von links neutral. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::solution
@@ -198,17 +174,13 @@ rw [← h2]
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, exact")
+::::leanonly (label := "weak_group_is_group") (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, exact")
 :::en
 *Boss: a group.* A weak group with all axioms of Mathlib's groups: give each field its proof, `exact { mul_assoc := …, one_mul := …, mul_one := …, inv_mul_cancel := … }`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 2.
 :::
 
 :::de
 *Boss: eine Gruppe.* Eine schwache Gruppe mit allen Axiomen von Mathlibs Gruppen: Gib jedem Feld seinen Beweis, `exact { mul_assoc := …, one_mul := …, mul_one := …, inv_mul_cancel := … }`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 2.
 :::
 
 :::solution

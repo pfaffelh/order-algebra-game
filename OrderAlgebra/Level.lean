@@ -174,15 +174,15 @@ def circuit : DirectiveExpanderOf CircuitConfig
 -- A level in Lean only, without a board: for a statement the board cannot show (every
 -- distribution, an implication, an existence, an inequality). `group` is whose inventory it shares.
 -- With `board := "maps"`: a board where the player fills in masses (`Fill` in game.js) before the proof.
-block_extension Block.leanOnly (new proof lemma context world group uses board : String) where
-  data := Json.mkObj [("new", new), ("proof", proof), ("lemma", lemma), ("context", context), ("world", world), ("group", group), ("uses", uses), ("board", board)]
+block_extension Block.leanOnly (new proof lemma context world group uses board label : String) where
+  data := Json.mkObj [("new", new), ("proof", proof), ("lemma", lemma), ("context", context), ("world", world), ("group", group), ("uses", uses), ("board", board), ("label", label)]
   traverse id data _ := do registerLevel id data; pure none
   extraJs := {JS.mk gameJs}
   extraCss := {CSS.mk gameCss}
   toHtml := some fun _ goB id data content => do
     let get (k : String) := (data.getObjValAs? String k).toOption.getD ""
     let cls := if (get "board").isEmpty then "pg-level pg-leanonly" else "pg-level pg-fill"
-    pure <| .element "div" (#[("class", cls), ("data-board", get "board")] ++ proofAttrs id (← Doc.Html.HtmlT.state) data (get "context")) <|
+    pure <| .element "div" (#[("class", cls), ("data-board", get "board"), ("data-label", get "label")] ++ proofAttrs id (← Doc.Html.HtmlT.state) data (get "context")) <|
       .seq #[.element "div" #[("class", "pg-text")] (← content.mapM goB), .element "div" #[("class", "pg-board")] .empty]
   toTeX := none
 
@@ -194,11 +194,13 @@ structure LeanOnlyConfig where
   group : String
   uses : String
   board : String
+  -- (a name of the level that stays when levels come: its lemma name, or this; the sources on the front page use it)
+  label : String
 
 instance : FromArgs LeanOnlyConfig DocElabM where
   fromArgs := LeanOnlyConfig.mk <$> .namedD `new .string "" <*> .named `proof .string false <*>
     .namedD `lemma .string "" <*> .namedD `context .string "Lean/Rules.lean" <*> .namedD `group .string "chance" <*> .namedD `uses .string "" <*>
-    .namedD `board .string ""
+    .namedD `board .string "" <*> .namedD `label .string ""
 
 /-- A level in Lean only: `::::leanonly (proof := "…") (lemma := "…") (new := "…")`. -/
 @[directive]
@@ -208,7 +210,8 @@ def leanonly : DirectiveExpanderOf LeanOnlyConfig
     let context ← readContext cfg.context
     let world ← worldOf
     ``(Verso.Doc.Block.other (Block.leanOnly $(quote cfg.new) $(quote cfg.proof) $(quote cfg.lemma) $(quote context)
-        $(quote world) $(quote cfg.group) $(quote cfg.uses) $(quote cfg.board)) #[$blocks,*])
+        $(quote world) $(quote cfg.group) $(quote cfg.uses) $(quote cfg.board)
+        $(quote (if cfg.label.isEmpty then ((cfg.lemma.splitOn ",").headD "").trimAscii.toString else cfg.label))) #[$blocks,*])
 
 -- A choice: which of the statements does the tactic prove? The player taps those, and the game asks
 -- Lean (the bridge) about each statement, in the rules `context`. `answer`: the numbers (from 1) of the
@@ -353,5 +356,30 @@ def de : DirectiveExpanderOf Unit
   | (), contents => do
     let blocks ← contents.mapM elabBlock
     ``(Verso.Doc.Block.other (Block.lang "de") #[$blocks,*])
+
+-- A block that opens on a tap, on the front page: `:::expand (title := "Sources")`.
+block_extension Block.expand (title : String) where
+  data := Json.str title
+  traverse _ _ _ := pure none
+  extraJs := {JS.mk gameJs}
+  extraCss := {CSS.mk gameCss}
+  toHtml := some fun _ goB _ data content => do
+    let title := data.getStr?.toOption.getD ""
+    pure <| Html.element "details" #[("class", "pg-expand")]
+      (Html.seq (#[Html.element "summary" #[] (Html.text title)] ++ (← content.mapM goB)))
+  toTeX := none
+
+structure ExpandConfig where
+  title : String
+
+instance : FromArgs ExpandConfig DocElabM where
+  fromArgs := ExpandConfig.mk <$> .named `title .string false
+
+/-- A block that opens on a tap. -/
+@[directive]
+def expand : DirectiveExpanderOf ExpandConfig
+  | cfg, contents => do
+    let blocks ← contents.mapM elabBlock
+    ``(Verso.Doc.Block.other (Block.expand $(quote cfg.title)) #[$blocks,*])
 
 end OrderAlgebra

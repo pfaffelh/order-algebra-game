@@ -30,14 +30,10 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : f 1 = 1") (lemma := "map_one") (new := "map_mul") (uses := "mul_left_cancel, map_mul, mul_one, one_mul, mul_inv_rev, inv_inv, inv_one, inv_eq_of_mul_eq_one_right, apply, exact, have, rw")
 :::en
 *`1` goes to `1`.* Cancel `f 1` in `f 1 * f 1 = f 1 * 1`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *`1` geht auf `1`.* Kürze `f 1` in `f 1 * f 1 = f 1 * 1`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::solution
@@ -64,14 +60,10 @@ exact mul_left_cancel h
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a : G) : f a⁻¹ = (f a)⁻¹") (lemma := "map_inv") (new := "symm") (uses := "inv_eq_of_mul_eq_one_right, map_mul, mul_inv_cancel, map_one, mul_left_cancel, mul_inv_rev, inv_inv, inv_one, mul_one, apply, rw, symm")
 :::en
 *Inverses go to inverses.* `symm` turns the goal around.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Inverse gehen auf Inverse.* `symm` dreht das Ziel um.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::solution
@@ -98,17 +90,13 @@ rw [← map_mul, mul_inv_cancel, mul_inv_cancel, map_one]
 :::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a b : G) : f (a * b⁻¹ * 1) = f a * (f b)⁻¹ * 1") (new := "") (uses := "map_mul, map_inv, map_one, mul_one, mul_inv_rev, inv_inv, inv_one, inv_eq_of_mul_eq_one_right, rw")
+::::leanonly (label := "map_everything_at_once") (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a b : G) : f (a * b⁻¹ * 1) = f a * (f b)⁻¹ * 1") (new := "") (uses := "map_mul, map_inv, map_one, mul_one, mul_inv_rev, inv_inv, inv_one, inv_eq_of_mul_eq_one_right, rw")
 :::en
 *Everything at once.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 3.
 :::
 
 :::de
 *Alles auf einmal.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 3.
 :::
 
 :::solution
@@ -149,17 +137,13 @@ rw [pow_succ a n, map_mul, ih, pow_succ]
 :::
 ::::
 
-::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ ψ : G →* H) (h : ∀ g, φ g = ψ g) : φ = ψ") (new := "MonoidHom.ext") (uses := "MonoidHom.ext, map_inv, map_mul, map_one, map_pow, exact, ext")
+::::leanonly (label := "monoidHom_ext_pointwise") (proof := "{G H : Type} [Group G] [Group H] (φ ψ : G →* H) (h : ∀ g, φ g = ψ g) : φ = ψ") (new := "MonoidHom.ext") (uses := "MonoidHom.ext, map_inv, map_mul, map_one, map_pow, exact, ext")
 :::en
 *Equal everywhere, equal.*
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 5, Sheet 3.
 :::
 
 :::de
 *Überall gleich, also gleich.*
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 5, Blatt 3.
 :::
 
 :::solution
@@ -178,14 +162,10 @@ exact h g
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ : G →* H) : φ.comp (MonoidHom.id G) = φ") (lemma := "MonoidHom.comp_id") (new := "MonoidHom.comp_apply, MonoidHom.id_apply") (uses := "MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, map_inv, map_mul, map_one, apply, ext, intro, rfl, rw")
 :::en
 *Composing with the identity.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
-
-Source: *Formalising Mathematics* (Mehta, Buzzard), Section 7, Sheet 2.
 :::
 
 :::de
 *Verkettung mit der Identität.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
-
-Quelle: *Formalising Mathematics* (Mehta, Buzzard), Abschnitt 7, Blatt 2.
 :::
 
 :::solution
@@ -212,14 +192,10 @@ rfl
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : Function.Injective f ↔ ∀ a, f a = 1 → a = 1") (lemma := "injective_iff_map_eq_one") (new := "") (uses := "map_one, map_mul, map_inv, mul_inv_cancel, inv_inv, inv_eq_of_mul_eq_one_right, mul_one, inv_mul_cancel, mul_assoc, one_mul, MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, apply, constructor, exact, have, intro, rfl, rw")
 :::en
 *Boss: injective exactly when the kernel is trivial.* For the way back: `f (a * b⁻¹) = 1`.
-
-Source: Mathlib, `injective_iff_map_eq_one`.
 :::
 
 :::de
 *Boss: injektiv genau dann, wenn der Kern trivial ist.* Für die Rückrichtung: `f (a * b⁻¹) = 1`.
-
-Quelle: Mathlib, `injective_iff_map_eq_one`.
 :::
 
 :::solution

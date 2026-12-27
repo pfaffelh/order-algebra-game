@@ -35,7 +35,9 @@ namespace `WeakGroup`.
 
 ## Sources
 
-A level taken from one of these sources names it in its text:
+The levels taken from these sources are listed on the front page, under *Sources* (an expandable). The list is
+written by `tests/sources.py` from `OrderAlgebra/Sources.txt`, where each source is keyed by the label of its level
+(its lemma name, or its `(label := "…")`; `tests/uses.py` runs it):
 
 - *Formalising Mathematics 2025* by Bhavik Mehta and Kevin Buzzard, Imperial College London,
   https://github.com/b-mehta/formalising-mathematics-notes (folder `FormalisingMathematics2025`,

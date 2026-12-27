@@ -602,7 +602,7 @@ exact h y
 :::
 ::::
 
-::::leanonly (proof := ": Function.Injective (fun n : ℕ ↦ n + 1) ∧ ¬ Function.Surjective (fun n : ℕ ↦ n + 1)") (new := "Nat.add_right_cancel, Nat.succ_ne_zero") (uses := "Nat.add_right_cancel, Nat.succ_ne_zero, Function.RightInverse.surjective, Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, apply, constructor, exact, have, intro, obtain")
+::::leanonly (label := "succ_injective_not_surjective") (proof := ": Function.Injective (fun n : ℕ ↦ n + 1) ∧ ¬ Function.Surjective (fun n : ℕ ↦ n + 1)") (new := "Nat.add_right_cancel, Nat.succ_ne_zero") (uses := "Nat.add_right_cancel, Nat.succ_ne_zero, Function.RightInverse.surjective, Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, apply, constructor, exact, have, intro, obtain")
 :::en
 *The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
 :::
@@ -649,14 +649,10 @@ exact Nat.succ_ne_zero n hn
 ::::leanonly (proof := "{α β : Type} {f : α → β} (U : Set β) (hf : Function.⟦Surjective ‖ Surjective, Injective⟧ f) : f '' (f ⁻¹' U) = U") (lemma := "Set.image_preimage_eq") (new := "") (uses := "Set.image_preimage_eq_inter_range, Set.Subset.antisymm_iff, Set.inter_subset_left, Set.mem_inter_iff, Set.mem_range, Set.subset_inter, Set.Subset.refl, Function.RightInverse.surjective, Function.LeftInverse.injective, Set.image_comp, Set.image_inter_subset, apply, constructor, exact, ext, intro, obtain, rfl, rw")
 :::en
 *Image of the preimage, with a property of `f`.*
-
-Source: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::de
 *Bild des Urbilds, mit einer Eigenschaft von `f`.*
-
-Quelle: Mathlib, `Set.image_preimage_eq`.
 :::
 
 :::solution
@@ -724,14 +720,10 @@ exact hf y
 ::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.⟦Injective ‖ Injective, Surjective⟧ f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.Subset.antisymm_iff, Set.image_preimage_eq_inter_range, Set.image_comp, Set.image_inter_subset, Set.image_preimage_eq, constructor, exact, ext, intro, obtain, rfl, rw, use")
 :::en
 *Boss: preimage of the image, with a property of `f`.*
-
-Source: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::de
 *Boss: Urbild des Bilds, mit einer Eigenschaft von `f`.*
-
-Quelle: Mathlib, `Set.preimage_image_eq`.
 :::
 
 :::solution

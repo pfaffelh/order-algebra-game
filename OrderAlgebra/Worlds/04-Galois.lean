@@ -128,7 +128,7 @@ exact (gc (u a) b).mp (le_trans h2 h)
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [PartialOrder α] [Preorder β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (a : α) : u (l (u (l a))) = u (l a)") (new := "") (uses := "le_antisymm, GaloisConnection.monotone_u, GaloisConnection.l_u_le, GaloisConnection.le_u_l, GaloisConnection.monotone_l, gc_def, OrderHom.monotone, le_bot_iff, le_top, apply, exact")
+::::leanonly (label := "gc_u_l_u_l") (proof := "{α β : Type} [PartialOrder α] [Preorder β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (a : α) : u (l (u (l a))) = u (l a)") (new := "") (uses := "le_antisymm, GaloisConnection.monotone_u, GaloisConnection.l_u_le, GaloisConnection.le_u_l, GaloisConnection.monotone_l, gc_def, OrderHom.monotone, le_bot_iff, le_top, apply, exact")
 :::en
 *Twice is once.*
 :::
@@ -249,7 +249,7 @@ exact hx
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⊆ U") (new := "") (uses := "GaloisConnection.l_u_le, Set.image_preimage, Set.image_preimage_eq_inter_range, Set.inter_subset_left, GaloisConnection.le_u_l, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact, intro, obtain, rfl, rw")
+::::leanonly (label := "gc_image_preimage") (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⊆ U") (new := "") (uses := "GaloisConnection.l_u_le, Set.image_preimage, Set.image_preimage_eq_inter_range, Set.inter_subset_left, GaloisConnection.le_u_l, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact, intro, obtain, rfl, rw")
 :::en
 *The Galois connection at work (1).* What you proved by hand in *Functions* follows from `GaloisConnection.l_u_le`.
 :::
@@ -278,7 +278,7 @@ exact Set.inter_subset_left
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s)") (new := "") (uses := "GaloisConnection.le_u_l, Set.image_preimage, Set.mem_preimage, Set.mem_image, GaloisConnection.l_u_le, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.image_preimage_eq_inter_range, exact, intro, rfl, rw, use")
+::::leanonly (label := "gc_preimage_image") (proof := "{α β : Type} (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s)") (new := "") (uses := "GaloisConnection.le_u_l, Set.image_preimage, Set.mem_preimage, Set.mem_image, GaloisConnection.l_u_le, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.image_preimage_eq_inter_range, exact, intro, rfl, rw, use")
 :::en
 *The Galois connection at work (2).*
 :::
@@ -307,17 +307,13 @@ use x
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Function.injective_def, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro, rw")
+::::leanonly (label := "image_injective_of_injective") (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Function.injective_def, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro, rw")
 :::en
 *An injective image.* From *Functions*: the preimage undoes the image, `Set.preimage_image_eq s hf`, and a left inverse makes a function injective, `Function.LeftInverse.injective`.
-
-Source: Mathlib, `Set.image_injective`.
 :::
 
 :::de
 *Ein injektives Bild.* Aus *Funktionen*: Das Urbild macht das Bild rückgängig, `Set.preimage_image_eq s hf`, und ein Linksinverses macht eine Funktion injektiv, `Function.LeftInverse.injective`.
-
-Quelle: Mathlib, `Set.image_injective`.
 :::
 
 :::solution
@@ -341,7 +337,7 @@ rw [← Set.preimage_image_eq s hf, ← Set.preimage_image_eq t hf, h]
 :::
 ::::
 
-::::leanonly (proof := "(k : ℕ) (hk : 0 < k) : GaloisConnection (fun n : ℕ ↦ n * k) (fun n : ℕ ↦ n / k)") (new := "Nat.le_div_iff_mul_le") (uses := "gc_def, Nat.le_div_iff_mul_le, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, intro, rw")
+::::leanonly (label := "gc_mul_div_nat") (proof := "(k : ℕ) (hk : 0 < k) : GaloisConnection (fun n : ℕ ↦ n * k) (fun n : ℕ ↦ n / k)") (new := "Nat.le_div_iff_mul_le") (uses := "gc_def, Nat.le_div_iff_mul_le, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, intro, rw")
 :::en
 *Multiplying and dividing in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
 :::
@@ -365,7 +361,7 @@ rw [Nat.le_div_iff_mul_le hk]
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t") (new := "") (uses := "GaloisConnection.l_sup, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, gc_def, apply, exact")
+::::leanonly (label := "image_union_without_elements") (proof := "{α β : Type} (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t") (new := "") (uses := "GaloisConnection.l_sup, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, gc_def, apply, exact")
 :::en
 *Boss 2: the image of a union, without elements.* On sets `⊔` is `∪`.
 :::

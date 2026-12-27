@@ -133,3 +133,6 @@ for w, c in changed.items():
     files[w].write_text('\n'.join(texts[w])); print(w, c)
 
 import tips_lexicon; tips_lexicon.main()
+
+# (the sources on the front page, level by level, by the labels of the levels)
+import subprocess, sys; subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("sources.py"))], check=True)

@@ -28,7 +28,7 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 ```
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (a : K) (ha : a ≠ 0) : a * a⁻¹ = 1") (new := "mul_inv_cancel₀") (uses := "mul_inv_cancel₀, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, apply, exact")
+::::leanonly (label := "field_mul_inv") (proof := "{K : Type} [Field K] (a : K) (ha : a ≠ 0) : a * a⁻¹ = 1") (new := "mul_inv_cancel₀") (uses := "mul_inv_cancel₀, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, apply, exact")
 :::en
 *An inverse.*
 :::
@@ -50,7 +50,7 @@ exact ha
 :::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "mul_comm") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
+::::leanonly (label := "field_inv_unique") (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "mul_comm") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
 :::en
 *Unique.* `b` is `1 * b`.
 :::
@@ -99,7 +99,7 @@ rw [div_eq_mul_inv, mul_comm a, mul_comm, ← mul_assoc, mul_inv_cancel₀ hb, o
 :::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (a b : K) (h : a * b = 0) : a = 0 ∨ b = 0") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_zero, mul_one, zero_mul, Or.inl, Or.inr, div_eq_mul_inv, injective_iff_map_eq_one, mul_inv_rev, inv_inv, by_cases, exact, have, left, right, rw")
+::::leanonly (label := "field_no_zero_divisors") (proof := "{K : Type} [Field K] (a b : K) (h : a * b = 0) : a = 0 ∨ b = 0") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_zero, mul_one, zero_mul, Or.inl, Or.inr, div_eq_mul_inv, injective_iff_map_eq_one, mul_inv_rev, inv_inv, by_cases, exact, have, left, right, rw")
 :::en
 *No zero divisors.* Two cases: `by_cases ha : a = 0`.
 :::
@@ -138,7 +138,7 @@ exact Or.inr h2
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, Subgroup.mem_map, Subgroup.mem_comap, Subgroup.comap_mono, exact, rw")
+::::leanonly (label := "quotient_mk_of_mem") (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, Subgroup.mem_map, Subgroup.mem_comap, Subgroup.comap_mono, exact, rw")
 :::en
 *In the ideal, zero in the quotient.* `Ideal.Quotient.eq_zero_iff_mem : Ideal.Quotient.mk I a = 0 ↔ a ∈ I`.
 :::
@@ -160,7 +160,7 @@ exact Ideal.Quotient.eq_zero_iff_mem.mpr hr
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b : R) : Ideal.Quotient.mk I (a * b) = Ideal.Quotient.mk I a * Ideal.Quotient.mk I b") (new := "") (uses := "map_mul, div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, exact, rw")
+::::leanonly (label := "quotient_mk_mul") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b : R) : Ideal.Quotient.mk I (a * b) = Ideal.Quotient.mk I a * Ideal.Quotient.mk I b") (new := "") (uses := "map_mul, div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, exact, rw")
 :::en
 *The quotient map is a homomorphism.*
 :::
@@ -181,7 +181,7 @@ exact map_mul _ a b
 :::
 ::::
 
-::::leanonly (proof := ": (3 : ZMod 7) * 5 = 1") (new := "decide") (uses := "div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, decide, rfl")
+::::leanonly (label := "zmod7_three_times_five") (proof := ": (3 : ZMod 7) * 5 = 1") (new := "decide") (uses := "div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, decide, rfl")
 :::en
 *Computing in `ZMod 7`.* `decide` computes it.
 :::
@@ -265,14 +265,10 @@ exact h1
 ::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Or.inl, Or.inr, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, div_mul_cancel₀, ne_bot_of_le_ne_bot, apply, by_cases, exact, have, left, obtain, right, rw")
 :::en
 *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
-
-Source: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::de
 *Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`.
-
-Quelle: Mathlib, `Ideal.eq_bot_or_top`.
 :::
 
 :::solution

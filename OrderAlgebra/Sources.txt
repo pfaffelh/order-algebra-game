@@ -1,0 +1,62 @@
+# The sources of levels, by the label of the level (its lemma name, or its (label := "…")).
+# tests/sources.py writes the list on the front page from this file (tests/uses.py calls it).
+# FM 5.1 = Formalising Mathematics, Section 5, Sheet 1; MIL 2.2 = Mathematics in Lean; Mathlib `name`;
+# classic = a classic of algebra; several with ", ".
+Set.image_preimage_eq: Mathlib `Set.image_preimage_eq`
+Set.preimage_image_eq: Mathlib `Set.preimage_image_eq`
+le_trans_three_steps: FM 6.1
+eq_of_le_cycle: FM 6.1
+eq_of_forall_ge_iff: Mathlib `eq_of_forall_ge_iff`
+Antitone.comp: Mathlib `Antitone.comp`
+sup_comm: MIL 2.5, FM 6.2
+inf_comm: MIL 2.5
+sup_le_iff: Mathlib `sup_le_iff`
+sup_assoc: MIL 2.5, FM 6.2
+inf_sup_self: MIL 2.5
+sup_inf_self: MIL 2.5
+inf_le_inf_left: FM 6.2
+half_distributivity: FM 6.2
+distributive_both_ways: MIL 2.5, FM 6.3
+bot_le_and_le_top: FM 6.4
+le_bot_iff: FM 6.4
+sSup_le_sSup: FM 6.4
+image_injective_of_injective: Mathlib `Set.image_injective`
+inv_mul_cancel_left: FM 5.1
+mul_left_cancel: FM 5.2
+mul_eq_of_eq_inv_mul: FM 5.2
+mul_one: FM 5.2, MIL 2.2
+mul_inv_cancel: FM 5.2, MIL 2.2
+bad_group: FM 5.2
+weak_group_is_group: FM 5.2
+mul_inv_cancel_left: FM 5.1
+left_inv_eq_right_inv: FM 5.1
+inv_eq_of_mul_eq_one_right: FM 5.1
+inv_one: FM 5.1
+inv_inv: FM 5.1
+mul_inv_rev: FM 5.1, MIL 2.2
+comm_of_sq_eq_one: FM 5.1
+reward_group: FM 5.1
+map_one: FM 7.2
+map_inv: FM 7.2
+map_everything_at_once: FM 5.3
+monoidHom_ext_pointwise: FM 5.3
+MonoidHom.comp_id: FM 7.2
+injective_iff_map_eq_one: Mathlib `injective_iff_map_eq_one`
+mem_bot_and_mem_top: FM 7.1
+mul_inv_mem_closed: FM 7.1
+inv_mem_iff: FM 7.1
+Subgroup.mul_mem_cancel_left: FM 7.1
+ker_mul_mem: FM 7.2
+ker_inv_mem: FM 7.2
+build_the_kernel: FM 7.2
+Subgroup.comap_mono: FM 7.2, MIL 9.1
+union_of_two_subgroups: classic
+add_zero: MIL 2.2
+add_left_cancel: MIL 2.2
+mul_zero: MIL 2.2
+zero_mul: MIL 2.2
+neg_eq_of_add_eq_zero_right: MIL 2.2
+neg_neg: MIL 2.2
+reward_ring: MIL 2.2
+boolean_ring: classic
+Ideal.eq_bot_or_top: Mathlib `Ideal.eq_bot_or_top`
