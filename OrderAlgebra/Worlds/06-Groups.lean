@@ -189,7 +189,23 @@ rw [← mul_assoc, mul_assoc a, mul_inv_cancel, mul_one, mul_inv_cancel]
 :::
 ::::
 
-::::leanonly (label := "comm_of_sq_eq_one") (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_one, mul_assoc, one_mul, mul_inv_cancel_left, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, have, intro, rw")
+::::leanonly (label := "reward_group") (proof := "{G : Type} [Group G] (a b : G) : (b⁻¹ * a⁻¹)⁻¹ * 1⁻¹⁻¹ * b⁻¹ * (a⁻¹ * a⁻¹⁻¹⁻¹) * a = 1") (new := "group") (uses := "mul_inv_rev, inv_inv, inv_eq_of_mul_eq_one_right, mul_inv_cancel_left, group")
+:::en
+*Your reward: the tactic `group`.* It proves every equation that holds in all groups, from your lemmas. From now on it is in your inventory.
+:::
+
+:::de
+*Deine Belohnung: die Taktik `group`.* Sie beweist jede Gleichung, die in allen Gruppen gilt, aus deinen Lemmas. Ab jetzt ist sie in deinem Inventar.
+:::
+
+:::solution
+```
+group
+```
+:::
+::::
+
+::::leanonly (label := "comm_of_sq_eq_one") (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_one, mul_assoc, one_mul, inv_inv, mul_inv_cancel_left, inv_one, bad_mul, have, intro, rw")
 :::en
 *Boss: every element its own inverse.*
 :::
@@ -217,22 +233,6 @@ rw [← hab, mul_inv_rev, ha, hb]
 ```
 intro a b
 rw [← mul_one (a * b), ← hsq (b * a), ← mul_assoc (a * b), mul_assoc a b, ← mul_assoc b b a, hsq b, one_mul, hsq a, one_mul]
-```
-:::
-::::
-
-::::leanonly (label := "reward_group") (proof := "{G : Type} [Group G] (a b : G) : (b⁻¹ * a⁻¹)⁻¹ * 1⁻¹⁻¹ * b⁻¹ * (a⁻¹ * a⁻¹⁻¹⁻¹) * a = 1") (new := "group") (uses := "mul_inv_rev, inv_inv, inv_eq_of_mul_eq_one_right, mul_inv_cancel_left, group")
-:::en
-*Your reward: the tactic `group`.* It proves every equation that holds in all groups, from your lemmas. From now on it is in your inventory.
-:::
-
-:::de
-*Deine Belohnung: die Taktik `group`.* Sie beweist jede Gleichung, die in allen Gruppen gilt, aus deinen Lemmas. Ab jetzt ist sie in deinem Inventar.
-:::
-
-:::solution
-```
-group
 ```
 :::
 ::::

@@ -111,8 +111,8 @@ Some levels are lemmas of Mathlib, under the name given. Level by level:
   - Level 4, *The inverse of `1`*: FM 5.1
   - Level 5, *Twice inverted*: FM 5.1
   - Level 6, *The inverse of a product*: FM 5.1, MIL 2.2
-  - Level 7, *Boss: every element its own inverse*: FM 5.1
-  - Level 8, *Your reward: the tactic `group`*: FM 5.1
+  - Level 7, *Your reward: the tactic `group`*: FM 5.1
+  - Level 8, *Boss: every element its own inverse*: FM 5.1
 - *Homomorphisms*
   - Level 1, *`1` goes to `1`*: FM 7.2
   - Level 2, *Inverses go to inverses*: FM 7.2
@@ -196,8 +196,8 @@ Einige Level sind Lemmas aus Mathlib, unter dem angegebenen Namen. Level für Le
   - Level 4, *Das Inverse von `1`*: FM 5.1
   - Level 5, *Zweimal invertiert*: FM 5.1
   - Level 6, *Das Inverse eines Produkts*: FM 5.1, MIL 2.2
-  - Level 7, *Boss: jedes Element sein eigenes Inverses*: FM 5.1
-  - Level 8, *Deine Belohnung: die Taktik `group`*: FM 5.1
+  - Level 7, *Deine Belohnung: die Taktik `group`*: FM 5.1
+  - Level 8, *Boss: jedes Element sein eigenes Inverses*: FM 5.1
 - *Homomorphismen*
   - Level 1, *`1` geht auf `1`*: FM 7.2
   - Level 2, *Inverse gehen auf Inverse*: FM 7.2

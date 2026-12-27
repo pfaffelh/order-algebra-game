@@ -1068,19 +1068,19 @@ Ab jetzt Mathlibs Gruppen, `[Group G]`. Deine Lemmas aus *Gruppenaxiome* gelten 
 :::
 
 :::en
-*Level 7.* *Boss: every element its own inverse.*
+*Level 7.* *Your reward: the tactic `group`.* It proves every equation that holds in all groups, from your lemmas. From now on it is in your inventory.
 :::
 
 :::de
-*Level 7.* *Boss: jedes Element sein eigenes Inverses.*
+*Level 7.* *Deine Belohnung: die Taktik `group`.* Sie beweist jede Gleichung, die in allen Gruppen gilt, aus deinen Lemmas. Ab jetzt ist sie in deinem Inventar.
 :::
 
 :::en
-*Level 8.* *Your reward: the tactic `group`.* It proves every equation that holds in all groups, from your lemmas. From now on it is in your inventory.
+*Level 8.* *Boss: every element its own inverse.*
 :::
 
 :::de
-*Level 8.* *Deine Belohnung: die Taktik `group`.* Sie beweist jede Gleichung, die in allen Gruppen gilt, aus deinen Lemmas. Ab jetzt ist sie in deinem Inventar.
+*Level 8.* *Boss: jedes Element sein eigenes Inverses.*
 :::
 
 :::en
