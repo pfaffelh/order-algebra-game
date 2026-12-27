@@ -4798,7 +4798,7 @@
       // since the cards at the inventory take the place of the tip of the level)
       // (the user, 2026-12-27, Sets 3 and 4: a text that states a new rule, `Set.mem_inter_iff : …`, goes on the
       // card of that rule, which comes first and then shows only what the rule says in words, not its statement twice)
-      : (() => {
+      : !its.length ? [] : (() => {
         const text = levels[k] instanceof LeanOnly ? levelText(k) : []
         const states = it => text.some(n => [...n.querySelectorAll('code')].some(c => c.textContent.trim().startsWith(it.name + ' :')))
         const host = its.find(states) ?? its[0]
