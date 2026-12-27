@@ -810,11 +810,11 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 :::
 
 :::en
-*Level 12.* *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Level 12.* *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 :::
 
 :::de
-*Level 12.* *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Level 12.* *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 :::
 
 :::en

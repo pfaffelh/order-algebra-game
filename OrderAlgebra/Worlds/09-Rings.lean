@@ -35,7 +35,7 @@ sub_eq_add_neg : a - b = a + -b
 ```
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a + 0 = a") (lemma := "add_zero") (new := "add_comm, zero_add") (uses := "add_comm, zero_add, pow_zero, Nat.add_right_cancel, Nat.succ_ne_zero, rw")
+::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a + 0 = a") (lemma := "add_zero") (new := "add_comm, zero_add") (uses := "add_comm, zero_add, pow_zero, Function.iterate_zero_apply, Nat.add_right_cancel, Nat.succ_ne_zero, rw")
 :::en
 *Zero on the right.*
 :::
@@ -57,7 +57,7 @@ rw [zero_add]
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, Nat.add_right_cancel, Nat.succ_ne_zero, exact, have, rw")
+::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, Function.iterate_zero_apply, Nat.add_right_cancel, exact, have, rw")
 :::en
 *Cancelling.* `b` is `-a + a + b`.
 :::
