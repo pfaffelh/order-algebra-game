@@ -4495,14 +4495,18 @@
         tail.style.top = `${Math.min(Math.max(y + 14, cy - 9), y + h - 32)}px`
         return
       }
-      const below = H - r.bottom - GAP - M, above = r.top - GAP - M
+      // (at a word of the statement: below or above the whole statement, the tail at the word; it hangs at the
+      // statement but covers none of it, the user 2026-12-27)
+      const sb = a.closest('.pg-proof-statement')?.getBoundingClientRect()
+      const vt = sb ? Math.min(sb.top, r.top) : r.top, vb = sb ? Math.max(sb.bottom, r.bottom) : r.bottom
+      const below = H - vb - GAP - M, above = vt - GAP - M
       const down = below >= card.offsetHeight || below >= above
       card.style.maxHeight = `${Math.max(120, down ? below : above)}px`
       const w = card.offsetWidth, h = card.offsetHeight, cx = r.left + r.width / 2
       const l = Math.min(Math.max(M, cx - w / 2), W - M - w)
-      card.style.left = `${l}px`; card.style.top = `${down ? r.bottom + GAP : r.top - GAP - h}px`
+      card.style.left = `${l}px`; card.style.top = `${down ? vb + GAP : vt - GAP - h}px`
       tail.style.left = `${Math.min(Math.max(l + 18, cx), l + w - 18) - 9}px`
-      tail.style.top = `${down ? r.bottom + GAP - 9 : r.top - GAP - 9}px`
+      tail.style.top = `${down ? vb + GAP - 9 : vt - GAP - 9}px`
     }
     // (a bubble beside its thing can be moved, by its title bar: it then stays where it was put, until Next)
     top.addEventListener('pointerdown', ev => {
