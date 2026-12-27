@@ -2824,7 +2824,8 @@
       // (and at A ∧ B, A ∨ B: s = t → s ⊆ t ∧ t ⊆ s gave intro h a ha, the user 2026-12-26, Sets 9)
       if (top(t, '∧') > 0 || top(t, '∨') > 0) break
       // (H ≤ K for subgroups, ideals or sets is ∀ x ∈ H, x ∈ K: intro takes x and hx, not a fact h, a playtest 2026-12-27)
-      if (top(t, '→') < 0 && top(t, '≤') > 0) { const a = pick('x', 'a', 'x1'); names.push(a, pick('h' + a)); break }
+      // (only when ≤ is the whole goal and no number is in it: after (∃ i, …) → 0 ≤ x it gave intro h a ha, the user 2026-12-27)
+      if (!names.length && !/\d/.test(t) && top(t, '→') < 0 && top(t, '≤') > 0) { const a = pick('x', 'a', 'x1'); names.push(a, pick('h' + a)); break }
       const arrow = top(t, '→')
       if (arrow > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); t = t.slice(arrow + 1).trim(); continue }
       if (/^¬/.test(t) || top(t, '≠') > 0) { names.push(pick('h', 'h2', 'h3', 'h4')); break }
