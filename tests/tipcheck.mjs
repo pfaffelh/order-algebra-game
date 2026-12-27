@@ -14,10 +14,13 @@ const gap = (a, c) => Math.max(0, a.left - c.right, c.left - a.right, a.top - c.
 for (const world of process.argv.slice(2)) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, locale: 'en-US' })
   const p = await ctx.newPage()
+  // (a page error stops a level silently: reported too, the playtest of 2026-12-27 found one this check had missed)
+  let at = ''; p.on('pageerror', e => { bad++; console.log(`${world} ${at}: page error: ${e.message}`) })
   await p.goto(BASE + world + '/', { waitUntil: 'networkidle' })
   const n = await p.evaluate(() => document.querySelectorAll('.pg-level').length)
   for (let k = 1; k <= n; k++) {
     if (k < lo || k > hi) continue
+    at = String(k)
     if (k > 1) { await p.goto(BASE + world + '/#level-' + k, { waitUntil: 'networkidle' }); await p.reload({ waitUntil: 'networkidle' }) }
     await p.waitForTimeout(900)
     for (let s = 0; s < 12; s++) {
