@@ -230,7 +230,7 @@ exact Set.notMem_empty x h
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) : lfp f ≤ a") (lemma := "OrderHom.lfp_le") (new := "lfp_def, sInf_le") (uses := "lfp_def, sInf_le, sSup_empty, sSup_le_sSup, inf_le_inf_left, inf_le_left, apply, exact, rw")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) {a : α} (h : f a ≤ a) : lfp f ≤ a") (lemma := "OrderHom.lfp_le") (new := "lfp_def, sInf_le") (uses := "lfp_def, sInf_le, sSup_empty, sSup_le_sSup, inf_le_inf_left, inf_le_left, apply, exact, rw")
 :::en
 *Below every point that `f` moves down.*
 :::

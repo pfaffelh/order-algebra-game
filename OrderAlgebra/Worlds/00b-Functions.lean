@@ -717,7 +717,7 @@ exact hf y
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.⟦Injective ‖ Injective, Surjective⟧ f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.Subset.antisymm_iff, Set.image_preimage_eq_inter_range, Set.image_comp, Set.image_inter_subset, Set.image_preimage_eq, constructor, exact, ext, intro, obtain, rfl, rw, use")
+::::leanonly (proof := "{α β : Type} {f : α → β} (s : Set α) (hf : Function.⟦Injective ‖ Injective, Surjective⟧ f) : f ⁻¹' (f '' s) = s") (lemma := "Set.preimage_image_eq") (new := "") (uses := "Set.mem_preimage, Set.mem_image, Set.Subset.antisymm_iff, Set.image_preimage_eq_inter_range, Set.image_comp, Set.image_inter_subset, Set.image_preimage_eq, constructor, exact, ext, intro, obtain, rfl, rw, use, +Set.subset_preimage_image")
 :::en
 *Boss: preimage of the image, with a property of `f`.*
 :::

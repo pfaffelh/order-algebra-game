@@ -2702,6 +2702,7 @@
     '{x} you have, but this level does not offer it: its inventory shows only what fits here.': '{x} hast du schon, aber dieses Level bietet es nicht an: Sein Inventar zeigt nur, was hier passt.',
     '{x} is not in your inventory.': '{x} ist nicht in deinem Inventar.',
     'This tactic is not in your inventory: {x}': 'Diese Taktik ist nicht in deinem Inventar: {x}',
+    'use needs the thing it uses: use a.': 'use braucht das, was es verwendet: use a.',
     'Statement': 'Aussage', 'a tactic, e.g. intro x hx': 'eine Taktik, z. B. intro x hx', 'a tactic, e.g. rfl': 'eine Taktik, z. B. rfl', 
     
   })
@@ -3305,6 +3306,8 @@
         const tac = TACTIC_HEAD().exec(t)?.[1]
         const item = INVENTORY.find(i => i.name === tac)
         if (!item || !this.available(item)) return tr('This tactic is not in your inventory: {x}', { x: t.split(/\s/)[0] || t })
+        // (use alone was taken, and Lean left a goal with sorry, a playtest 2026-12-27, Functions 12)
+        if (tac === 'use' && /^use\s*$/.test(t)) return tr('use needs the thing it uses: use a.')
         // (the game's simp: `simp`, `simp [rules]`, each also `at h`; in no other form, as with options,
         // which would be Lean's own simp)
         if (tac === 'simp' && !/^simp(\s*\[.*\])?(\s+at\s+[^\[\]()]+)?$/.test(t)) return tr('This tactic is not in your inventory: {x}', { x: t })
@@ -4715,7 +4718,8 @@
       const em = t?.querySelector('p > :is(em, strong):first-child')
       if (!em) return ''
       const c = em.cloneNode(true); c.querySelectorAll('.katex-mathml, annotation').forEach(e => e.remove())
-      return c.textContent.trim().replace(/[.:]$/, '')
+      // (a title that runs on into its sentence, *The same with filters,* …: without its comma in the header, a playtest 2026-12-27)
+      return c.textContent.trim().replace(/[.:,;]$/, '')
     }
     const clone = nodes => nodes.map(n => n.cloneNode(true))
     // (a text that is only the name of the level, `*At most one.*`, is no tip)

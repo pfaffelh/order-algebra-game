@@ -346,7 +346,7 @@ exact h2
 :::
 ::::
 
-::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw")
+::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw, +add_comm")
 :::en
 *Boss: a Boolean ring.* Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
 :::

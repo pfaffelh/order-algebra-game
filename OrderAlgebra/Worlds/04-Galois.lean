@@ -196,7 +196,7 @@ exact GaloisConnection.monotone_l gc le_sup_right
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} (f : α → β) : GaloisConnection (Set.image f) (Set.preimage f)") (lemma := "Set.image_preimage") (new := "") (uses := "gc_def, Set.mem_preimage, Set.mem_image, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, constructor, exact, intro, obtain, rfl, rw, use")
+::::leanonly (proof := "{α β : Type} {f : α → β} : GaloisConnection (Set.image f) (Set.preimage f)") (lemma := "Set.image_preimage") (new := "") (uses := "gc_def, Set.mem_preimage, Set.mem_image, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, GaloisConnection.le_u_l, apply, constructor, exact, intro, obtain, rfl, rw, use")
 :::en
 *Image and preimage.* `f '' s ⊆ t` exactly when `s ⊆ f ⁻¹' t`; on sets `≤` is `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
 :::
