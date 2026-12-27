@@ -546,11 +546,11 @@ Antitone f  : ∀ a b, a ≤ b → f b ≤ f a
 :::
 
 :::en
-*Level 12.* *Boss: the double complement.* Without looking at elements: from the last two levels.
+*Level 12.* *Boss: the double complement.*
 :::
 
 :::de
-*Level 12.* *Boss: das doppelte Komplement.* Ohne Elemente anzuschauen: aus den letzten beiden Leveln.
+*Level 12.* *Boss: das doppelte Komplement.*
 :::
 
 :::en

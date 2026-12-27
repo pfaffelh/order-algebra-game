@@ -309,11 +309,11 @@ exact h
 
 ::::leanonly (label := "monotone_compl_compl") (proof := "{X : Type} : Monotone (fun s : Set X ↦ sᶜᶜ)") (new := "") (uses := "Antitone.comp, compl_antitone, compl_compl, Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, apply, exact, intro, rw")
 :::en
-*Boss: the double complement.* Without looking at elements: from the last two levels.
+*Boss: the double complement.*
 :::
 
 :::de
-*Boss: das doppelte Komplement.* Ohne Elemente anzuschauen: aus den letzten beiden Leveln.
+*Boss: das doppelte Komplement.*
 :::
 
 :::solution
