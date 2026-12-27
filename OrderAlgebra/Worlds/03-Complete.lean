@@ -31,7 +31,7 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 ```
 ::::
 
-::::leanonly (label := "bot_le_and_le_top") (proof := "{α : Type} [CompleteLattice α] (a : α) : ⊥ ≤ a ∧ a ≤ ⊤") (new := "bot_le, le_top") (uses := "bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, constructor, exact")
+::::leanonly (label := "bot_sup_eq_inf_top") (proof := "{α : Type} [CompleteLattice α] (a : α) : ⊥ ⊔ a = a ⊓ ⊤") (new := "bot_le, le_top") (uses := "le_antisymm, sup_le, bot_le, le_inf, le_refl, le_top, le_trans, inf_le_left, le_sup_right, sup_le_iff, inf_le_right, le_sup_left, inf_le_inf_left, sup_inf_self, inf_sup_self, sup_assoc, apply, constructor, exact, rw")
 :::en
 *Bottom and top.*
 :::
@@ -42,19 +42,34 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 
 :::solution
 ```
-constructor
+apply le_antisymm
+apply sup_le
 exact bot_le
+apply le_inf
+exact le_refl a
 exact le_top
+exact le_trans inf_le_left le_sup_right
 ```
 :::
 :::solution
 ```
-exact ⟨bot_le, le_top⟩
+apply le_antisymm
+rw [sup_le_iff]
+constructor
+exact bot_le
+exact le_inf (le_refl a) le_top
+apply le_trans inf_le_left
+exact le_sup_right
+```
+:::
+:::solution
+```
+exact le_antisymm (sup_le bot_le (le_inf (le_refl a) le_top)) (le_trans inf_le_left le_sup_right)
 ```
 :::
 ::::
 
-::::leanonly (label := "le_sSup_of_mem") (proof := "{α : Type} [CompleteLattice α] (s : Set α) (a : α) (ha : a ∈ s) : a ≤ sSup s") (new := "le_sSup") (uses := "le_sSup, sup_inf_self, inf_sup_self, sup_assoc, sup_le_iff, apply, exact")
+::::leanonly (label := "sup_le_sSup_of_mem") (proof := "{α : Type} [CompleteLattice α] (s : Set α) (a b : α) (ha : a ∈ s) (hb : b ∈ s) : a ⊔ b ≤ sSup s") (new := "le_sSup") (uses := "sup_le, le_sSup, sup_le_iff, le_inf, inf_le_inf_left, sup_inf_self, inf_sup_self, sup_assoc, apply, exact, rw")
 :::en
 *Below the supremum.*
 :::
@@ -65,13 +80,20 @@ exact ⟨bot_le, le_top⟩
 
 :::solution
 ```
+apply sup_le
 exact le_sSup ha
+exact le_sSup hb
 ```
 :::
 :::solution
 ```
-apply le_sSup
-exact ha
+rw [sup_le_iff]
+exact ⟨le_sSup ha, le_sSup hb⟩
+```
+:::
+:::solution
+```
+exact sup_le (le_sSup ha) (le_sSup hb)
 ```
 :::
 ::::

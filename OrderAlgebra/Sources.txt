@@ -17,7 +17,7 @@ sup_inf_self: MIL 2.5
 inf_le_inf_left: FM 6.2
 half_distributivity: FM 6.2
 distributive_both_ways: MIL 2.5, FM 6.3
-bot_le_and_le_top: FM 6.4
+bot_sup_eq_inf_top: FM 6.4
 le_bot_iff: FM 6.4
 sSup_le_sSup: FM 6.4
 image_injective_of_injective: Mathlib `Set.image_injective`
