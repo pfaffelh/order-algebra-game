@@ -707,10 +707,17 @@ table.pg-truth { border-collapse: collapse; font-size: 0.95em; }
 
 /* a phone: the proof only as high as it needs (at most 42%), the input right below it, the rest for
    the keys and the inventory */
-@media (max-width: 700px) and (min-height: 501px) {
-  .pg-stage .pg-proof-main { flex: 0 1 auto; max-height: 50%; }
+/* (and a narrow window, up to 900 px, where the keys and the inventory are below the proof too: the proof
+   first, the inventory scrolls in the rest; before, the inventory took its full height and the proof was a slit,
+   the user 2026-12-27) */
+@media (max-width: 900px) and (min-height: 501px) {
+  .pg-stage .pg-proof-main { flex: 0 1 auto; max-height: none; }
   .pg-stage .pg-proof-scroll { flex: 0 1 auto; }
-  .pg-stage .pg-proof-side { flex: 1 1 0; height: auto; min-height: 0; }
+  .pg-stage .pg-proof-side { flex: 1 0 6.5rem; height: auto; min-height: 6.5rem; overflow-y: auto; }
+}
+@media (max-width: 700px) and (min-height: 501px) {
+  .pg-stage .pg-proof-main { max-height: 50%; }
+  .pg-stage .pg-proof-side { min-height: 0; }
   .pg-keys { gap: 4px; margin: 0.1rem 0 0.3rem; }
   .pg-key { min-width: 2.1em; height: 2em; padding: 0 0.45em; font-size: 14px; border-radius: 7px; }
   .pg-stage .pg-proof-side .pg-proof-input textarea { padding: 0.3em 0.5em; }
