@@ -21,7 +21,7 @@ namespace `WeakGroup`.
 |---|---|---|---|
 | S | Sets | 18 | a union of intervals: `⋃ n, [0, n] = [0, ∞)` |
 | F | Functions | 19 | the preimage of the image, with a property of f |
-| 1 | Orders | 12 | the double complement is monotone |
+| 1 | Orders | 13 | a closure operator: a ≤ f b ↔ f a ≤ f b |
 | 2 | Lattices | 13 | distributive one way, so the other way too |
 | 3 | Complete Lattices | 13 | Knaster–Tarski: `f (lfp f) = lfp f` |
 | 4 | Galois Connections | 12 | `l` keeps suprema; the image of a union |
