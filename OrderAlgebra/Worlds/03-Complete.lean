@@ -125,7 +125,7 @@ exact ⟨s, h, hx⟩
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] {a : α} : a ≤ ⊥ ↔ a = ⊥") (lemma := "le_bot_iff") (new := "") (uses := "le_antisymm, bot_le, le_top, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, apply, constructor, exact, intro, rw")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] {a : α} : a ≤ ⊥ ↔ a = ⊥") (lemma := "le_bot_iff") (new := "") (uses := "le_antisymm, bot_le, le_top, Antitone.comp, Monotone.comp, monotone_const, monotone_id, apply, constructor, exact, intro, rw")
 :::en
 *Below the bottom.*
 :::
@@ -325,7 +325,7 @@ rw [h]
 :::
 ::::
 
-::::leanonly (label := "lfp_id") (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, OrderHom.lfp_le_fixed, le_top, OrderHom.le_lfp, lfp_def, Antitone.comp, Nat.mul_le_mul_left, apply, exact, rfl, rw")
+::::leanonly (label := "lfp_id") (proof := "{α : Type} [CompleteLattice α] : lfp (OrderHom.id : α →o α) = ⊥") (new := "") (uses := "le_bot_iff, OrderHom.lfp_le, le_refl, le_antisymm, bot_le, OrderHom.lfp_le_fixed, le_top, OrderHom.le_lfp, lfp_def, Antitone.comp, Monotone.comp, apply, exact, rfl, rw")
 :::en
 *The identity.* Every point is a fixed point of `OrderHom.id`, and `OrderHom.id a` is `a`.
 :::
@@ -358,7 +358,7 @@ rfl
 :::
 ::::
 
-::::leanonly (label := "iterate_le_of_map_le") (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_zero_apply, Function.iterate_succ_apply', OrderHom.monotone") (uses := "Function.iterate_zero_apply, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_refl, le_bot_iff, le_top, Antitone.comp, Nat.mul_le_mul_left, apply, exact, induction', rw")
+::::leanonly (label := "iterate_le_of_map_le") (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_zero_apply, Function.iterate_succ_apply', OrderHom.monotone") (uses := "Function.iterate_zero_apply, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_refl, le_bot_iff, le_top, Antitone.comp, Monotone.comp, apply, exact, induction', rw")
 :::en
 *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
 :::
@@ -394,7 +394,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, Nat.mul_le_mul_left, apply, exact, have, intro")
+::::leanonly (proof := "{α : Type} [CompleteLattice α] (f : α →o α) : f (lfp f) = lfp f") (lemma := "OrderHom.map_lfp") (new := "") (uses := "OrderHom.le_lfp, le_trans, OrderHom.monotone, OrderHom.lfp_le, le_antisymm, le_bot_iff, le_top, Antitone.comp, Monotone.comp, apply, exact, have, intro")
 :::en
 *Boss: Knaster–Tarski.* First `f (lfp f) ≤ lfp f`: `have h : f (lfp f) ≤ lfp f` makes it a goal of its own. Then the other inequality follows from it.
 :::

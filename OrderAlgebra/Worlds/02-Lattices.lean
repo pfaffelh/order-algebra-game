@@ -45,7 +45,7 @@ exact le_sup_left
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] (a b : α) : a ⊔ b = b ⊔ a") (lemma := "sup_comm") (new := "le_sup_right, sup_le") (uses := "le_antisymm, sup_le, le_sup_right, le_sup_left, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, apply, exact")
+::::leanonly (proof := "{α : Type} [Lattice α] (a b : α) : a ⊔ b = b ⊔ a") (lemma := "sup_comm") (new := "le_sup_right, sup_le") (uses := "le_antisymm, sup_le, le_sup_right, le_sup_left, Antitone.comp, Monotone.comp, monotone_const, monotone_id, apply, exact")
 :::en
 *Commutative.* Two inequalities, each with `sup_le`.
 :::
@@ -74,7 +74,7 @@ exact sup_le le_sup_right le_sup_left
 :::
 ::::
 
-::::leanonly (proof := "{α : Type} [Lattice α] (a b : α) : a ⊓ b = b ⊓ a") (lemma := "inf_comm") (new := "inf_le_left, inf_le_right, le_inf") (uses := "le_antisymm, le_inf, inf_le_right, inf_le_left, sup_le, le_sup_right, le_sup_left, Antitone.comp, Nat.mul_le_mul_left, apply, exact")
+::::leanonly (proof := "{α : Type} [Lattice α] (a b : α) : a ⊓ b = b ⊓ a") (lemma := "inf_comm") (new := "inf_le_left, inf_le_right, le_inf") (uses := "le_antisymm, le_inf, inf_le_right, inf_le_left, sup_le, le_sup_right, le_sup_left, Antitone.comp, Monotone.comp, apply, exact")
 :::en
 *And the infimum.* The same, upside down.
 :::

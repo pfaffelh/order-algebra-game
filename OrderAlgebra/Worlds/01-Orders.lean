@@ -252,7 +252,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{X : Type} : Antitone (fun s : Set X ↦ sᶜ)") (lemma := "compl_antitone") (new := "Set.compl_subset_compl") (uses := "Set.compl_subset_compl, Monotone.comp, monotone_const, Nat.mul_le_mul_left, monotone_id, exact, intro, rw")
+::::leanonly (proof := "{X : Type} : Antitone (fun s : Set X ↦ sᶜ)") (lemma := "compl_antitone") (new := "Set.compl_subset_compl") (uses := "Set.compl_subset_compl, Monotone.comp, monotone_const, monotone_id, le_refl, exact, intro, rw")
 :::en
 *Complements.* On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
 :::
@@ -282,7 +282,7 @@ exact hx (h hxs)
 :::
 ::::
 
-::::leanonly (proof := "{α β γ : Type} [PartialOrder α] [PartialOrder β] [PartialOrder γ] {g : β → γ} {f : α → β} (hg : Antitone g) (hf : Antitone f) : Monotone (g ∘ f)") (lemma := "Antitone.comp") (new := "") (uses := "compl_antitone, Monotone.comp, Set.compl_subset_compl, Nat.mul_le_mul_left, apply, exact, intro")
+::::leanonly (proof := "{α β γ : Type} [PartialOrder α] [PartialOrder β] [PartialOrder γ] {g : β → γ} {f : α → β} (hg : Antitone g) (hf : Antitone f) : Monotone (g ∘ f)") (lemma := "Antitone.comp") (new := "") (uses := "compl_antitone, Monotone.comp, Set.compl_subset_compl, monotone_const, apply, exact, intro")
 :::en
 *Twice around.*
 :::
@@ -307,7 +307,7 @@ exact h
 :::
 ::::
 
-::::leanonly (label := "monotone_compl_compl") (proof := "{X : Type} : Monotone (fun s : Set X ↦ sᶜᶜ)") (new := "") (uses := "Antitone.comp, compl_antitone, compl_compl, Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, apply, exact, intro, rw")
+::::leanonly (label := "monotone_compl_compl") (proof := "{X : Type} : Monotone (fun s : Set X ↦ sᶜᶜ)") (new := "") (uses := "Antitone.comp, compl_antitone, compl_compl, Monotone.comp, monotone_const, monotone_id, le_refl, apply, exact, intro, rw")
 :::en
 *The double complement.*
 :::
@@ -337,7 +337,7 @@ exact h
 :::
 ::::
 
-::::leanonly (label := "closure_operator_le_iff") (proof := "{α : Type} [PartialOrder α] {f : α → α} (hf : Monotone f) (h1 : ∀ a, a ≤ f a) (h2 : ∀ a, f (f a) ≤ f a) (a b : α) : a ≤ f b ↔ f a ≤ f b") (new := "") (uses := "le_trans, Antitone.comp, Nat.mul_le_mul_left, Monotone.comp, monotone_const, apply, constructor, exact, have, intro")
+::::leanonly (label := "closure_operator_le_iff") (proof := "{α : Type} [PartialOrder α] {f : α → α} (hf : Monotone f) (h1 : ∀ a, a ≤ f a) (h2 : ∀ a, f (f a) ≤ f a) (a b : α) : a ≤ f b ↔ f a ≤ f b") (new := "") (uses := "le_trans, Antitone.comp, Monotone.comp, monotone_const, monotone_id, apply, constructor, exact, have, intro")
 :::en
 *Boss: a closure operator.*
 :::

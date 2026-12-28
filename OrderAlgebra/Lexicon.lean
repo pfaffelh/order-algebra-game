@@ -1291,11 +1291,11 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::
 
 :::en
-*Level 9.* *The preimage is monotone.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*Level 9.* *The preimage is monotone.* For `f : G →* N` and a subgroup `S` of `N`, `S.comap f` is the preimage of `S`: the subgroup of `G` of all `x` with `f x ∈ S` (comap, the map against the direction of `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
 :::
 
 :::de
-*Level 9.* *Das Urbild ist monoton.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*Level 9.* *Das Urbild ist monoton.* Für `f : G →* N` und eine Untergruppe `S` von `N` ist `S.comap f` das Urbild von `S`: die Untergruppe von `G` aus allen `x` mit `f x ∈ S` (comap, die Abbildung gegen die Richtung von `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
 :::
 
 :::en
@@ -1307,11 +1307,11 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::
 
 :::en
-*Level 11.* *The image of a supremum.* Boss 1 of *Galois Connections* once more.
+*Level 11.* *The image of a supremum.*
 :::
 
 :::de
-*Level 11.* *Das Bild eines Supremums.* Noch einmal Boss 1 aus *Galois-Verbindungen*.
+*Level 11.* *Das Bild eines Supremums.*
 :::
 
 :::en
@@ -1323,11 +1323,11 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::
 
 :::en
-*Level 13.* *Boss: a union of two subgroups.* If `H ∪ K` is closed under multiplication, one contains the other. Two cases: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+*Level 13.* *Boss: a union of two subgroups.*
 :::
 
 :::de
-*Level 13.* *Boss: eine Vereinigung zweier Untergruppen.* Ist `H ∪ K` abgeschlossen unter Multiplikation, dann enthält eine die andere. Zwei Fälle: `by_cases hHK : H ≤ K`. `Or.inl : p → p ∨ q`, `Or.inr : q → p ∨ q`.
+*Level 13.* *Boss: eine Vereinigung zweier Untergruppen.*
 :::
 
 :::en
@@ -1368,11 +1368,11 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 2.* *Cancelling.* `b` is `-a + a + b`.
+*Level 2.* *Cancelling.*
 :::
 
 :::de
-*Level 2.* *Kürzen.* `b` ist `-a + a + b`.
+*Level 2.* *Kürzen.*
 :::
 
 :::en

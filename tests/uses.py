@@ -28,6 +28,7 @@ _seq = {t for t, g in sigs.items() if 'iidSequence' in g}
 NOT_EXTRA = {}
 # Only where the statement speaks of it (the user, 2026-12-28: bad_mul is no use outside the bad group's levels)
 ONLY_WITH = {'bad_mul': 'BadGroup', 'bad_exists': 'BadGroup'}
+# (and a theorem Nat.… only where the statement has ℕ: Nat.add_right_cancel in a ring misleads, as it holds there too, the user 2026-12-29)
 # The natural partners of a theorem: shown with it (when earned)
 PAIRS = [('le_sup_left', 'le_sup_right'), ('inf_le_left', 'inf_le_right'), ('sup_le', 'le_inf'), ('bot_le', 'le_top'),
          ('le_sSup', 'sSup_le'), ('sInf_le', 'le_sInf'), ('mul_mem', 'inv_mem'), ('Or.inl', 'Or.inr'),
@@ -106,7 +107,7 @@ for n, L in enumerate(levels):
         taken = [x[1:] for x in L['old'] if x.startswith('-') and x != '-']
         hand = [x[1:] for x in L['old'] if x.startswith('+')]
         fams = {family(t) for t in shown} - {None}
-        cand = [t for t in earned if t in theorems and t not in shown and t not in taken and t not in hand and t not in NOT_EXTRA.get(w, set()) and ONLY_WITH.get(t, '') in L['proof']]
+        cand = [t for t in earned if t in theorems and t not in shown and t not in taken and t not in hand and t not in NOT_EXTRA.get(w, set()) and ONLY_WITH.get(t, '') in L['proof'] and (not t.startswith('Nat.') or 'ℕ' in L['proof'])]
         before = prev_shown.get(w, set())
         lemmas2 = recent_lemmas.get(w, [])[-2:]
         lemmas2 = [x for l in lemmas2 for x in l]
