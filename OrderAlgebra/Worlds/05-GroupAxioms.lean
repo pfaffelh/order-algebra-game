@@ -194,7 +194,7 @@ rw [← h2]
 :::
 ::::
 
-:::::leanonly (label := "weak_group_is_group") (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, constructor, exact")
+:::::leanonly (label := "weak_group_is_group") (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, inv_mul_cancel_left, constructor, exact")
 ::::hint (anchor := "item:constructor")
 :::en
 `constructor` on a goal `Group G`: one goal per field, `mul_assoc`, `one_mul`, `mul_one`, `inv_mul_cancel`, each to prove on its own.

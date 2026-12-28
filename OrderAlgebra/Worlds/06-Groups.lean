@@ -23,7 +23,7 @@ Ab jetzt Mathlibs Gruppen, `[Group G]`. Deine Lemmas aus *Gruppenaxiome* gelten 
 
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a b : G) : a * (a⁻¹ * b) = b") (lemma := "mul_inv_cancel_left") (new := "") (uses := "mul_assoc, mul_inv_cancel, one_mul, bad_mul, mul_one, mul_eq_of_eq_inv_mul, mul_left_cancel, rw")
+::::leanonly (proof := "{G : Type} [Group G] (a b : G) : a * (a⁻¹ * b) = b") (lemma := "mul_inv_cancel_left") (new := "") (uses := "mul_assoc, mul_inv_cancel, one_mul, mul_one, mul_eq_of_eq_inv_mul, mul_left_cancel, inv_mul_cancel, rw")
 :::en
 *Cancel on the left, the other way.*
 :::
@@ -46,7 +46,7 @@ rw [one_mul]
 :::
 ::::
 
-::::leanonly (label := "left_inv_eq_right_inv") (proof := "{G : Type} [Group G] {a b c : G} (h1 : b * a = 1) (h2 : a * c = 1) : b = c") (new := "") (uses := "mul_one, mul_assoc, one_mul, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, rw")
+::::leanonly (label := "left_inv_eq_right_inv") (proof := "{G : Type} [Group G] {a b c : G} (h1 : b * a = 1) (h2 : a * c = 1) : b = c") (new := "") (uses := "mul_one, mul_assoc, one_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, inv_mul_cancel, rw")
 :::en
 *A left and a right inverse are equal.* `b` is `b * 1`.
 :::
@@ -74,7 +74,7 @@ rw [← one_mul c, ← h1, mul_assoc, h2, mul_one]
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] {a b : G} (h : a * b = 1) : a⁻¹ = b") (lemma := "inv_eq_of_mul_eq_one_right") (new := "") (uses := "mul_one, inv_mul_cancel_left, mul_assoc, inv_mul_cancel, one_mul, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, rw")
+::::leanonly (proof := "{G : Type} [Group G] {a b : G} (h : a * b = 1) : a⁻¹ = b") (lemma := "inv_eq_of_mul_eq_one_right") (new := "") (uses := "mul_one, inv_mul_cancel_left, mul_assoc, inv_mul_cancel, one_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel_left, rw")
 :::en
 *The inverse is unique.*
 :::
@@ -102,7 +102,7 @@ rw [← one_mul b, ← inv_mul_cancel a, mul_assoc, h, mul_one]
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] : (1 : G)⁻¹ = 1") (lemma := "inv_one") (new := "") (uses := "inv_eq_of_mul_eq_one_right, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, rw")
+::::leanonly (proof := "{G : Type} [Group G] : (1 : G)⁻¹ = 1") (lemma := "inv_one") (new := "") (uses := "inv_eq_of_mul_eq_one_right, one_mul, mul_one, inv_mul_cancel, mul_inv_cancel_left, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, rw")
 :::en
 *The inverse of `1`.*
 :::
@@ -130,7 +130,7 @@ rw [← mul_one (1 : G)⁻¹, inv_mul_cancel]
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a : G) : a⁻¹⁻¹ = a") (lemma := "inv_inv") (new := "") (uses := "inv_eq_of_mul_eq_one_right, inv_mul_cancel, mul_one, mul_assoc, one_mul, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, exact, rw")
+::::leanonly (proof := "{G : Type} [Group G] (a : G) : a⁻¹⁻¹ = a") (lemma := "inv_inv") (new := "") (uses := "inv_eq_of_mul_eq_one_right, inv_mul_cancel, mul_one, mul_assoc, one_mul, mul_inv_cancel_left, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, apply, exact, rw")
 :::en
 *Twice inverted.*
 :::
@@ -158,7 +158,7 @@ rw [← mul_one a⁻¹⁻¹, ← inv_mul_cancel a, ← mul_assoc, inv_mul_cancel
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹") (lemma := "mul_inv_rev") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, one_mul, apply, rw")
+::::leanonly (proof := "{G : Type} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹") (lemma := "mul_inv_rev") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one, mul_eq_of_eq_inv_mul, mul_left_cancel, one_mul, inv_mul_cancel, apply, rw")
 :::en
 *The inverse of a product.*
 :::
@@ -205,7 +205,7 @@ group
 :::
 ::::
 
-::::leanonly (label := "comm_of_sq_eq_one") (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_one, mul_assoc, one_mul, inv_inv, mul_inv_cancel_left, inv_one, bad_mul, have, intro, rw")
+::::leanonly (label := "comm_of_sq_eq_one") (proof := "{G : Type} [Group G] (hsq : ∀ g : G, g * g = 1) : ∀ a b : G, a * b = b * a") (new := "") (uses := "inv_eq_of_mul_eq_one_right, mul_inv_rev, mul_one, mul_assoc, one_mul, inv_inv, mul_inv_cancel_left, inv_one, mul_inv_cancel, have, intro, rw")
 :::en
 *Boss: every element its own inverse.*
 :::
