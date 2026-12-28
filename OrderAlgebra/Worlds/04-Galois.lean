@@ -307,7 +307,7 @@ use x
 :::
 ::::
 
-::::leanonly (label := "image_injective_of_injective") (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Function.injective_def, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro, rw")
+::::leanonly (label := "image_injective_of_injective") (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Function.injective_def, le_antisymm, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, constructor, exact, ext, have, intro, obtain, rfl, rw")
 :::en
 *An injective image.*
 :::
@@ -333,6 +333,47 @@ exact Set.preimage_image_eq s hf
 rw [Function.injective_def]
 intro s t h
 rw [← Set.preimage_image_eq s hf, ← Set.preimage_image_eq t hf, h]
+```
+:::
+:::solution
+```
+intro s t h
+ext x
+constructor
+intro hx
+have hy : f x ∈ f '' t
+rw [← h]
+exact ⟨x, hx, rfl⟩
+obtain ⟨y, hy, e⟩ := hy
+rw [← hf e]
+exact hy
+intro hx
+have hy : f x ∈ f '' s
+rw [h]
+exact ⟨x, hx, rfl⟩
+obtain ⟨y, hy, e⟩ := hy
+rw [← hf e]
+exact hy
+```
+:::
+:::solution
+```
+intro s t h
+apply le_antisymm
+intro x hx
+have hy : f x ∈ f '' t
+rw [← h]
+exact ⟨x, hx, rfl⟩
+obtain ⟨y, hy, e⟩ := hy
+rw [← hf e]
+exact hy
+intro x hx
+have hy : f x ∈ f '' s
+rw [h]
+exact ⟨x, hx, rfl⟩
+obtain ⟨y, hy, e⟩ := hy
+rw [← hf e]
+exact hy
 ```
 :::
 ::::
