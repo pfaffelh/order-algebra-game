@@ -3953,6 +3953,14 @@
           }
         }
       }
+      // (a goal ⊢ Set G: a set {a | …}, inside it its bound name, = ∈ and 1, exact {a | f a = 1}; Subgroups 8 offered
+      // nothing after constructor, the user 2026-12-28)
+      const inSet = /\{([\p{L}_][\p{L}\p{N}_'₀-₉]*) \|[^{}]*$/u.exec(this.atCaret()[0])
+      if (/(^|⊢\s*)Set\s/m.test(goal) && !inSet) {
+        const bn = ['a', 'x', 'y', 'z', 'b'].find(n => !names.includes(n))
+        key(`{${bn} | …}`, tr('A set {x | …}'), () => { const [v, tail] = this.atCaret(), r = v.replace(/\s+$/, ''); this.choice = null; this.around(r ? `${r} {${bn} | ` : `{${bn} | `, `}${tail}`) }, ' pg-key-name')
+      }
+      if (inSet) for (const n of [inSet[1], ...(nums.includes('1') ? [] : ['1']), ...['=', '∈'].filter(op => !String(this.goals?.[0] ?? this.statement ?? '').includes(op))]) key(n, n, () => this.putTerm(n), ' pg-key-name')
       // (max of two numbers, for a goal ∃ with two numbers at hand: use max a c, the boss of Building Filters,
       // a playtest 2026-12-27)
       if (/∃/.test(goal) && this.vars().filter(v => /^(ℕ|ℤ|ℝ)$/.test(String(v.type).trim())).length >= 2) key('max', 'max', () => this.putTerm('max'), ' pg-key-name')
@@ -4341,7 +4349,7 @@
     'no goals': 'keine Ziele', '+ {n} more': '+ {n} weitere', 'the statement': 'die Aussage', 'goal 1 of {n}': 'Ziel 1 von {n}',
     '→ {n} goals': '→ {n} Ziele', '✓ goal closed, {n} left': '✓ Ziel geschlossen, noch {n}', 'Remove the proof from this line on': 'Den Beweis ab dieser Zeile entfernen',
     'goal 1 of {n}: the next line works on this one': 'Ziel 1 von {n}: die nächste Zeile arbeitet an diesem',
-    'backwards (in rw)': 'rückwärts (in rw)', 'A placeholder: Lean finds it': 'Ein Platzhalter: Lean findet ihn', 'Close the parentheses': 'Klammer schließen', 'An argument in parentheses': 'Ein Argument in Klammern', 'A tuple ⟨…, …⟩': 'Ein Tupel ⟨…, …⟩', 'The next part of the tuple': 'Der nächste Teil des Tupels', 'Delete the last word': 'Das letzte Wort löschen', 'Clear the input': 'Die Eingabe leeren',
+    'backwards (in rw)': 'rückwärts (in rw)', 'A placeholder: Lean finds it': 'Ein Platzhalter: Lean findet ihn', 'Close the parentheses': 'Klammer schließen', 'An argument in parentheses': 'Ein Argument in Klammern', 'A tuple ⟨…, …⟩': 'Ein Tupel ⟨…, …⟩', 'A set {x | …}': 'Eine Menge {x | …}', 'The next part of the tuple': 'Der nächste Teil des Tupels', 'Delete the last word': 'Das letzte Wort löschen', 'Clear the input': 'Die Eingabe leeren',
     'Keyboard': 'Tastatur', 'No keyboard': 'Keine Tastatur',
     'Zoom in': 'Vergrößern', 'Zoom out': 'Verkleinern', 'Whole board': 'Ganzes Spielfeld',
     'To prove': 'Zu zeigen', 'Fill the gap ▢ in the statement first.': 'Erst die Lücke ▢ in der Aussage füllen.', 'First, fill in the gaps in the statement.': 'Fülle zuerst die Lücken in der Aussage.', 'Fill the gaps anew': 'Lücken neu füllen',
