@@ -258,11 +258,11 @@ exact ker_inv_mem f
 
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {S T : Subgroup N} (h : S ≤ T) : S.comap f ≤ T.comap f") (lemma := "Subgroup.comap_mono") (new := "Subgroup.mem_comap") (uses := "Subgroup.mem_comap, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, exact, intro, rw")
 :::en
-*The preimage is monotone.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*The preimage is monotone.* For `f : G →* N` and a subgroup `S` of `N`, `S.comap f` is the preimage of `S`: the subgroup of `G` of all `x` with `f x ∈ S` (comap, the map against the direction of `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
 :::
 
 :::de
-*Das Urbild ist monoton.* `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*Das Urbild ist monoton.* Für `f : G →* N` und eine Untergruppe `S` von `N` ist `S.comap f` das Urbild von `S`: die Untergruppe von `G` aus allen `x` mit `f x ∈ S` (comap, die Abbildung gegen die Richtung von `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
 :::
 
 :::solution
