@@ -59,11 +59,11 @@ rw [zero_add]
 
 ::::leanonly (proof := "{R : Type} [Ring R] {a b c : R} (h : a + b = a + c) : b = c") (lemma := "add_left_cancel") (new := "add_assoc, neg_add_cancel") (uses := "zero_add, neg_add_cancel, add_assoc, add_zero, add_comm, pow_zero, Function.iterate_zero_apply, Nat.add_right_cancel, exact, have, rw")
 :::en
-*Cancelling.* `b` is `-a + a + b`.
+*Cancelling.*
 :::
 
 :::de
-*Kürzen.* `b` ist `-a + a + b`.
+*Kürzen.*
 :::
 
 :::solution
