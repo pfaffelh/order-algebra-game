@@ -101,16 +101,24 @@ elab "game_hovers" : tactic => do
 
 end OrderAlgebra.Hovers
 
+/-- On a goal `Monoid G`, `Group G` or `Subgroup G`: one goal per field with a proof (the game's `constructor`
+there, the user, 2026-12-28; Lean's own finds no constructor, or one for `toSubmonoid`). Fails on other goals. -/
+syntax "game_fields" : tactic
+
 open Lean Elab Tactic Meta in
-/-- The game's `constructor` (the user, 2026-12-28): on a goal `Monoid G`, `Group G` or `Subgroup G` one goal per
-field with a proof (Lean's own finds no constructor there, or one for `toSubmonoid`); on any other goal Lean's. -/
+elab_rules : tactic
+  | `(tactic| game_fields) => do
+    let t ← whnfR (← instantiateMVars (← getMainTarget))
+    match t.getAppFn.constName? with
+    | some ``Monoid => evalTactic (← `(tactic| refine { mul_assoc := ?mul_assoc, one_mul := ?one_mul, mul_one := ?mul_one }))
+    | some ``Group => evalTactic (← `(tactic| refine { mul_assoc := ?mul_assoc, one_mul := ?one_mul, mul_one := ?mul_one, inv_mul_cancel := ?inv_mul_cancel }))
+    | some ``Subgroup => evalTactic (← `(tactic| refine { carrier := ?carrier, mul_mem' := ?mul_mem', one_mem' := ?one_mem', inv_mem' := ?inv_mem' }))
+    | _ => throwError "game_fields: not a monoid, group or subgroup"
+
+open Lean Elab Tactic in
+/-- `constructor` in the solutions (check-proofs): on those structures as in the game, else Lean's. -/
 @[tactic Lean.Parser.Tactic.constructor] def OrderAlgebra.evalGameConstructor : Tactic := fun stx => do
-  let t ← whnfR (← instantiateMVars (← getMainTarget))
-  match t.getAppFn.constName? with
-  | some ``Monoid => evalTactic (← `(tactic| refine { mul_assoc := ?mul_assoc, one_mul := ?one_mul, mul_one := ?mul_one }))
-  | some ``Group => evalTactic (← `(tactic| refine { mul_assoc := ?mul_assoc, one_mul := ?one_mul, mul_one := ?mul_one, inv_mul_cancel := ?inv_mul_cancel }))
-  | some ``Subgroup => evalTactic (← `(tactic| refine { carrier := ?carrier, mul_mem' := ?mul_mem', one_mem' := ?one_mem', inv_mem' := ?inv_mem' }))
-  | _ => Lean.Elab.Tactic.evalConstructor stx
+  try evalTactic (← `(tactic| game_fields)) catch _ => Lean.Elab.Tactic.evalConstructor stx
 
 
 namespace OrderAlgebra

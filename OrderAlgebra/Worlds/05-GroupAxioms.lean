@@ -194,7 +194,17 @@ rw [← h2]
 :::
 ::::
 
-::::leanonly (label := "weak_group_monoid") (proof := "{G : Type} [WeakGroup G] : Monoid G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, constructor, exact")
+:::::leanonly (label := "weak_group_monoid") (proof := "{G : Type} [WeakGroup G] : Monoid G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, constructor, exact")
+::::hint (anchor := "item:constructor")
+:::en
+`constructor` on a goal `Monoid G`: one goal per field, `mul_assoc`, `one_mul`, `mul_one`, each to prove on its own.
+:::
+
+:::de
+`constructor` bei einem Ziel `Monoid G`: ein Ziel pro Feld, `mul_assoc`, `one_mul`, `mul_one`, jedes einzeln zu beweisen.
+:::
+::::
+
 :::en
 *A monoid.* A monoid is associative with `1` neutral on both sides. A structure such as `Monoid G` is built field by field, each field with its proof: `{ mul_assoc := …, one_mul := …, mul_one := … }`. The order of the fields does not matter; `*` and `1` Lean takes from the weak group itself. Or `constructor`: one goal per field.
 :::
@@ -226,7 +236,7 @@ exact mul_one
 exact { mul_assoc := fun a b c ↦ mul_assoc a b c, one_mul := fun a ↦ one_mul a, mul_one := fun a ↦ mul_one a }
 ```
 :::
-::::
+:::::
 
 ::::leanonly (label := "weak_group_is_group") (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, constructor, exact")
 :::en

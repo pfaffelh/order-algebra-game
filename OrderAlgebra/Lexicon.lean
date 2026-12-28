@@ -1040,6 +1040,14 @@ instance : Inv BadGroup :=
 :::
 
 :::en
+- `constructor` on a goal `Monoid G`: one goal per field, `mul_assoc`, `one_mul`, `mul_one`, each to prove on its own.
+:::
+
+:::de
+- `constructor` bei einem Ziel `Monoid G`: ein Ziel pro Feld, `mul_assoc`, `one_mul`, `mul_one`, jedes einzeln zu beweisen.
+:::
+
+:::en
 *Level 8.* *Boss: a group.* A weak group with all axioms of Mathlib's groups.
 :::
 
