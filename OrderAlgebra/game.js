@@ -4890,7 +4890,8 @@
         const states = it => text.some(n => [...n.querySelectorAll('code')].some(c => c.textContent.trim().startsWith(it.name + ' :')))
         const host = its.find(states) ?? its[0]
         return [host, ...its.filter(it => it !== host)].map(it => ({ head: tr('New in this proof'), anchor: atItem(k, it.name),
-          nodes: it !== host ? [itemCard(it)] : states(it) ? [...text, el('div', '', LANG === 'de' ? it.de ?? '' : it.en ?? '')] : [...text, itemCard(it)] }))
+          // (another rule the text states too: only its words, not its statement again, the user 2026-12-28, Homomorphisms 6)
+          nodes: it !== host ? (states(it) ? [el('div', '', LANG === 'de' ? it.de ?? '' : it.en ?? '')] : [itemCard(it)]) : states(it) ? [...text, el('div', '', LANG === 'de' ? it.de ?? '' : it.en ?? '')] : [...text, itemCard(it)] }))
       })()
     const tipsOff = () => { try { return localStorage.getItem('ag:tips') === 'off' } catch { return false } }
     const once = (key, f) => {
