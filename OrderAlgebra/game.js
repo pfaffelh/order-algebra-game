@@ -2610,7 +2610,7 @@
     { name: 'GaloisConnection.l_sup', kind: 'lemma', sig: "GaloisConnection.l_sup gc : l (a ⊔ b) = l a ⊔ l b", en: "Proved by you in Galois Connections: l keeps suprema.", de: "Von dir bewiesen in „Galois-Verbindungen“: l erhält Suprema." },
     { name: 'Set.mem_image', kind: 'rule', sig: "y ∈ f '' s ↔ ∃ x ∈ s, f x = y", en: "In the image: the image of an element of s.", de: "Im Bild: das Bild eines Elements von s." },
     { name: 'Set.mem_preimage', kind: 'rule', sig: "x ∈ f ⁻¹' t ↔ f x ∈ t", en: "In the preimage: the image is in t.", de: "Im Urbild: Das Bild liegt in t." },
-    { name: 'Set.image_preimage', kind: 'lemma', sig: "GaloisConnection (Set.image f) (Set.preimage f)", en: "Proved by you in Galois Connections: image and preimage.", de: "Von dir bewiesen in „Galois-Verbindungen“: Bild und Urbild." },
+    { name: 'Set.image_preimage', kind: 'lemma', sig: "GaloisConnection (Set.image f) (Set.preimage f)", en: "Proved by you in Galois Connections: image and preimage form a Galois connection (the name as in Mathlib).", de: "Von dir bewiesen in „Galois-Verbindungen“: Bild und Urbild bilden eine Galois-Verbindung (der Name wie in Mathlib)." },
     { name: 'Nat.le_div_iff_mul_le', kind: 'rule', sig: "0 < k → (x ≤ y / k ↔ x * k ≤ y)", en: "Dividing in ℕ, rounded down.", de: "Dividieren in ℕ, abgerundet." },
     { name: 'mul_assoc', kind: 'rule', sig: "mul_assoc a b c : a * b * c = a * (b * c)", en: "Associative (an axiom).", de: "Assoziativ (ein Axiom)." },
     { name: 'one_mul', kind: 'rule', sig: "one_mul a : 1 * a = a", en: "1 is neutral on the left (an axiom).", de: "1 ist linksneutral (ein Axiom)." },

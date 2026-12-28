@@ -894,11 +894,11 @@ gc_def : GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b
 :::
 
 :::en
-*Level 7.* *Image and preimage.* `f '' s ⊆ t` exactly when `s ⊆ f ⁻¹' t`; on sets `≤` is `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
+*Level 7.* *Image and preimage, a Galois connection.* `f '' s ⊆ t` exactly when `s ⊆ f ⁻¹' t`; on sets `≤` is `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
 :::
 
 :::de
-*Level 7.* *Bild und Urbild.* `f '' s ⊆ t` genau dann, wenn `s ⊆ f ⁻¹' t`; auf Mengen ist `≤` dasselbe wie `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
+*Level 7.* *Bild und Urbild, eine Galois-Verbindung.* `f '' s ⊆ t` genau dann, wenn `s ⊆ f ⁻¹' t`; auf Mengen ist `≤` dasselbe wie `⊆`. `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`, `Set.mem_preimage : x ∈ f ⁻¹' t ↔ f x ∈ t`.
 :::
 
 :::en
