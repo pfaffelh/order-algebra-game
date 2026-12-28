@@ -29,11 +29,11 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) : f 1 = 1") (lemma := "map_one") (new := "map_mul") (uses := "mul_left_cancel, map_mul, mul_one, one_mul, mul_inv_rev, inv_inv, inv_one, inv_eq_of_mul_eq_one_right, apply, exact, have, rw")
 :::en
-*`1` goes to `1`.* Cancel `f 1` in `f 1 * f 1 = f 1 * 1`.
+*`1` goes to `1`.*
 :::
 
 :::de
-*`1` geht auf `1`.* Kürze `f 1` in `f 1 * f 1 = f 1 * 1`.
+*`1` geht auf `1`.*
 :::
 
 :::solution

@@ -1149,11 +1149,11 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 ```
 
 :::en
-*Level 1.* *`1` goes to `1`.* Cancel `f 1` in `f 1 * f 1 = f 1 * 1`.
+*Level 1.* *`1` goes to `1`.*
 :::
 
 :::de
-*Level 1.* *`1` geht auf `1`.* Kürze `f 1` in `f 1 * f 1 = f 1 * 1`.
+*Level 1.* *`1` geht auf `1`.*
 :::
 
 :::en
