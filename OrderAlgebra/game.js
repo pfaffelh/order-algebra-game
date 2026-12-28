@@ -3331,7 +3331,9 @@
           // (names in any letters: hε, hφ are names of the goal, not h)
           const ids = arg.replace(/\]_/g, '] ').match(/[\p{L}_][\p{L}\p{N}_.'₀-₉]*/gu) ?? []
           // (the names a `fun` in the argument binds: its own, `fun s => (s.toLeft, s.toRight)`)
-          const bound = new Set([...arg.matchAll(/\bfun\s+([^=:]+?)\s*(?::[^=]*)?=>/g)].flatMap(m => m[1].replace(/[()]/g, ' ').trim().split(/\s+/)))
+          // (and the name of a set {a | f a = 1}, {x : α | …}: Subgroups 8 by constructor, the user 2026-12-28)
+          const bound = new Set([...[...arg.matchAll(/\bfun\s+([^=:]+?)\s*(?::[^=]*)?=>/g)].flatMap(m => m[1].replace(/[()]/g, ' ').trim().split(/\s+/)),
+            ...[...arg.matchAll(/\{\s*([\p{L}_][\p{L}\p{N}_']*)\s*(?::[^|{}]*)?\|/gu)].map(m => m[1])])
           for (const [k, id] of ids.entries()) {
             let it = INVENTORY.find(i => i.name === id || i.aka === id)
             // (`Nat.cast_ne_zero.mpr`, `h.trans`: a theorem of the inventory, with what Lean's dot makes of it)
