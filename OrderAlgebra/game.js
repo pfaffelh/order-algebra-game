@@ -2744,6 +2744,7 @@
     '{x} is not in your inventory.': '{x} ist nicht in deinem Inventar.',
     'A named argument ({x} := …)': 'Ein benanntes Argument ({x} := …)',
     'This tactic is not in your inventory: {x}': 'Diese Taktik ist nicht in deinem Inventar: {x}',
+    'There is a {x} already: a second {x} would hide it (it becomes {x}✝, out of reach). Take another name, as {y}.': 'Es gibt schon ein {x}: Ein zweites {x} verdeckt es (es wird zu {x}✝, unerreichbar). Nimm einen anderen Namen, etwa {y}.',
     'use needs the thing it uses: use a.': 'use braucht das, was es verwendet: use a.',
     'Statement': 'Aussage', 'a tactic, e.g. intro x hx': 'eine Taktik, z. B. intro x hx', 'a tactic, e.g. rfl': 'eine Taktik, z. B. rfl', 
     
@@ -3366,6 +3367,18 @@
         if (!item || !this.available(item)) return tr('This tactic is not in your inventory: {x}', { x: t.split(/\s/)[0] || t })
         // (use alone was taken, and Lean left a goal with sorry, a playtest 2026-12-27, Functions 12)
         if (tac === 'use' && /^use\s*$/.test(t)) return tr('use needs the thing it uses: use a.')
+        // (a new name that a hypothesis has already: the old one becomes h✝, out of reach; by_cases h : H ≤ K with h of
+        // the statement, the user 2026-12-28. Not when the line uses the old one: have h := h x, obtain ⟨x, hx⟩ := hx)
+        {
+          const fresh = tac === 'by_cases' || tac === 'have' ? [/^\S+\s+([\p{L}_][\p{L}\p{N}_'₀-₉]*)\s*:/u.exec(t)?.[1]]
+            : tac === 'intro' ? t.split(/\s+/).slice(1)
+            : tac === 'obtain' ? (/^obtain\s+(.*?):=/.exec(t)?.[1].match(/[\p{L}_][\p{L}\p{N}_'₀-₉]*/gu) ?? []) : []
+          for (const n of fresh.filter(n => n && n !== 'rfl' && n !== '_' && local.has(n))) {
+            if ((t.match(new RegExp(`(?<![\\p{L}\\p{N}_'.])${n}(?![\\p{L}\\p{N}_'])`, 'gu')) ?? []).length > 1) continue
+            let k = 2; while (local.has(`${n}${k}`)) k++
+            return tr('There is a {x} already: a second {x} would hide it (it becomes {x}✝, out of reach). Take another name, as {y}.', { x: n, y: `${n}${k}` })
+          }
+        }
         // (the game's simp: `simp`, `simp [rules]`, each also `at h`; in no other form, as with options,
         // which would be Lean's own simp)
         if (tac === 'simp' && !/^simp(\s*\[.*\])?(\s+at\s+[^\[\]()]+)?$/.test(t)) return tr('This tactic is not in your inventory: {x}', { x: t })

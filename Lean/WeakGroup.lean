@@ -71,8 +71,11 @@ elab "game_hovers" : tactic => do
   let mut st : Array Json × Std.HashMap String Nat := (#[], {})
   for g in ← getGoals do
     let (j, st') ← g.withContext do
+      -- (the names as Lean prints the goal, h✝ for a hidden h, as `ppGoal` does: else the text of the hovers
+      -- was not the goal's and the game showed no hovers, the user 2026-12-28)
+      let lctx : LocalContext := Id.run <| (← getLCtx).sanitizeNames.run' { options := (← getOptions) }
       let mut hyps : Array (Array String × Expr × Option Expr) := #[]
-      for d in ← getLCtx do
+      for d in lctx do
         if d.isImplementationDetail then continue
         let ty ← instantiateMVars d.type
         let v ← d.value?.mapM instantiateMVars
@@ -91,7 +94,7 @@ elab "game_hovers" : tactic => do
         let case := (← g.getTag).eraseMacroScopes
         return Json.mkObj [("case", toJson (if case.isAnonymous then none else some (toString case))),
           ("hyps", Json.arr hs), ("type", target)]
-      run.run st
+      withLCtx lctx (← getLocalInstances) (run.run st)
     goals := goals.push j
     st := st'
   logInfo m!"{(Json.mkObj [("goals", Json.arr goals), ("hovers", Json.arr st.1)]).compress}"

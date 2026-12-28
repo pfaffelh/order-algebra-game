@@ -12,6 +12,9 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 const W = +(process.env.W ?? 1400), H = +(process.env.H ?? 1000)
 const page = await (await browser.newContext({ viewport: { width: W, height: H }, hasTouch: W < 700, isMobile: W < 700 })).newPage()
 page.on('pageerror', e => console.log('PAGEERROR', e.message))
+// (HOVERS=1: at the end Lean's text of the goal and the tagged text of its hovers; where they differ, no hovers, hoverPre)
+let lastCheck = null
+page.on('response', async r => { if (/\/check$/.test(r.url())) { try { const j = await r.json(); if (j.steps) lastCheck = j } catch {} } })
 await page.goto(base)
 await page.evaluate(([b]) => { localStorage.clear(); localStorage.setItem('ag:lang', 'en'); localStorage.setItem('ag:backend', b) }, [process.env.BACKEND ?? 'http://127.0.0.1:8091'])
 await page.goto(`${base}${world}/#level-${level}`)
@@ -41,7 +44,7 @@ const state = async () => page.evaluate(() => {
     error: q('[class*="pg-error"], .pg-proof-error, .pg-coutput').filter(vis).map(e => e.innerText).join(' | ').slice(0, 400),
     lines: q('.pg-step').length,
     note: q('.pg-offpath').find(vis)?.innerText,
-    hovers: q('.pg-hv-goal .pg-hv').length,
+    hovers: (q('.pg-goal').find(vis) ?? q('.pg-goals').find(vis))?.querySelectorAll('.pg-hv').length ?? 0,
   }
 })
 const show = (a, s) => console.log(`\n### ${a}\ninput: ${JSON.stringify(s.input)}\nchoice: ${JSON.stringify(s.choice)}\nkeys: ${s.keys}\n${s.error ? 'ERROR: ' + s.error + '\n' : ''}${s.note ? 'NOTE: ' + s.note + '\n' : ''}hovers in the goals: ${s.hovers}\ngoal:\n${s.goal}`)
@@ -59,3 +62,13 @@ for (const [i, a] of acts.entries()) {
 }
 if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT })
 await browser.close()
+if (process.env.HOVERS && lastCheck) {
+  const st = lastCheck.steps[lastCheck.steps.length - 1], goal = st.hovers?.goals?.[0], segs = []
+  const walk = c => { if (c == null) return; if (c.text !== undefined) segs.push(c.text); else if (c.append) c.append.forEach(walk); else if (c.tag) walk(c.tag[1]) }
+  if (goal) {
+    if (goal.case) segs.push(`case ${goal.case}\n`)
+    for (const h of goal.hyps) { segs.push(`${h.names.join(' ')} : `); walk(h.type); if (h.value) { segs.push(' := '); walk(h.value) } segs.push('\n') }
+    segs.push('⊢ '); walk(goal.type)
+  }
+  console.log('--- Lean text\n' + st.goals[0]?.goal?.text + '\n--- tagged text\n' + segs.join(''))
+}
