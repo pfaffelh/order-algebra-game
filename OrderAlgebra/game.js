@@ -3065,6 +3065,10 @@
       'Die Regel wartet noch auf ein Argument: Ihre Aussage (Aussagen zeigen) sagt, welche vorne stehen, in welcher Reihenfolge.'],
     [/Application type mismatch|Type mismatch/, 'An argument does not fit where it stands: its statement (Show statements) says which arguments come in front, in which order.',
       'Ein Argument passt nicht an seine Stelle: Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen, in welcher Reihenfolge.'],
+    // (have h2 := hf b 1 with hf : Function.Injective f, whose points are ⦃a₁ a₂⦄: Lean's "(kernel) declaration has
+    // metavariables" said nothing, the user 2026-12-28)
+    [/declaration has metavariables/, 'Lean cannot fill in everything in this line. A hypothesis hf : Function.Injective f takes no points, only the proof of f x = f y: hf hxy. After rw [Function.injective_def] at hf the points come first: hf x y hxy.',
+      'Lean kann in dieser Zeile nicht alles ausfüllen. Eine Annahme hf : Function.Injective f nimmt keine Punkte, nur den Beweis von f x = f y: hf hxy. Nach rw [Function.injective_def] at hf kommen die Punkte zuerst: hf x y hxy.'],
     [/unexpected token|unexpected end of input|^expected /, 'Lean cannot read this line: a typo?', 'Lean kann diese Zeile nicht lesen: ein Tippfehler?'],
   ]
   const advice = m => { const a = ADVICE.find(([r]) => r.test(m)); return a ? (LANG === 'de' ? a[2] : a[1]) : '' }
