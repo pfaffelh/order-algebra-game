@@ -1173,11 +1173,11 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 :::
 
 :::en
-*Level 4.* *Powers.* By induction: `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+*Level 4.* *Powers.* `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
 :::
 
 :::de
-*Level 4.* *Potenzen.* Per Induktion: `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+*Level 4.* *Potenzen.* `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
 :::
 
 :::en
