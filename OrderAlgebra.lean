@@ -103,8 +103,7 @@ Some levels are lemmas of Mathlib, under the name given. Level by level:
   - Level 4, *Neutral on the right*: FM 5.2, MIL 2.2
   - Level 5, *Inverse on the right*: FM 5.2, MIL 2.2
   - Level 6, *A bad group*: FM 5.2
-  - Level 7, *A monoid*: FM 5.2
-  - Level 8, *Boss: a group*: FM 5.2
+  - Level 7, *Boss: a group*: FM 5.2
 - *Groups*
   - Level 1, *Cancel on the left, the other way*: FM 5.1
   - Level 2, *A left and a right inverse are equal*: FM 5.1
@@ -189,8 +188,7 @@ Einige Level sind Lemmas aus Mathlib, unter dem angegebenen Namen. Level für Le
   - Level 4, *Rechtsneutral*: FM 5.2, MIL 2.2
   - Level 5, *Rechtsinvers*: FM 5.2, MIL 2.2
   - Level 6, *Eine schlechte Gruppe*: FM 5.2
-  - Level 7, *Ein Monoid*: FM 5.2
-  - Level 8, *Boss: eine Gruppe*: FM 5.2
+  - Level 7, *Boss: eine Gruppe*: FM 5.2
 - *Gruppen*
   - Level 1, *Links kürzen, andersherum*: FM 5.1
   - Level 2, *Ein Links- und ein Rechtsinverses sind gleich*: FM 5.1

@@ -3865,6 +3865,9 @@
       }
       if (t === ' ') return set(r + ' ')
       // (a sign after its term, sᶜ, a⁻¹; and digits after a digit: 2 then 3 is 23, Sunzi's riddle, a playtest 2026-12-27)
+      // (also on the last argument inside rw [mul_assoc a b b]: b⁻¹ there, not ]⁻¹ after it, the user 2026-12-28)
+      const rwArgs = !tail && /^(rw|simp_rw|simp only|simp|norm_num|nth_rewrite \d+) \[[^\]]*\S\]$/.test(r)
+      if (rwArgs && (t === 'ᶜ' || t === '⁻¹' || (/^\d+$/.test(t) && /\d\]$/.test(r)))) return set(r.replace(/\]$/, `${t}]`))
       if (t === 'ᶜ' || t === '⁻¹' || (/^\d+$/.test(t) && /\d$/.test(r))) return set(r + t)
       // (after rw [x] or simp_rw [x], put together by taps: an argument of x, inside the brackets)
       if (!tail && /^(rw|simp_rw|simp only|simp|norm_num|nth_rewrite \d+) \[[^\]]*\S\]$/.test(r)) return set(r.replace(/\]$/, ` ${t}]`))
