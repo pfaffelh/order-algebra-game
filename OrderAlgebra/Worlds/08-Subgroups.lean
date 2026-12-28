@@ -194,7 +194,7 @@ rw [map_mul, ha, hb, mul_one]
 :::
 ::::
 
-::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1") (lemma := "ker_inv_mem") (new := "") (uses := "map_inv, inv_one, injective_iff_map_eq_one, MonoidHom.comp_apply, map_mul, mul_one, exact, have, rw")
+::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1") (lemma := "ker_inv_mem") (new := "") (uses := "map_inv, inv_one, mul_one, map_mul, inv_mul_cancel, map_one, injective_iff_map_eq_one, MonoidHom.comp_apply, one_mul, ker_mul_mem, exact, have, rw")
 :::en
 *The kernel, closed under inverses.*
 :::
@@ -219,6 +219,14 @@ exact inv_one
 have h := map_inv f a
 rw [ha, inv_one] at h
 exact h
+```
+:::
+:::solution
+```
+rw [← mul_one (f a⁻¹)]
+rw [← ha]
+rw [← map_mul]
+rw [inv_mul_cancel, map_one, ha]
 ```
 :::
 ::::
