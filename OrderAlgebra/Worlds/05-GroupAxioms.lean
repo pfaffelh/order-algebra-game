@@ -148,10 +148,24 @@ rw [inv_mul_cancel_left, mul_one]
 ::::leanonly (label := "bad_group") (proof := ": ¬ ∀ a : BadGroup, 1 * a = a") (new := "bad_mul, bad_exists") (context := "Lean/WeakGroup.lean") (uses := "bad_exists, bad_mul, mul_one, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_assoc, apply, have, intro, obtain, rw")
 :::en
 *A bad group.* What if `1` is only neutral on the right? In `BadGroup` the elements are `true` (that is `1`) and `false`; `a * b` is `a`, and every `a⁻¹` is `1`. Then `a * b * c = a * (b * c)`, `a * 1 = a` and `a⁻¹ * a = 1` hold, but `1` is not neutral on the left. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
+
+```
+def BadGroup := Bool
+instance : One BadGroup := ⟨(true : Bool)⟩
+instance : Mul BadGroup := ⟨fun a _ => a⟩
+instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
+```
 :::
 
 :::de
 *Eine schlechte Gruppe.* Was, wenn `1` nur von rechts neutral ist? In `BadGroup` sind die Elemente `true` (das ist `1`) und `false`; `a * b` ist `a`, und jedes `a⁻¹` ist `1`. Dann gelten `a * b * c = a * (b * c)`, `a * 1 = a` und `a⁻¹ * a = 1`, aber `1` ist nicht von links neutral. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
+
+```
+def BadGroup := Bool
+instance : One BadGroup := ⟨(true : Bool)⟩
+instance : Mul BadGroup := ⟨fun a _ => a⟩
+instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
+```
 :::
 
 :::solution
