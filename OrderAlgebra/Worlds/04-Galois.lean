@@ -309,11 +309,11 @@ use x
 
 ::::leanonly (label := "image_injective_of_injective") (proof := "{α β : Type} {f : α → β} (hf : Function.Injective f) : Function.Injective (Set.image f)") (new := "") (uses := "Function.LeftInverse.injective, Set.preimage_image_eq, Function.injective_def, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, apply, exact, intro, rw")
 :::en
-*An injective image.* From *Functions*: the preimage undoes the image, `Set.preimage_image_eq s hf`, and a left inverse makes a function injective, `Function.LeftInverse.injective`.
+*An injective image.*
 :::
 
 :::de
-*Ein injektives Bild.* Aus *Funktionen*: Das Urbild macht das Bild rückgängig, `Set.preimage_image_eq s hf`, und ein Linksinverses macht eine Funktion injektiv, `Function.LeftInverse.injective`.
+*Ein injektives Bild.*
 :::
 
 :::solution
