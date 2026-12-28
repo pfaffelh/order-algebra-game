@@ -2487,6 +2487,16 @@
     concl = concl.slice(last + 1)
     return out.filter(n => !new RegExp(`(^|[^\\p{L}\\p{N}_'.])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}_'])`, 'u').test(concl))
   }
+  // (a rule that takes arguments: an explicit one (a b c : G), or a hypothesis after the binders, inv_mem : x ∈ s → x⁻¹ ∈ s)
+  const takesArgs = name => {
+    const full = LEAN_SIGS[name]
+    if (!full) return false
+    if (explicitArgs(name)?.length) return true
+    const s = full.replace(/^theorem\s+\S+\s*/, '')
+    let d = 0, top = -1
+    for (let q = 0; q < s.length; q++) { const c = s[q]; if ('({[⦃'.includes(c)) d++; else if (')}]⦄'.includes(c)) d--; else if (d === 0 && top < 0 && s.startsWith(' : ', q)) top = q; else if (d === 0 && top >= 0 && c === '→') return true }
+    return false
+  }
   // (the statement of an item without a name and arguments in front: `(h : a ≤ 1) : a ≠ ∞` stays so)
   const topColon = t => { let d = 0; for (let i = 0; i < t.length; i++) { const c = t[i]; if ('({[⦃'.includes(c)) d++; else if (')}]⦄'.includes(c)) d--; else if (d === 0 && t.startsWith(' : ', i)) return i } return -1 }
   const shownSig = it => {
@@ -3800,6 +3810,9 @@
         }
         return set(x => t.replace(/\s*\]$/, `, ${x}]`))
       }
+      // (a rule with arguments of its own, after a rule in the line: an argument of that one, in parentheses with the caret
+      // inside, have h2 := mul_mem (inv_mem ▏); without them it stood there bare, mul_mem inv_mem ha, the user 2026-12-28)
+      if (!hv && names.length === 1 && takesArgs(n) && /^(apply|exact|have\b.*:=|exists)\s+\S/.test(seg) && !/:=$/.test(t)) return arg(t, '')
       if (/:=$/.test(t) || /^exists$/.test(seg) || /^(apply|exact|have|exists)\b/.test(seg)) return set(x => t + ' ' + x)
       // (simp [rule]: here, since a tapped simp runs right away)
       const ways = [['rw', x => `rw [${x}]`], ['simp_rw', x => `simp_rw [${x}]`], ['simp', x => `simp [${x}]`], ['apply', x => `apply ${x}`], ['exact', x => `exact ${x}`]]

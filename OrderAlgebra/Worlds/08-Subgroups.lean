@@ -108,7 +108,7 @@ exact inv_mem h
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) : a * b ∈ H ↔ b ∈ H") (lemma := "Subgroup.mul_mem_cancel_left") (new := "") (uses := "mul_mem, inv_mem, inv_mul_cancel_left, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, inv_inv, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H : Subgroup G) {a b : G} (ha : a ∈ H) : a * b ∈ H ↔ b ∈ H") (lemma := "Subgroup.mul_mem_cancel_left") (new := "") (uses := "mul_mem, inv_mem, inv_mul_cancel_left, mul_assoc, inv_mul_cancel, one_mul, Subgroup.mem_bot, Subgroup.mem_top, injective_iff_map_eq_one, inv_inv, constructor, exact, have, intro, rw")
 :::en
 *Cancelling in a subgroup.*
 :::
@@ -134,6 +134,17 @@ constructor
 intro h
 rw [← inv_mul_cancel_left a b]
 exact mul_mem (inv_mem ha) h
+intro h
+exact mul_mem ha h
+```
+:::
+:::solution
+```
+constructor
+intro h
+have h2 := mul_mem (inv_mem ha) h
+rw [← mul_assoc, inv_mul_cancel, one_mul] at h2
+exact h2
 intro h
 exact mul_mem ha h
 ```
