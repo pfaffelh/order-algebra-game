@@ -101,6 +101,17 @@ elab "game_hovers" : tactic => do
 
 end OrderAlgebra.Hovers
 
+open Lean Elab Tactic Meta in
+/-- The game's `constructor` (the user, 2026-12-28): on a goal `Monoid G`, `Group G` or `Subgroup G` one goal per
+field with a proof (Lean's own finds no constructor there, or one for `toSubmonoid`); on any other goal Lean's. -/
+@[tactic Lean.Parser.Tactic.constructor] def OrderAlgebra.evalGameConstructor : Tactic := fun stx => do
+  let t ← whnfR (← instantiateMVars (← getMainTarget))
+  match t.getAppFn.constName? with
+  | some ``Monoid => evalTactic (← `(tactic| refine { mul_assoc := ?mul_assoc, one_mul := ?one_mul, mul_one := ?mul_one }))
+  | some ``Group => evalTactic (← `(tactic| refine { mul_assoc := ?mul_assoc, one_mul := ?one_mul, mul_one := ?mul_one, inv_mul_cancel := ?inv_mul_cancel }))
+  | some ``Subgroup => evalTactic (← `(tactic| refine { carrier := ?carrier, mul_mem' := ?mul_mem', one_mem' := ?one_mem', inv_mem' := ?inv_mem' }))
+  | _ => Lean.Elab.Tactic.evalConstructor stx
+
 
 namespace OrderAlgebra
 

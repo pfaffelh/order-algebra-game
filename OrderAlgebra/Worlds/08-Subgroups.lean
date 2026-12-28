@@ -212,7 +212,7 @@ exact h
 :::
 ::::
 
-::::leanonly (label := "build_the_kernel") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : Subgroup G") (new := "") (uses := "ker_mul_mem, map_one, ker_inv_mem, MonoidHom.comp_apply, map_inv, map_mul, Subgroup.ext, exact")
+::::leanonly (label := "build_the_kernel") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : Subgroup G") (new := "") (uses := "ker_mul_mem, map_one, ker_inv_mem, MonoidHom.comp_apply, map_inv, map_mul, Subgroup.ext, constructor, exact")
 :::en
 *Build the kernel.* A subgroup is its set (`carrier`) with three proofs. `{a | f a = 1}` is the set of the `a` with `f a = 1`: `exact { carrier := {a | f a = 1}, mul_mem' := …, one_mem' := …, inv_mem' := … }`. Mathlib calls it `f.ker`.
 :::
@@ -224,6 +224,15 @@ exact h
 :::solution
 ```
 exact { carrier := {a | f a = 1}, mul_mem' := ker_mul_mem f, one_mem' := map_one f, inv_mem' := ker_inv_mem f }
+```
+:::
+:::solution
+```
+constructor
+exact {a | f a = 1}
+exact ker_mul_mem f
+exact map_one f
+exact ker_inv_mem f
 ```
 :::
 ::::

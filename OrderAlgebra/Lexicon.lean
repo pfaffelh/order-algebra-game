@@ -1032,11 +1032,11 @@ instance : Inv BadGroup :=
 :::
 
 :::en
-*Level 7.* *A monoid.* A monoid is associative with `1` neutral on both sides. A structure such as `Monoid G` is built field by field, each field with its proof: `{ mul_assoc := …, one_mul := …, mul_one := … }`. The order of the fields does not matter; `*` and `1` Lean takes from the weak group itself.
+*Level 7.* *A monoid.* A monoid is associative with `1` neutral on both sides. A structure such as `Monoid G` is built field by field, each field with its proof: `{ mul_assoc := …, one_mul := …, mul_one := … }`. The order of the fields does not matter; `*` and `1` Lean takes from the weak group itself. Or `constructor`: one goal per field.
 :::
 
 :::de
-*Level 7.* *Ein Monoid.* Ein Monoid ist assoziativ, und `1` ist von beiden Seiten neutral. Eine Struktur wie `Monoid G` baut man Feld für Feld, jedes Feld mit seinem Beweis: `{ mul_assoc := …, one_mul := …, mul_one := … }`. Die Reihenfolge der Felder ist egal; `*` und `1` nimmt Lean von der schwachen Gruppe selbst.
+*Level 7.* *Ein Monoid.* Ein Monoid ist assoziativ, und `1` ist von beiden Seiten neutral. Eine Struktur wie `Monoid G` baut man Feld für Feld, jedes Feld mit seinem Beweis: `{ mul_assoc := …, one_mul := …, mul_one := … }`. Die Reihenfolge der Felder ist egal; `*` und `1` nimmt Lean von der schwachen Gruppe selbst. Oder `constructor`: ein Ziel pro Feld.
 :::
 
 :::en

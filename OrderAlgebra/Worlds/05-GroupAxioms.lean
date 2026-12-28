@@ -194,13 +194,13 @@ rw [← h2]
 :::
 ::::
 
-::::leanonly (label := "weak_group_monoid") (proof := "{G : Type} [WeakGroup G] : Monoid G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, exact")
+::::leanonly (label := "weak_group_monoid") (proof := "{G : Type} [WeakGroup G] : Monoid G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, bad_mul, mul_eq_of_eq_inv_mul, mul_left_cancel, mul_inv_cancel, constructor, exact")
 :::en
-*A monoid.* A monoid is associative with `1` neutral on both sides. A structure such as `Monoid G` is built field by field, each field with its proof: `{ mul_assoc := …, one_mul := …, mul_one := … }`. The order of the fields does not matter; `*` and `1` Lean takes from the weak group itself.
+*A monoid.* A monoid is associative with `1` neutral on both sides. A structure such as `Monoid G` is built field by field, each field with its proof: `{ mul_assoc := …, one_mul := …, mul_one := … }`. The order of the fields does not matter; `*` and `1` Lean takes from the weak group itself. Or `constructor`: one goal per field.
 :::
 
 :::de
-*Ein Monoid.* Ein Monoid ist assoziativ, und `1` ist von beiden Seiten neutral. Eine Struktur wie `Monoid G` baut man Feld für Feld, jedes Feld mit seinem Beweis: `{ mul_assoc := …, one_mul := …, mul_one := … }`. Die Reihenfolge der Felder ist egal; `*` und `1` nimmt Lean von der schwachen Gruppe selbst.
+*Ein Monoid.* Ein Monoid ist assoziativ, und `1` ist von beiden Seiten neutral. Eine Struktur wie `Monoid G` baut man Feld für Feld, jedes Feld mit seinem Beweis: `{ mul_assoc := …, one_mul := …, mul_one := … }`. Die Reihenfolge der Felder ist egal; `*` und `1` nimmt Lean von der schwachen Gruppe selbst. Oder `constructor`: ein Ziel pro Feld.
 :::
 
 :::solution
@@ -215,12 +215,20 @@ exact { one_mul := one_mul, mul_one := mul_one, mul_assoc := mul_assoc }
 :::
 :::solution
 ```
+constructor
+exact mul_assoc
+exact one_mul
+exact mul_one
+```
+:::
+:::solution
+```
 exact { mul_assoc := fun a b c ↦ mul_assoc a b c, one_mul := fun a ↦ one_mul a, mul_one := fun a ↦ mul_one a }
 ```
 :::
 ::::
 
-::::leanonly (label := "weak_group_is_group") (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, exact")
+::::leanonly (label := "weak_group_is_group") (proof := "{G : Type} [WeakGroup G] : Group G") (new := "") (context := "Lean/WeakGroup.lean") (uses := "mul_assoc, one_mul, mul_one, inv_mul_cancel, bad_mul, mul_inv_cancel, mul_eq_of_eq_inv_mul, mul_left_cancel, constructor, exact")
 :::en
 *Boss: a group.* A weak group with all axioms of Mathlib's groups.
 :::
@@ -237,6 +245,15 @@ exact { mul_assoc := mul_assoc, one_mul := one_mul, mul_one := mul_one, inv_mul_
 :::solution
 ```
 exact { inv_mul_cancel := inv_mul_cancel, mul_one := mul_one, one_mul := one_mul, mul_assoc := mul_assoc }
+```
+:::
+:::solution
+```
+constructor
+exact mul_assoc
+exact one_mul
+exact mul_one
+exact inv_mul_cancel
 ```
 :::
 :::solution
