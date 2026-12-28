@@ -2465,6 +2465,28 @@
     }
     return out
   }
+  // (the implicit arguments that apply cannot find from the goal: in {…}, not a type, and not in the conclusion after
+  // the last →; mul_left_cancel {a b c : G} : a * b = a * c → b = c has a. For a key `a :=`, the user 2026-12-28)
+  const namedArgs = name => {
+    const full = LEAN_SIGS[name]
+    if (!full) return []
+    const s = full.replace(/^theorem\s+\S+\s*/, ''), out = []
+    let i = 0
+    while (i < s.length) {
+      if (s[i] === ' ') { i++; continue }
+      const close = { '(': ')', '{': '}', '[': ']', '⦃': '⦄' }[s[i]]
+      if (!close) break
+      let d = 0, j = i
+      for (; j < s.length; j++) { if ('({[⦃'.includes(s[j])) d++; if (')}]⦄'.includes(s[j])) d--; if (d === 0) break }
+      const b = s.slice(i + 1, j), open = s[i]; i = j + 1
+      const k = b.indexOf(' : ')
+      if ((open === '{' || open === '⦃') && k > 0 && !/^(Type|Sort)\b/.test(b.slice(k + 3).trim())) out.push(...b.slice(0, k).split(' '))
+    }
+    let concl = s.slice(i).replace(/^:\s*/, ''), d = 0, last = -1
+    for (let q = 0; q < concl.length; q++) { const c = concl[q]; if ('({[⦃'.includes(c)) d++; else if (')}]⦄'.includes(c)) d--; else if (d === 0 && c === '→') last = q }
+    concl = concl.slice(last + 1)
+    return out.filter(n => !new RegExp(`(^|[^\\p{L}\\p{N}_'.])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}_'])`, 'u').test(concl))
+  }
   // (the statement of an item without a name and arguments in front: `(h : a ≤ 1) : a ≠ ∞` stays so)
   const topColon = t => { let d = 0; for (let i = 0; i < t.length; i++) { const c = t[i]; if ('({[⦃'.includes(c)) d++; else if (')}]⦄'.includes(c)) d--; else if (d === 0 && t.startsWith(' : ', i)) return i } return -1 }
   const shownSig = it => {
@@ -2710,6 +2732,7 @@
     '{x} is taken away in this level: it would give the answer away.': '{x} ist in diesem Level weggenommen: Es würde die Antwort verraten.',
     '{x} you have, but this level does not offer it: its inventory shows only what fits here.': '{x} hast du schon, aber dieses Level bietet es nicht an: Sein Inventar zeigt nur, was hier passt.',
     '{x} is not in your inventory.': '{x} ist nicht in deinem Inventar.',
+    'A named argument ({x} := …)': 'Ein benanntes Argument ({x} := …)',
     'This tactic is not in your inventory: {x}': 'Diese Taktik ist nicht in deinem Inventar: {x}',
     'use needs the thing it uses: use a.': 'use braucht das, was es verwendet: use a.',
     'Statement': 'Aussage', 'a tactic, e.g. intro x hx': 'eine Taktik, z. B. intro x hx', 'a tactic, e.g. rfl': 'eine Taktik, z. B. rfl', 
@@ -3938,6 +3961,13 @@
       if (/^\)/.test(this.atCaret()[1])) key(')', tr('Close the parentheses'), () => { const [v, tail] = this.atCaret(); this.choice = null; this.around(v.replace(/\s+$/, '') + ')', tail.slice(1)) }, ' pg-key-name')
       key('←', tr('backwards (in rw)'), () => this.putTerm('←'), ' pg-key-name pg-key-back')
       key('(…)', tr('An argument in parentheses'), () => this.openArg(), ' pg-key-name')
+      // (after apply mul_left_cancel: a key `a :=` for each argument Lean cannot find, (a := ▏) with what is tapped
+      // next inside, the user 2026-12-28)
+      {
+        const [v, tail] = this.atCaret(), m = /^(apply|exact)\s+([\p{L}_][\p{L}\p{N}_.'₀-₉]*)((?:\s+\([\p{L}_][\p{L}\p{N}_']* := [^()]*\))*)\s*$/u.exec(v)
+        if (m && !tail) for (const n of namedArgs(m[2]).filter(n => !m[3].includes(`(${n} :=`)))
+          key(`${n} :=`, tr('A named argument ({x} := …)', { x: n }), () => { this.choice = null; this.around(`${v.replace(/\s+$/, '')} (${n} := `, ')') }, ' pg-key-name')
+      }
       // (a tuple, exact ⟨x, hx, rfl⟩ for a goal ∃ x, x ∈ s ∧ f x = y, where the goal has ∃, ∧ or an image f '' s:
       // without them, Galois Connections 7 needed the keyboard, the user 2026-12-26)
       // (and for a goal that is a structure, ⊢ Filter α: its parts in a tuple, Building Filters 4, a playtest 2026-12-27)
