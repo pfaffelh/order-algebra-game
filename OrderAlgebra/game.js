@@ -3077,11 +3077,19 @@
       'Ein Argument passt nicht an seine Stelle: Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen, in welcher Reihenfolge.'],
     // (have h2 := hf b 1 with hf : Function.Injective f, whose points are ⦃a₁ a₂⦄: Lean's "(kernel) declaration has
     // metavariables" said nothing, the user 2026-12-28)
+    // (the sentence by the hypotheses the line uses: about Injective only where one is Injective; have h2 := h x with
+    // h : map f a ≤ b got the Injective sentence, the user 2026-12-28)
     [/declaration has metavariables/, 'Lean cannot fill in everything in this line. A hypothesis hf : Function.Injective f takes no points, only the proof of f x = f y: hf hxy. After rw [Function.injective_def] at hf the points come first: hf x y hxy.',
-      'Lean kann in dieser Zeile nicht alles ausfüllen. Eine Annahme hf : Function.Injective f nimmt keine Punkte, nur den Beweis von f x = f y: hf hxy. Nach rw [Function.injective_def] at hf kommen die Punkte zuerst: hf x y hxy.'],
+      'Lean kann in dieser Zeile nicht alles ausfüllen. Eine Annahme hf : Function.Injective f nimmt keine Punkte, nur den Beweis von f x = f y: hf hxy. Nach rw [Function.injective_def] at hf kommen die Punkte zuerst: hf x y hxy.',
+      c => c.types.some(t => /\bInjective\b/.test(t))],
+    [/declaration has metavariables/, 'Lean cannot fill in everything in this line. A hypothesis h : S ≤ T takes no point, only the proof of x ∈ S: h hx is x ∈ T.',
+      'Lean kann in dieser Zeile nicht alles ausfüllen. Eine Annahme h : S ≤ T nimmt keinen Punkt, nur den Beweis von x ∈ S: h hx ist x ∈ T.',
+      c => c.types.some(t => /\s[≤⊆]\s/.test(t))],
+    [/declaration has metavariables/, 'Lean cannot fill in everything in this line: an argument is missing, or one stands where Lean finds it itself. The statement of the rule (Show statements) says which arguments come in front.',
+      'Lean kann in dieser Zeile nicht alles ausfüllen: Ein Argument fehlt, oder eines steht dort, wo Lean es selbst findet. Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen.'],
     [/unexpected token|unexpected end of input|^expected /, 'Lean cannot read this line: a typo?', 'Lean kann diese Zeile nicht lesen: ein Tippfehler?'],
   ]
-  const advice = m => { const a = ADVICE.find(([r]) => r.test(m)); return a ? (LANG === 'de' ? a[2] : a[1]) : '' }
+  const advice = (m, c) => { const a = ADVICE.find(([r, , , w]) => r.test(m) && (!w || (c && w(c)))); return a ? (LANG === 'de' ? a[2] : a[1]) : '' }
   Object.assign(DE, { 'What Lean says': 'Was Lean sagt', 'Rows and masses': 'Zeilen und Massen' })
 
   // On a phone the proof is played without the keyboard (it would cover the screen): the input line is
@@ -3307,7 +3315,9 @@
       }
       if (r.error) { this.error = r.error.message; return false }
       // (the goals of the last step with what hovering over their parts shows; see hoverPre)
-      this.hoverInfo = r.steps[r.steps.length - 1].hovers ?? null
+      // (only when the line is taken: after a failed one the goals shown are those before it, and the hovers of the
+      // failed step fit them not, so no hover worked any more, the user 2026-12-28)
+      const hov = r.steps[r.steps.length - 1].hovers ?? null
       const bad = r.steps.flatMap(s => s.diags.filter(d => d.severity === 1).map(d => d.message.text))
       if (bad.length) {
         this.error = /And\.intro|Iff\.intro/.test(bad[0]) ? tr('constructor splits a goal A ∧ B or A ↔ B, and only such a goal.') : bad[0]
@@ -3315,11 +3325,13 @@
         if (quiet) {
           const i = r.steps.findIndex(st => st.diags.some(d => d.severity === 1)), k = Math.max(1, i < 0 ? r.steps.length : i)
           this.lines = lines.slice(0, k - 1); this.goals = r.steps[k - 1].goals.map(g => cleanGoal(g.goal.text))
+          this.hoverInfo = r.steps[k - 1].hovers ?? null
           this.states = r.steps.slice(0, k).map(st => st.goals.map(g => cleanGoal(g.goal.text)))
         }
         return false
       }
       this.lines = lines; this.error = ''
+      this.hoverInfo = hov
       this.goals = r.steps[r.steps.length - 1].goals.map(g => cleanGoal(g.goal.text))
       // (the goals after each line, for the steps of the proof: states[0] before the first line)
       this.states = r.steps.map(st => st.goals.map(g => cleanGoal(g.goal.text)))
@@ -4147,7 +4159,9 @@
       err.hidden = !this.error
       if (this.error && this.failed) err.append(el('code', 'pg-proof-failed', this.failed))
       if (this.error) {
-        const msg = leanText(this.error), say = advice(msg)
+        // (the types of the hypotheses the failed line names, for the sentence)
+        const used = new Set((this.failed ?? '').match(/[\p{L}_][\p{L}\p{N}_'₀-₉]*/gu) ?? [])
+        const msg = leanText(this.error), say = advice(msg, { types: this.vars().filter(v => used.has(v.name)).map(v => String(v.type)) })
         if (say) {
           const d = el('details'), sm = el('summary', '', tr('What Lean says'))
           d.append(sm, el('pre', '', msg))
