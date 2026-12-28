@@ -3475,6 +3475,10 @@
         await this.begin()
         if (!this.session) { this.failed = line; this.error ||= tr('Lean cannot be reached: {e}', { e: '' }); this.render(); return }
       }
+      // (by_cases with a name that is taken: a new one, by_cases h2 : …, so the old h stays in reach; the line is shown so,
+      // the user 2026-12-28)
+      { const m = /^(\s*(?:·\s*)?by_cases\s+)([\p{L}_][\p{L}\p{N}_'₀-₉]*)(\s*:)/u.exec(line)
+        if (m && this.vars().some(v => v.name === m[2])) line = m[1] + this.fresh(m[2] + '2', m[2] + '3', m[2] + '4') + m[3] + line.slice(m[0].length) }
       const no = this.refuse(line)
       // (a line that is refused, or that Lean does not take, leaves the input: it is shown with the error)
       this.failed = null
@@ -3677,6 +3681,8 @@
           return this.put(`intro ${ns.length ? ns.join(' ') : this.fresh('h', 'h2', 'h3')}`)
         }
         case 'have': return this.put(`have ${this.fresh('h2', 'h3', 'h4')} := `)
+        // (a name not taken, h or h2, …: by_cases h with an h of the statement hid it, the user 2026-12-28)
+        case 'by_cases': return this.put(`by_cases ${this.fresh('h', 'h2', 'h3', 'h4')} : `)
         case 'rw': return this.put('rw [')
         case 'simp only': return this.put('simp only [')
         case 'simp_rw': return this.put('simp_rw [')
