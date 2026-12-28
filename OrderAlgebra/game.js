@@ -2744,7 +2744,7 @@
     '{x} is not in your inventory.': '{x} ist nicht in deinem Inventar.',
     'A named argument ({x} := …)': 'Ein benanntes Argument ({x} := …)',
     'This tactic is not in your inventory: {x}': 'Diese Taktik ist nicht in deinem Inventar: {x}',
-    'There is a {x} already: a second {x} would hide it (it becomes {x}✝, out of reach). Take another name, as {y}.': 'Es gibt schon ein {x}: Ein zweites {x} verdeckt es (es wird zu {x}✝, unerreichbar). Nimm einen anderen Namen, etwa {y}.',
+    'The name {x} is taken: a second {x} would hide the first (it becomes {x}✝, out of reach). Take another name, as {y}.': 'Den Namen {x} gibt es schon: Ein zweites {x} verdeckt das erste (es wird zu {x}✝, unerreichbar). Nimm einen anderen Namen, etwa {y}.',
     'use needs the thing it uses: use a.': 'use braucht das, was es verwendet: use a.',
     'Statement': 'Aussage', 'a tactic, e.g. intro x hx': 'eine Taktik, z. B. intro x hx', 'a tactic, e.g. rfl': 'eine Taktik, z. B. rfl', 
     
@@ -3376,7 +3376,7 @@
           for (const n of fresh.filter(n => n && n !== 'rfl' && n !== '_' && local.has(n))) {
             if ((t.match(new RegExp(`(?<![\\p{L}\\p{N}_'.])${n}(?![\\p{L}\\p{N}_'])`, 'gu')) ?? []).length > 1) continue
             let k = 2; while (local.has(`${n}${k}`)) k++
-            return tr('There is a {x} already: a second {x} would hide it (it becomes {x}✝, out of reach). Take another name, as {y}.', { x: n, y: `${n}${k}` })
+            return tr('The name {x} is taken: a second {x} would hide the first (it becomes {x}✝, out of reach). Take another name, as {y}.', { x: n, y: `${n}${k}` })
           }
         }
         // (the game's simp: `simp`, `simp [rules]`, each also `at h`; in no other form, as with options,
