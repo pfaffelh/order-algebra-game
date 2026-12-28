@@ -347,11 +347,11 @@ exact hx
 
 ::::leanonly (label := "map_sup_subgroups") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.monotone_u, apply, exact")
 :::en
-*The image of a supremum.* Boss 1 of *Galois Connections* once more.
+*The image of a supremum.*
 :::
 
 :::de
-*Das Bild eines Supremums.* Noch einmal Boss 1 aus *Galois-Verbindungen*.
+*Das Bild eines Supremums.*
 :::
 
 :::solution
