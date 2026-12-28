@@ -151,9 +151,12 @@ rw [inv_mul_cancel_left, mul_one]
 
 ```
 def BadGroup := Bool
-instance : One BadGroup := ⟨(true : Bool)⟩
-instance : Mul BadGroup := ⟨fun a _ => a⟩
-instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
+instance : One BadGroup :=
+  ⟨(true : Bool)⟩
+instance : Mul BadGroup :=
+  ⟨fun a _ => a⟩
+instance : Inv BadGroup :=
+  ⟨fun _ => (true : Bool)⟩
 ```
 :::
 
@@ -162,9 +165,12 @@ instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
 
 ```
 def BadGroup := Bool
-instance : One BadGroup := ⟨(true : Bool)⟩
-instance : Mul BadGroup := ⟨fun a _ => a⟩
-instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
+instance : One BadGroup :=
+  ⟨(true : Bool)⟩
+instance : Mul BadGroup :=
+  ⟨fun a _ => a⟩
+instance : Inv BadGroup :=
+  ⟨fun _ => (true : Bool)⟩
 ```
 :::
 

@@ -1008,9 +1008,12 @@ inv_mul_cancel : a⁻¹ * a = 1
 
 ```
 def BadGroup := Bool
-instance : One BadGroup := ⟨(true : Bool)⟩
-instance : Mul BadGroup := ⟨fun a _ => a⟩
-instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
+instance : One BadGroup :=
+  ⟨(true : Bool)⟩
+instance : Mul BadGroup :=
+  ⟨fun a _ => a⟩
+instance : Inv BadGroup :=
+  ⟨fun _ => (true : Bool)⟩
 ```
 :::
 
@@ -1019,9 +1022,12 @@ instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
 
 ```
 def BadGroup := Bool
-instance : One BadGroup := ⟨(true : Bool)⟩
-instance : Mul BadGroup := ⟨fun a _ => a⟩
-instance : Inv BadGroup := ⟨fun _ => (true : Bool)⟩
+instance : One BadGroup :=
+  ⟨(true : Bool)⟩
+instance : Mul BadGroup :=
+  ⟨fun a _ => a⟩
+instance : Inv BadGroup :=
+  ⟨fun _ => (true : Bool)⟩
 ```
 :::
 
