@@ -83,11 +83,11 @@ exact h2
 
 ::::leanonly (proof := "{R : Type} [Ring R] (a : R) : a * 0 = 0") (lemma := "mul_zero") (new := "mul_add") (uses := "add_left_cancel, mul_add, zero_add, add_zero, add_assoc, neg_add_cancel, add_comm, pow_zero, apply, exact, have, rw")
 :::en
-*Times zero.* `a * 0 + a * 0 = a * 0 + 0`, then cancel.
+*Times zero.*
 :::
 
 :::de
-*Mal null.* `a * 0 + a * 0 = a * 0 + 0`, dann kürzen.
+*Mal null.*
 :::
 
 :::solution

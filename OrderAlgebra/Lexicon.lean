@@ -1376,11 +1376,11 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 3.* *Times zero.* `a * 0 + a * 0 = a * 0 + 0`, then cancel.
+*Level 3.* *Times zero.*
 :::
 
 :::de
-*Level 3.* *Mal null.* `a * 0 + a * 0 = a * 0 + 0`, dann kürzen.
+*Level 3.* *Mal null.*
 :::
 
 :::en
