@@ -25,7 +25,7 @@ namespace `WeakGroup`.
 | 2 | Lattices | 13 | distributive one way, so the other way too |
 | 3 | Complete Lattices | 13 | Knaster–Tarski: `f (lfp f) = lfp f` |
 | 4 | Galois Connections | 12 | `l` keeps suprema; the image of a union |
-| 5 | Group Axioms | 7 | a weak group is a group |
+| 5 | Group Axioms | 8 | a weak group is a group |
 | 6 | Groups | 8 | `g * g = 1` for all `g` makes a group commutative (then the tactic `group`) |
 | 7 | Homomorphisms | 7 | injective exactly when the kernel is trivial |
 | 8 | Subgroups | 13 | a union of two subgroups closed under `*`: one contains the other |

@@ -27,6 +27,7 @@ mul_eq_of_eq_inv_mul: FM 5.2
 mul_one: FM 5.2, MIL 2.2
 mul_inv_cancel: FM 5.2, MIL 2.2
 bad_group: FM 5.2
+weak_group_monoid: FM 5.2
 weak_group_is_group: FM 5.2
 mul_inv_cancel_left: FM 5.1
 left_inv_eq_right_inv: FM 5.1

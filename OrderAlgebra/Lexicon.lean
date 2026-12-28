@@ -1032,11 +1032,19 @@ instance : Inv BadGroup :=
 :::
 
 :::en
-*Level 7.* *Boss: a group.* A weak group with all axioms of Mathlib's groups: give each field its proof, `exact { mul_assoc := …, one_mul := …, mul_one := …, inv_mul_cancel := … }`.
+*Level 7.* *A monoid.* A monoid is associative with `1` neutral on both sides. A structure such as `Monoid G` is built field by field, each field with its proof: `{ mul_assoc := …, one_mul := …, mul_one := … }`. The order of the fields does not matter; `*` and `1` Lean takes from the weak group itself.
 :::
 
 :::de
-*Level 7.* *Boss: eine Gruppe.* Eine schwache Gruppe mit allen Axiomen von Mathlibs Gruppen: Gib jedem Feld seinen Beweis, `exact { mul_assoc := …, one_mul := …, mul_one := …, inv_mul_cancel := … }`.
+*Level 7.* *Ein Monoid.* Ein Monoid ist assoziativ, und `1` ist von beiden Seiten neutral. Eine Struktur wie `Monoid G` baut man Feld für Feld, jedes Feld mit seinem Beweis: `{ mul_assoc := …, one_mul := …, mul_one := … }`. Die Reihenfolge der Felder ist egal; `*` und `1` nimmt Lean von der schwachen Gruppe selbst.
+:::
+
+:::en
+*Level 8.* *Boss: a group.* A weak group with all axioms of Mathlib's groups.
+:::
+
+:::de
+*Level 8.* *Boss: eine Gruppe.* Eine schwache Gruppe mit allen Axiomen von Mathlibs Gruppen.
 :::
 
 :::en
