@@ -1197,11 +1197,11 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 :::
 
 :::en
-*Level 7.* *Boss: injective exactly when the kernel is trivial.* For the way back: `f (a * b⁻¹) = 1`.
+*Level 7.* *Boss: injective exactly when the kernel is trivial.*
 :::
 
 :::de
-*Level 7.* *Boss: injektiv genau dann, wenn der Kern trivial ist.* Für die Rückrichtung: `f (a * b⁻¹) = 1`.
+*Level 7.* *Boss: injektiv genau dann, wenn der Kern trivial ist.*
 :::
 
 :::en
