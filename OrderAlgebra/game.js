@@ -3926,11 +3926,13 @@
       // (in the real numbers: the numbers of the goal and ×, for a factor as in linear_combination 2 * h)
       const goal = String(this.goals?.[0] ?? this.statement ?? '')
       // (and in ℕ and ℤ, with 0 and 1 always: h 0 for a surjection onto ℕ, the user 2026-12-26, Functions 15)
-      const nums = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? '')) ? [...new Set(['0', '1', '2', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : []
+      // (without a number type the numbers of the goal still, the 1 of a group: (a := f 1), the user 2026-12-28)
+      const numType = /ℝ|ℕ|ℤ/.test(goal + String(this.statement ?? ''))
+      const nums = numType ? [...new Set(['0', '1', '2', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : [...new Set(goal.match(/(?<![\w₀-₉.^\[])\d+(?![\w₀-₉\]])/g) ?? [])].slice(0, 3)
       // (a name of a fact, a hypothesis as h : P true = Q true, is used as a theorem of the inventory:
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
       const facts = new Set(this.vars().filter(v => isFact(v.type)).map(v => v.name))
-      for (const n of [...names, ...(bool ? ['true', 'false'] : []), ...nums, ...(nums.length ? ['*'] : [])]) {
+      for (const n of [...names, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
         if (!facts.has(n)) { key(n, n, () => this.putTerm(n), ' pg-key-name'); continue }
         const kb = key(n, n, () => this.tapRule({ name: n }), ' pg-key-name pg-key-fact')
         // (its choice: on a phone a line of its own under the keys; else over what is below, as at an item
@@ -3954,7 +3956,7 @@
       // names went in, and an argument a ⊔ b needed the keyboard, the user and a playtest, 2026-12-27)
       const full = String(this.goals?.[0] ?? this.statement ?? '')
       // (with numbers + - * always, / over ℝ: a witness 3 * 2 or -5, a + 1, ε / 2, a playtest 2026-12-27)
-      const arith = op => nums.length && ('+-*'.includes(op) || (op === '/' && /ℝ/.test(full + String(this.statement ?? ''))))
+      const arith = op => numType && ('+-*'.includes(op) || (op === '/' && /ℝ/.test(full + String(this.statement ?? ''))))
       for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op) || arith(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
       key('_', tr('A placeholder: Lean finds it'), () => this.putTerm('_'), ' pg-key-name')
       // (out of the parentheses of (…): what is tapped next goes after them)
