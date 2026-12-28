@@ -902,11 +902,11 @@ gc_def : GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b
 :::
 
 :::en
-*Level 8.* *The Galois connection at work (1).* What you proved by hand in *Functions* follows from `GaloisConnection.l_u_le`.
+*Level 8.* *The Galois connection at work (1).*
 :::
 
 :::de
-*Level 8.* *Die Galois-Verbindung bei der Arbeit (1).* Was du in *Funktionen* von Hand bewiesen hast, folgt aus `GaloisConnection.l_u_le`.
+*Level 8.* *Die Galois-Verbindung bei der Arbeit (1).*
 :::
 
 :::en

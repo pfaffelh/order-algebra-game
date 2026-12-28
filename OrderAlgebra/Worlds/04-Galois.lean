@@ -251,11 +251,11 @@ exact hx
 
 ::::leanonly (label := "gc_image_preimage") (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) ⊆ U") (new := "") (uses := "GaloisConnection.l_u_le, Set.image_preimage, Set.image_preimage_eq_inter_range, Set.inter_subset_left, GaloisConnection.le_u_l, GaloisConnection.monotone_u, GaloisConnection.monotone_l, gc_def, Set.mem_image, exact, intro, obtain, rfl, rw")
 :::en
-*The Galois connection at work (1).* What you proved by hand in *Functions* follows from `GaloisConnection.l_u_le`.
+*The Galois connection at work (1).*
 :::
 
 :::de
-*Die Galois-Verbindung bei der Arbeit (1).* Was du in *Funktionen* von Hand bewiesen hast, folgt aus `GaloisConnection.l_u_le`.
+*Die Galois-Verbindung bei der Arbeit (1).*
 :::
 
 :::solution
