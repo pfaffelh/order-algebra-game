@@ -189,7 +189,7 @@ exact Ideal.mul_mem_right y I ha
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, eq_sub_of_add_eq', eq_sub_of_add_eq, Ideal.add_mem, Ideal.neg_mem_iff, constructor, exact, have, obtain, ring, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, eq_sub_of_add_eq', Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right, eq_sub_of_add_eq, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, apply, constructor, exact, have, obtain, ring, rw, simp_rw, use")
 :::en
 *Existence.*
 :::
@@ -235,6 +235,33 @@ have e : x * b + y * a - y = (x - y) * b + y * (a + b - 1)
 ring
 rw [e, hab, sub_self, mul_zero, add_zero]
 exact Ideal.mul_mem_left J (x - y) hb
+```
+:::
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup] at h
+obtain ⟨a, ha, b, hb, hab⟩ := h
+simp_rw [Ideal.Quotient.eq]
+use x * b + y * a
+constructor
+have h3 := eq_sub_of_add_eq' hab
+rw [h3]
+have e : x * (1 - a) + y * a - x = -(x * a) + a * y
+ring
+rw [e]
+apply Ideal.add_mem I
+rw [Ideal.neg_mem_iff]
+exact Ideal.mul_mem_left I x ha
+exact Ideal.mul_mem_right y I ha
+have h4 := eq_sub_of_add_eq hab
+rw [h4]
+have e : x * b + y * (1 - b) - y = b * x + -(b * y)
+ring
+rw [e]
+apply Ideal.add_mem J
+exact Ideal.mul_mem_right x J hb
+rw [Ideal.neg_mem_iff]
+exact Ideal.mul_mem_right y J hb
 ```
 :::
 ::::
