@@ -133,7 +133,7 @@ rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem]
 :::
 ::::
 
-::::leanonly (label := "half_of_the_solution") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, sub_eq_zero, exact, have, ring, rw")
+::::leanonly (label := "half_of_the_solution") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self, eq_sub_of_add_eq', eq_sub_of_add_eq") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, eq_sub_of_add_eq', zero_mul, zero_add, eq_sub_of_add_eq, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, sub_eq_zero, exact, have, ring, rw")
 :::en
 *Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
 :::
@@ -163,9 +163,19 @@ rw [e]
 exact Ideal.mul_mem_left I (y - x) ha
 ```
 :::
+:::solution
+```
+have hb := eq_sub_of_add_eq' hab
+rw [hb, Ideal.Quotient.eq]
+have e : x * (1 - a) + y * a - x = (y - x) * a
+ring
+rw [e]
+exact Ideal.mul_mem_left I (y - x) ha
+```
+:::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, constructor, exact, have, obtain, ring, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, eq_sub_of_add_eq', eq_sub_of_add_eq, sub_eq_zero, Ideal.eq_top_of_unit_mem, constructor, exact, have, obtain, ring, rw, use")
 :::en
 *Existence.*
 :::

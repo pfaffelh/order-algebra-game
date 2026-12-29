@@ -2440,6 +2440,7 @@
     "Ideal.Quotient.eq_zero_iff_mem": "theorem Ideal.Quotient.eq_zero_iff_mem {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] : (Ideal.Quotient.mk I : R → R ⧸ I) a = 0 ↔ a ∈ I",
     "Submodule.mem_sup": "theorem Submodule.mem_sup {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {x : M} {p p' : Submodule R M} : x ∈ p ⊔ p' ↔ ∃ y ∈ p, ∃ z ∈ p', y + z = x",
     "Submodule.mem_inf": "theorem Submodule.mem_inf {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] {p q : Submodule R M} {x : M} : x ∈ p ⊓ q ↔ x ∈ p ∧ x ∈ q",
+    "eq_sub_of_add_eq": "theorem eq_sub_of_add_eq {G : Type u_3} [AddGroup G] {a b c : G} (h : a + c = b) : a = b - c",
     "sub_eq_zero": "theorem sub_eq_zero {G : Type u_3} [AddGroup G] {a b : G} : a - b = 0 ↔ a = b",
     "sub_self": "theorem sub_self {G : Type u_1} [AddGroup G] (a : G) : a - a = 0",
     "map_sub": "theorem map_sub {G : Type u_7} {H : Type u_8} {F : Type u_9} [FunLike F G H] [AddGroup G] [SubtractionMonoid H] [AddMonoidHomClass F G H] (f : F) (a b : G) : (f : G → H) (a - b) = (f : G → H) a - (f : G → H) b",
@@ -2453,6 +2454,7 @@
     "top_le_iff": "theorem top_le_iff {α : Type u} [PartialOrder α] [OrderTop α] {a : α} : ⊤ ≤ a ↔ a = ⊤",
     "OrderHom.lfp_le_gfp": "theorem OrderHom.lfp_le_gfp {α : Type u} [CompleteLattice α] (f : α →o α) : (lfp : (α →o α) → α) f ≤ (gfp : (α →o α) → α) f",
     "Function.iterate_succ_apply'": "theorem Function.iterate_succ_apply' {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f (f^[n] x)",
+    "eq_sub_of_add_eq'": "theorem eq_sub_of_add_eq' {G : Type u_3} [AddCommGroup G] {a b c : G} (h : c + a = b) : a = b - c",
     "bad_mul": "theorem bad_mul (a b : BadGroup) : a * b = a",
     "bad_exists": "theorem bad_exists : ∃ a, a ≠ 1"
     }
@@ -2748,6 +2750,8 @@
     { name: 'Ideal.Quotient.eq_zero_iff_mem', kind: 'rule', sig: "Ideal.Quotient.mk I a = 0 ↔ a ∈ I", en: "Zero in the quotient exactly when in the ideal.", de: "Null im Quotienten genau dann, wenn im Ideal." },
     { name: 'Submodule.mem_sup', kind: 'rule', sig: "x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x", en: "In the supremum of two ideals: a sum of one element of each.", de: "Im Supremum zweier Ideale: eine Summe aus je einem Element." },
     { name: 'Submodule.mem_inf', kind: 'rule', sig: "x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J", en: "In the infimum of two ideals: in both.", de: "Im Infimum zweier Ideale: in beiden." },
+    { name: "eq_sub_of_add_eq'", kind: 'rule', sig: "eq_sub_of_add_eq' : c + a = b → a = b - c", en: "Solving c + a = b for a.", de: "c + a = b nach a auflösen." },
+    { name: 'eq_sub_of_add_eq', kind: 'rule', sig: "eq_sub_of_add_eq : a + c = b → a = b - c", en: "Solving a + c = b for a.", de: "a + c = b nach a auflösen." },
     { name: 'sub_eq_zero', kind: 'rule', sig: "a - b = 0 ↔ a = b", en: "A difference is zero exactly when both are equal.", de: "Eine Differenz ist null genau dann, wenn beide gleich sind." },
     { name: 'sub_self', kind: 'rule', sig: "a - a = 0", en: "Something minus itself is zero.", de: "Etwas minus sich selbst ist null." },
     { name: 'map_sub', kind: 'rule', sig: "map_sub f a b : f (a - b) = f a - f b", en: "A ring homomorphism keeps differences.", de: "Ein Ringhomomorphismus erhält Differenzen." },

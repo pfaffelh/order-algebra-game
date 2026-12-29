@@ -32,7 +32,7 @@ FIELD_TYPE = {'GaloisInsertion.gc': 'GaloisConnection'}
 ONLY_WITH = {'bad_mul': 'BadGroup', 'bad_exists': 'BadGroup'}
 # (and a theorem Nat.… only where the statement has ℕ: Nat.add_right_cancel in a ring misleads, as it holds there too, the user 2026-12-29)
 # The natural partners of a theorem: shown with it (when earned)
-PAIRS = [('le_sup_left', 'le_sup_right'), ('inf_le_left', 'inf_le_right'), ('sup_le', 'le_inf'), ('bot_le', 'le_top'),
+PAIRS = [("eq_sub_of_add_eq'", 'eq_sub_of_add_eq'), ('le_sup_left', 'le_sup_right'), ('inf_le_left', 'inf_le_right'), ('sup_le', 'le_inf'), ('bot_le', 'le_top'),
          ('le_sSup', 'sSup_le'), ('sInf_le', 'le_sInf'), ('mul_mem', 'inv_mem'), ('Or.inl', 'Or.inr'),
          ('Subgroup.mem_bot', 'Subgroup.mem_top'), ('Set.mem_image', 'Set.mem_preimage'), ('Subgroup.mem_map', 'Subgroup.mem_comap'),
          ('GaloisConnection.le_u_l', 'GaloisConnection.l_u_le'), ('GaloisConnection.monotone_l', 'GaloisConnection.monotone_u'),
