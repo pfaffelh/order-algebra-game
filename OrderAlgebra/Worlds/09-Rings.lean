@@ -346,7 +346,7 @@ exact h2
 :::
 ::::
 
-::::leanonly (label := "boolean_add_self") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (a : R) : a + a = 0") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, have, rw, -ring")
+::::leanonly (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (a : R) : a + a = 0") (lemma := "add_self_eq_zero_of_mul_self") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, have, rw, -ring")
 :::en
 *A Boolean ring.* Without `ring`: it knows only commutative rings.
 :::
@@ -373,13 +373,13 @@ rw [h1, zero_add]
 :::
 ::::
 
-::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (hadd : ∀ a : R, a + a = 0) (a b : R) : a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_right_cancel, add_zero, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, exact, have, rw, -ring, +add_comm")
+::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (a b : R) : a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_right_cancel, add_zero, add_assoc, add_self_eq_zero_of_mul_self, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, exact, have, rw, -ring, +add_comm")
 :::en
-*Boss: a Boolean ring is commutative.* `hadd` is the level before.
+*Boss: a Boolean ring is commutative.*
 :::
 
 :::de
-*Boss: Ein Boolescher Ring ist kommutativ.* `hadd` ist das Level davor.
+*Boss: Ein Boolescher Ring ist kommutativ.*
 :::
 
 :::solution
@@ -391,7 +391,7 @@ apply add_left_cancel (a := a)
 apply add_right_cancel (b := b)
 rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
 apply add_left_cancel (a := a * b)
-rw [hadd (a * b), h2]
+rw [add_self_eq_zero_of_mul_self hsq (a * b), h2]
 ```
 :::
 :::solution
@@ -402,7 +402,7 @@ have h2 : a * b + b * a = 0
 apply add_left_cancel (a := a)
 apply add_right_cancel (b := b)
 rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
-rw [← neg_eq_of_add_eq_zero_right h2, neg_eq_of_add_eq_zero_right (hadd (a * b))]
+rw [← neg_eq_of_add_eq_zero_right h2, neg_eq_of_add_eq_zero_right (add_self_eq_zero_of_mul_self hsq (a * b))]
 ```
 :::
 :::solution
@@ -414,7 +414,7 @@ apply add_left_cancel (a := a)
 apply add_right_cancel (b := b)
 rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
 apply add_right_cancel (b := b * a)
-rw [hadd (b * a)]
+rw [add_self_eq_zero_of_mul_self hsq (b * a)]
 exact h2
 ```
 :::

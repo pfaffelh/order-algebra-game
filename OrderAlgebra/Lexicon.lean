@@ -1592,11 +1592,11 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 14.* *Boss: a Boolean ring is commutative.* `hadd` is the level before.
+*Level 14.* *Boss: a Boolean ring is commutative.*
 :::
 
 :::de
-*Level 14.* *Boss: Ein Boolescher Ring ist kommutativ.* `hadd` ist das Level davor.
+*Level 14.* *Boss: Ein Boolescher Ring ist kommutativ.*
 :::
 
 :::en

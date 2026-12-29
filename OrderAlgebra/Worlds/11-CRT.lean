@@ -85,7 +85,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) : Ideal.Quotient.mk I x = Ideal.Quotient.mk I y ↔ ⟦x - y ‖ x - y, x + y⟧ ∈ I") (lemma := "Ideal.Quotient.eq") (new := "sub_eq_zero, map_sub") (uses := "sub_eq_zero, map_sub, Ideal.Quotient.eq_zero_iff_mem, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, add_right_cancel, map_add, rw")
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) : Ideal.Quotient.mk I x = Ideal.Quotient.mk I y ↔ ⟦x - y ‖ x - y, x + y⟧ ∈ I") (lemma := "Ideal.Quotient.eq") (new := "sub_eq_zero, map_sub") (uses := "sub_eq_zero, map_sub, Ideal.Quotient.eq_zero_iff_mem, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, add_self_eq_zero_of_mul_self, add_right_cancel, rw")
 :::en
 *Equal modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
 :::

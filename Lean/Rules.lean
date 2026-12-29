@@ -169,6 +169,15 @@ theorem ker_inv_mem (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1 := by
 
 end subgroups
 
+/-! ## Rings -/
+
+/-- In a ring with a * a = a for all a, every a + a is 0 (a level of *Rings*). -/
+theorem add_self_eq_zero_of_mul_self {R : Type*} [Ring R] (hsq : ∀ a : R, a * a = a) (a : R) : a + a = 0 := by
+  have h1 := hsq (a + a)
+  rw [add_mul, mul_add, hsq a] at h1
+  apply add_left_cancel (a := a + a)
+  rw [h1, add_zero]
+
 /-! ## The Chinese Remainder Theorem -/
 
 /-- Existence (a level of *The Chinese Remainder Theorem*). -/
