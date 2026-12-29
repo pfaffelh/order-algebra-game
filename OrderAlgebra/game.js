@@ -639,8 +639,42 @@
     }
     return out
   }
+  // Progress is kept under the address of a world and the name of a level (`levelId`), since 2026-12-29; until then
+  // under its number, which moved when a level was put in before it (Subgroups 12 showed the lines of the old level 12,
+  // the user). The name: the first lemma it proves, else its label, else a short hash of its statement.
+  const levelId = r => {
+    const text = r.dataset.proof || r.dataset.statements || ['target', 'goal', 'table', 'inputs', 'gates', 'board'].map(k => r.dataset[k] ?? '').join('|')
+    let h = 5381
+    for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0
+    return (r.dataset.lemma ?? '').split(',')[0].trim() || (r.dataset.label ?? '').trim() || '~' + h.toString(36)
+  }
+  const levelIds = roots => { const seen = {}; return roots.map(r => { const id = levelId(r), n = seen[id] = (seen[id] ?? 0) + 1; return n > 1 ? `${id}~${n}` : id }) }
+  // (the worlds where levels were put in before others in the last days: the numbers as they were before, for the move)
+  const OLD_IDS = {
+    Subgroups: { drop: ['Subgroup.gc_closure_coe', 'Subgroup.gi', 'Subgroup.closure_eq', 'Subgroup.sup_eq_closure'] },
+    Fields: { drop: ['inv_mul_cancel₀'] },
+    Rings: { drop: ['add_self_eq_zero_of_mul_self'] },
+  }
+  // (the move, once per world: what is kept under the number of a level goes to its name)
+  const moveKeys = (path, ids) => {
+    try {
+      const flag = `ag:named:${path}`, head = `ag:${path}:`
+      if (localStorage.getItem(flag)) return
+      // (a number beyond the old world: kept after the levels came in, so in the new order)
+      const w = /([^/]+)\/$/.exec(path)?.[1] ?? '', nums = Object.keys(localStorage).map(k => k.startsWith(head) && /^(\d+)(?::|$)/.exec(k.slice(head.length))).filter(Boolean).map(m => +m[1])
+      const shrunk = OLD_IDS[w] ? ids.filter(id => !OLD_IDS[w].drop.includes(id)) : ids, old = nums.some(n => n >= shrunk.length) ? ids : shrunk
+      for (const k of Object.keys(localStorage)) {
+        const m = k.startsWith(head) && /^(\d+)((?::.*)?)$/.exec(k.slice(head.length))
+        if (!m) continue
+        if (old[+m[1]] != null) localStorage.setItem(head + old[+m[1]] + m[2], localStorage.getItem(k))
+        localStorage.removeItem(k)
+      }
+      localStorage.setItem(flag, '1')
+    } catch {}
+  }
+  const keyOf = root => `ag:${location.pathname}:${root.dataset.id}`
   class LeanOnly {
-    constructor(root, index) { this.root = root; this.index = index; this.board = root.querySelector('.pg-board'); this.picture = null; this.key = `ag:${location.pathname}:${index}` }
+    constructor(root, index) { this.root = root; this.index = index; this.board = root.querySelector('.pg-board'); this.picture = null; this.key = keyOf(root) }
     get solved() { return true }
     get done() { return !!this.proof?.done }
     get canUndo() { return false }
@@ -665,7 +699,7 @@
         .replace(/(?<!<)\s*;\s*(?!>)/g, '\n')
       this.answer = new Set((d.answer || '').split(',').map(s => Number(s.trim()) - 1).filter(i => i >= 0))
       this.board = root.querySelector('.pg-board'); this.picture = null
-      this.key = `ag:${location.pathname}:${index}`
+      this.key = keyOf(root)
       this.picked = new Set(); this.verdicts = null; this.msg = ''; this.busy = false; this.wrong = false
       try { for (const i of JSON.parse(localStorage.getItem(this.key + ':picked') ?? '[]')) this.picked.add(i) } catch {}
       this.render()
@@ -826,7 +860,7 @@
       this.root = root; this.index = index; this.onSolved = onSolved
       this.spec = FILL_BOARDS[root.dataset.board] ?? FILL_BOARDS.maps
       this.board = root.querySelector('.pg-board'); this.picture = null
-      this.key = `ag:${location.pathname}:${index}`
+      this.key = keyOf(root)
       // (the values chosen: per output, one per field)
       this.picks = this.empty()
       try { const p = JSON.parse(localStorage.getItem(this.key + ':fill') ?? 'null'); if (Array.isArray(p) && p.length === this.picks.length && p.every((c, k) => Array.isArray(c) && c.length === this.picks[k].length && c.every(v => v === null || (this.spec.cards ?? FILL_VALUES).includes(v)))) this.picks = p } catch {}
@@ -1070,7 +1104,7 @@
       this.targetF = this.random && /^f\s/.test(d.target)
       this.target0 = this.random ? parseDist(d.target.replace(/^f\s+/, '')) : null
       this.board = root.querySelector('.pg-board')
-      this.key = `ag:${location.pathname}:${index}`
+      this.key = keyOf(root)
       this.row = null; this.sel = null; this.selWire = null; this.selBlock = null
       this.history = []
       this.load()
@@ -2723,6 +2757,7 @@
     { name: 'Subgroup.gc_map_comap', kind: 'lemma', sig: "Subgroup.gc_map_comap f : GaloisConnection (Subgroup.map f) (Subgroup.comap f)", en: "Proved by you in Subgroups: image and preimage of subgroups.", de: "Von dir bewiesen in „Untergruppen“: Bild und Urbild von Untergruppen." },
     { name: 'Subgroup.closure_le', kind: 'rule', sig: "Subgroup.closure_le H : closure s ≤ H ↔ s ⊆ H", en: "The subgroup generated by s lies in H exactly when s does.", de: "Die von s erzeugte Untergruppe liegt in H genau dann, wenn s es tut." },
     { name: 'Subgroup.subset_closure', kind: 'rule', sig: "s ⊆ closure s", en: "A set lies in the subgroup it generates.", de: "Eine Menge liegt in der Untergruppe, die sie erzeugt." },
+    { name: 'Subgroup.gc_closure_coe', kind: 'lemma', sig: "Subgroup.gc_closure_coe : GaloisConnection closure (↑)", en: "Proved by you in Subgroups: the generated subgroup and the underlying set.", de: "Von dir bewiesen in „Untergruppen“: die erzeugte Untergruppe und die zugrunde liegende Menge." },
     { name: 'Subgroup.gi', kind: 'lemma', sig: "Subgroup.gi G : GaloisInsertion closure (↑)", en: "Proved by you in Subgroups: the generated subgroup, a Galois insertion.", de: "Von dir bewiesen in „Untergruppen“: die erzeugte Untergruppe, eine Galois-Insertion." },
     { name: 'Subgroup.closure_eq', kind: 'lemma', sig: "closure ↑H = H", en: "Proved by you in Subgroups: the subgroup generated by a subgroup.", de: "Von dir bewiesen in „Untergruppen“: die von einer Untergruppe erzeugte Untergruppe." },
     { name: 'Subgroup.sup_eq_closure', kind: 'lemma', sig: "Subgroup.sup_eq_closure H K : H ⊔ K = closure (↑H ∪ ↑K)", en: "Proved by you in Subgroups: the supremum of two subgroups.", de: "Von dir bewiesen in „Untergruppen“: das Supremum zweier Untergruppen." },
@@ -3402,6 +3437,8 @@
           this.lines = lines.slice(0, k - 1); this.goals = r.steps[k - 1].goals.map(g => cleanGoal(g.goal.text))
           this.hoverInfo = r.steps[k - 1].hovers ?? null
           this.states = r.steps.slice(0, k).map(st => st.goals.map(g => cleanGoal(g.goal.text)))
+          // (saved lines that no longer fit, after the level changed: dropped without a word, the user 2026-12-29)
+          this.error = ''; try { localStorage.setItem(this.key, JSON.stringify(this.lines)) } catch {}
         }
         return false
       }
@@ -4857,13 +4894,16 @@
   function stage() {
     const roots = [...document.querySelectorAll('.pg-level')]
     if (!roots.length) return
+    const ids = levelIds(roots)
+    roots.forEach((r, i) => { r.dataset.id = ids[i] })
+    moveKeys(location.pathname, ids)
     STAGE = true
     // (a level whose saved state no longer fits it, after the level changed: started afresh, its state forgotten)
     const make = (r, i) => new (r.classList.contains('pg-circuit') ? Circuit : r.classList.contains('pg-quiz') ? Quiz : r.classList.contains('pg-fill') ? Fill : LeanOnly)(r, i, () => refresh())
     const levels = roots.map((r, i) => {
       try { return make(r, i) } catch (e) {
         console.warn('level', i + 1, 'started afresh:', e)
-        try { const k = `ag:${location.pathname}:${i}`; for (const key of Object.keys(localStorage)) if (key.startsWith(k + ":")) localStorage.removeItem(key) } catch {}
+        try { const k = keyOf(r); for (const key of Object.keys(localStorage)) if (key.startsWith(k + ":")) localStorage.removeItem(key) } catch {}
         r.querySelector('.pg-board')?.replaceChildren()
         return make(r, i)
       }
@@ -5261,7 +5301,7 @@
       if (ev.key === 'ArrowLeft') { if (view() === 'proof' && !(levels[current] instanceof LeanOnly)) setView('board'); else show(current - 1) }
       if (ev.key === 'ArrowRight' && !next.disabled) goNext()
     })
-    try { localStorage.setItem(levelsKey(location.pathname), JSON.stringify(levels.map(l => l instanceof LeanOnly ? 2 : l.proof ? 1 : 0))) } catch {}
+    try { localStorage.setItem(levelsKey(location.pathname), JSON.stringify(levels.map(l => [l instanceof LeanOnly ? 2 : l.proof ? 1 : 0, l.root.dataset.id]))) } catch {}
     const fromHash = Number(/^#level-(\d+)$/.exec(location.hash)?.[1] ?? 0) - 1
     show(fromHash >= 0 ? fromHash : Math.max(0, levels.findIndex(l => !done(l))))
     // The stage fills the screen below the header; measured again when the window changes, without
@@ -5299,7 +5339,7 @@
     return { a, num: tr.querySelector('.num')?.textContent.trim().replace(/\.$/, '') ?? '', path: new URL(a.href).pathname }
   }).filter(w => w && !/\/Lexicon\/$/.test(w.path))
   // (the version: when levels move between worlds, the cached shapes are read anew)
-  const levelsKey = path => `ag:levels46:${path}`
+  const levelsKey = path => `ag:levels47:${path}`
   // the worlds on a side way: which world they come after (not the one above them on the map)
   // The map as a graph, as in verso-nng: each world with the worlds it needs (else the one before it),
   // a branch in a column of its own, the names to the right of the tree.
@@ -5329,7 +5369,8 @@
       fetched.add(w.path)
       fetch(w.a.href.replace(/#.*$/, '')).then(r => r.text()).then(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html')
-        const levels = [...doc.querySelectorAll('.pg-level')].map(r => r.classList.contains('pg-leanonly') ? 2 : r.dataset.proof ? 1 : 0)
+        const roots = [...doc.querySelectorAll('.pg-level')], ids = levelIds(roots)
+        const levels = roots.map((r, i) => [r.classList.contains('pg-leanonly') ? 2 : r.dataset.proof ? 1 : 0, ids[i]])
         try { localStorage.setItem(levelsKey(w.path), JSON.stringify(levels)) } catch {}
         worldMap()
       }).catch(() => {})
@@ -5339,7 +5380,8 @@
       const levels = info(w)
       if (!levels) return null
       // (a level in Lean only: solved when its proof is; 2 in the list, 1 a level with a proof, 0 one without)
-      return [levels.filter((kind, i) => (kind === 2 || ls(`ag:${w.path}:${i}`) === '1') && (!kind || ls(`ag:${w.path}:${i}:proofd`) === '1')).length, levels.length]
+      moveKeys(w.path, levels.map(l => l[1]))
+      return [levels.filter(([kind, id]) => (kind === 2 || ls(`ag:${w.path}:${id}`) === '1') && (!kind || ls(`ag:${w.path}:${id}:proofd`) === '1')).length, levels.length]
     }
     const slug = w => /([^/]+)\/$/.exec(w.path)?.[1] ?? ''
     const r = 16, dx = 36, dy = 54, x0 = 22, y0 = 24

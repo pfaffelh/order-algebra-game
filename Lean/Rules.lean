@@ -173,6 +173,10 @@ theorem ker_mul_mem (f : G →* N) {a b : G} (ha : f a = 1) (hb : f b = 1) : f (
 theorem ker_inv_mem (f : G →* N) {a : G} (ha : f a = 1) : f a⁻¹ = 1 := by
   rw [map_inv, ha, inv_one]
 
+/-- Generated subgroup and underlying set form a Galois connection (a level of *Subgroups*). -/
+theorem Subgroup.gc_closure_coe : GaloisConnection (Subgroup.closure : Set G → Subgroup G) (↑) :=
+  fun _ K => Subgroup.closure_le K
+
 end subgroups
 
 /-! ## Rings -/
