@@ -373,7 +373,7 @@ rw [h1, zero_add]
 :::
 ::::
 
-::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (a b : R) : a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_right_cancel, add_zero, add_assoc, add_self_eq_zero_of_mul_self, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, exact, have, rw, -ring, +add_comm")
+::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (a b : R) : a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_right_cancel, add_zero, add_assoc, add_self_eq_zero_of_mul_self, neg_eq_of_add_eq_zero_right, zero_mul, zero_add, mul_zero, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, exact, have, rw, symm, -ring, +add_comm")
 :::en
 *Boss: a Boolean ring is commutative.*
 :::
@@ -416,6 +416,21 @@ rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (
 apply add_right_cancel (b := b * a)
 rw [add_self_eq_zero_of_mul_self hsq (b * a)]
 exact h2
+```
+:::
+:::solution
+```
+have h2 := hsq (a + b)
+rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h2
+rw [← add_assoc] at h2
+have h3 := add_right_cancel h2
+apply add_left_cancel (a := a * b)
+rw [← add_mul, add_self_eq_zero_of_mul_self hsq, zero_mul]
+have h4 : a + (a * b + b * a) = a + 0
+rw [add_zero, ← add_assoc]
+exact h3
+symm
+exact add_left_cancel h4
 ```
 :::
 ::::
