@@ -942,6 +942,102 @@ gc_def : GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b
 :::
 
 :::en
+*World Galois Insertions*
+:::
+
+:::de
+*Welt Galois-Insertionen*
+:::
+
+:::en
+A Galois insertion is a Galois connection `l ⊣ u` in which `l (u b) = b` for every `b`: up and down again changes nothing. Then `u` embeds `β` into `α`, and `l` maps `α` onto `β`. In Mathlib it is a structure:
+:::
+
+:::de
+Eine Galois-Insertion ist eine Galois-Verbindung `l ⊣ u`, in der `l (u b) = b` für jedes `b` gilt: Hinauf und wieder hinunter ändert nichts. Dann bettet `u` die Ordnung `β` in `α` ein, und `l` bildet `α` auf `β` ab. In Mathlib ist sie eine Struktur:
+:::
+
+```
+structure GaloisInsertion (l : α → β) (u : β → α) where
+  choice : ∀ x : α, u (l x) ≤ x → β
+  gc : GaloisConnection l u
+  le_l_u : ∀ x, x ≤ l (u x)
+  choice_eq : ∀ a h, choice a h = l a
+```
+
+:::en
+`choice` is there only for nicer definitions in Mathlib. You build an insertion with `GaloisConnection.toGaloisInsertion`, which fills it in. For `gi : GaloisInsertion l u`, the fields are `gi.gc` and `gi.le_l_u`.
+:::
+
+:::de
+`choice` ist nur für schönere Definitionen in Mathlib da. Du baust eine Insertion mit `GaloisConnection.toGaloisInsertion`, das es ausfüllt. Für `gi : GaloisInsertion l u` sind die Felder `gi.gc` und `gi.le_l_u`.
+:::
+
+:::en
+*Level 1.* *The identity.* `GaloisConnection.toGaloisInsertion : GaloisConnection l u → (∀ b, b ≤ l (u b)) → GaloisInsertion l u`.
+:::
+
+:::de
+*Level 1.* *Die Identität.* `GaloisConnection.toGaloisInsertion : GaloisConnection l u → (∀ b, b ≤ l (u b)) → GaloisInsertion l u`.
+:::
+
+:::en
+*Level 2.* *Image and preimage of a surjective map.*
+:::
+
+:::de
+*Level 2.* *Bild und Urbild einer surjektiven Abbildung.*
+:::
+
+:::en
+*Level 3.* *Up and down, unchanged.* The fields: `gi.gc : GaloisConnection l u` and `gi.le_l_u : ∀ b, b ≤ l (u b)`.
+:::
+
+:::de
+*Level 3.* *Hinauf und hinunter, unverändert.* Die Felder: `gi.gc : GaloisConnection l u` und `gi.le_l_u : ∀ b, b ≤ l (u b)`.
+:::
+
+:::en
+*Level 4.* *`u` is injective.*
+:::
+
+:::de
+*Level 4.* *`u` ist injektiv.*
+:::
+
+:::en
+*Level 5.* *`l` is surjective.*
+:::
+
+:::de
+*Level 5.* *`l` ist surjektiv.*
+:::
+
+:::en
+*Level 6.* *`u` keeps and reflects the order.*
+:::
+
+:::de
+*Level 6.* *`u` erhält und spiegelt die Ordnung.*
+:::
+
+:::en
+*Level 7.* *The supremum above, from below.*
+:::
+
+:::de
+*Level 7.* *Das Supremum oben, von unten.*
+:::
+
+:::en
+*Level 8.* *Boss: suprema above, from below.* This is how Mathlib gets a complete lattice on `β` from one on `α`.
+:::
+
+:::de
+*Level 8.* *Boss: Suprema oben, von unten.* So bekommt Mathlib einen vollständigen Verband auf `β` aus einem auf `α`.
+:::
+
+:::en
 *World Group Axioms*
 :::
 

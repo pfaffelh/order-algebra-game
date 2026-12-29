@@ -46,7 +46,7 @@
   // Headings of the site, which come from Verso.
   const DE_TITLES = {
     'Orders and Algebra': 'Ordnungen und Algebra', 'Lexicon': 'Lexikon',
-    'Sets': 'Mengen', 'Functions': 'Funktionen', 'Orders': 'Ordnungen', 'Lattices': 'Verbände', 'Complete Lattices': 'Vollständige Verbände', 'Galois Connections': 'Galois-Verbindungen', 'Group Axioms': 'Gruppenaxiome', 'Groups': 'Gruppen', 'Homomorphisms': 'Homomorphismen', 'Subgroups': 'Untergruppen', 'Rings': 'Ringe', 'Fields and Ideals': 'Körper und Ideale', 'The Chinese Remainder Theorem': 'Der Chinesische Restsatz',
+    'Sets': 'Mengen', 'Functions': 'Funktionen', 'Orders': 'Ordnungen', 'Lattices': 'Verbände', 'Complete Lattices': 'Vollständige Verbände', 'Galois Connections': 'Galois-Verbindungen', 'Galois Insertions': 'Galois-Insertionen', 'Group Axioms': 'Gruppenaxiome', 'Groups': 'Gruppen', 'Homomorphisms': 'Homomorphismen', 'Subgroups': 'Untergruppen', 'Rings': 'Ringe', 'Fields and Ideals': 'Körper und Ideale', 'The Chinese Remainder Theorem': 'Der Chinesische Restsatz',
   }
   // (whole words only, the longest first: Groups is not to be replaced in Group Axioms)
   const DE_RE = new RegExp('(?<![\\w])(' + Object.keys(DE_TITLES).sort((x, y) => y.length - x.length).join('|') + ')(?![\\w])', 'g')
@@ -2355,6 +2355,15 @@
     "Set.mem_preimage": "theorem Set.mem_preimage {α : Type u} {β : Type v} {f : α → β} {s : Set β} {a : α} : a ∈ f ⁻¹' s ↔ f a ∈ s",
     "Set.image_preimage": "theorem Set.image_preimage {α : Type u_1} {β : Type u_2} {f : α → β} : GaloisConnection (Set.image f) (Set.preimage f)",
     "Nat.le_div_iff_mul_le": "theorem Nat.le_div_iff_mul_le {k x y : ℕ} (k0 : 0 < k) : x ≤ y / k ↔ x * k ≤ y",
+    "GaloisConnection.toGaloisInsertion": "theorem GaloisConnection.toGaloisInsertion {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gc : GaloisConnection l u) (h : ∀ (b : β), b ≤ l (u b)) : GaloisInsertion l u",
+    "GaloisInsertion.gc": "theorem GaloisInsertion.gc {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (self : GaloisInsertion l u) : GaloisConnection l u",
+    "GaloisInsertion.le_l_u": "theorem GaloisInsertion.le_l_u {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (self : GaloisInsertion l u) (x : β) : x ≤ l (u x)",
+    "GaloisInsertion.l_u_eq": "theorem GaloisInsertion.l_u_eq {α : Type u} {β : Type v} {l : α → β} {u : β → α} [Preorder α] [PartialOrder β] (gi : GaloisInsertion l u) (b : β) : l (u b) = b",
+    "GaloisInsertion.u_injective": "theorem GaloisInsertion.u_injective {α : Type u} {β : Type v} {l : α → β} {u : β → α} [Preorder α] [PartialOrder β] (gi : GaloisInsertion l u) : Function.Injective u",
+    "GaloisInsertion.l_surjective": "theorem GaloisInsertion.l_surjective {α : Type u} {β : Type v} {l : α → β} {u : β → α} [Preorder α] [PartialOrder β] (gi : GaloisInsertion l u) : Function.Surjective l",
+    "GaloisInsertion.u_le_u_iff": "theorem GaloisInsertion.u_le_u_iff {α : Type u} {β : Type v} {l : α → β} {u : β → α} [Preorder α] [Preorder β] (gi : GaloisInsertion l u) {a b : β} : u a ≤ u b ↔ a ≤ b",
+    "GaloisInsertion.l_sup_u": "theorem GaloisInsertion.l_sup_u {α : Type u_1} {β : Type u_2} {l : α → β} {u : β → α} [SemilatticeSup α] [SemilatticeSup β] (gi : GaloisInsertion l u) (a b : β) : l (u a ⊔ u b) = a ⊔ b",
+    "GaloisInsertion.l_sSup_u_image": "theorem GaloisInsertion.l_sSup_u_image {α : Type u_1} {β : Type u_2} {l : α → β} {u : β → α} [CompleteLattice α] [CompleteLattice β] (gi : GaloisInsertion l u) (s : Set β) : l (sSup (u '' s)) = sSup s",
     "mul_assoc": "theorem mul_assoc {G : Type u_1} [Semigroup G] (a b c : G) : a * b * c = a * (b * c)",
     "one_mul": "theorem one_mul {M : Type u_2} [MulOneClass M] (a : M) : 1 * a = a",
     "inv_mul_cancel": "theorem inv_mul_cancel {G : Type u_1} [Group G] (a : G) : a⁻¹ * a = 1",
@@ -2645,6 +2654,15 @@
     { name: 'Set.mem_preimage', kind: 'rule', sig: "x ∈ f ⁻¹' t ↔ f x ∈ t", en: "In the preimage: the image is in t.", de: "Im Urbild: Das Bild liegt in t." },
     { name: 'Set.image_preimage', kind: 'lemma', sig: "GaloisConnection (Set.image f) (Set.preimage f)", en: "Proved by you in Galois Connections: image and preimage form a Galois connection (the name as in Mathlib).", de: "Von dir bewiesen in „Galois-Verbindungen“: Bild und Urbild bilden eine Galois-Verbindung (der Name wie in Mathlib)." },
     { name: 'Nat.le_div_iff_mul_le', kind: 'rule', sig: "0 < k → (x ≤ y / k ↔ x * k ≤ y)", en: "Dividing in ℕ, rounded down.", de: "Dividieren in ℕ, abgerundet." },
+    { name: 'GaloisConnection.toGaloisInsertion', kind: 'rule', sig: "GaloisConnection.toGaloisInsertion gc h : GaloisInsertion l u", en: "A Galois insertion from a Galois connection gc and h : ∀ b, b ≤ l (u b).", de: "Eine Galois-Insertion aus einer Galois-Verbindung gc und h : ∀ b, b ≤ l (u b)." },
+    { name: 'GaloisInsertion.gc', kind: 'rule', sig: "gi.gc : GaloisConnection l u", en: "A field of a Galois insertion gi: its Galois connection.", de: "Ein Feld einer Galois-Insertion gi: ihre Galois-Verbindung." },
+    { name: 'GaloisInsertion.le_l_u', kind: 'rule', sig: "gi.le_l_u b : b ≤ l (u b)", en: "A field of a Galois insertion gi: up and down again, not smaller.", de: "Ein Feld einer Galois-Insertion gi: hinauf und wieder hinunter, nicht kleiner." },
+    { name: 'GaloisInsertion.l_u_eq', kind: 'lemma', sig: "gi.l_u_eq b : l (u b) = b", en: "Proved by you in Galois Insertions: up and down, unchanged.", de: "Von dir bewiesen in „Galois-Insertionen“: hinauf und hinunter, unverändert." },
+    { name: 'GaloisInsertion.u_injective', kind: 'lemma', sig: "gi.u_injective : Function.Injective u", en: "Proved by you in Galois Insertions: u is injective.", de: "Von dir bewiesen in „Galois-Insertionen“: u ist injektiv." },
+    { name: 'GaloisInsertion.l_surjective', kind: 'lemma', sig: "gi.l_surjective : Function.Surjective l", en: "Proved by you in Galois Insertions: l is surjective.", de: "Von dir bewiesen in „Galois-Insertionen“: l ist surjektiv." },
+    { name: 'GaloisInsertion.u_le_u_iff', kind: 'lemma', sig: "gi.u_le_u_iff : u a ≤ u b ↔ a ≤ b", en: "Proved by you in Galois Insertions: u keeps and reflects the order.", de: "Von dir bewiesen in „Galois-Insertionen“: u erhält und spiegelt die Ordnung." },
+    { name: 'GaloisInsertion.l_sup_u', kind: 'lemma', sig: "gi.l_sup_u a b : l (u a ⊔ u b) = a ⊔ b", en: "Proved by you in Galois Insertions: the supremum above, from below.", de: "Von dir bewiesen in „Galois-Insertionen“: das Supremum oben, von unten." },
+    { name: 'GaloisInsertion.l_sSup_u_image', kind: 'lemma', sig: "gi.l_sSup_u_image s : l (sSup (u '' s)) = sSup s", en: "Proved by you in Galois Insertions: suprema above, from below.", de: "Von dir bewiesen in „Galois-Insertionen“: Suprema oben, von unten." },
     { name: 'mul_assoc', kind: 'rule', sig: "mul_assoc a b c : a * b * c = a * (b * c)", en: "Associative (an axiom).", de: "Assoziativ (ein Axiom)." },
     { name: 'one_mul', kind: 'rule', sig: "one_mul a : 1 * a = a", en: "1 is neutral on the left (an axiom).", de: "1 ist linksneutral (ein Axiom)." },
     { name: 'inv_mul_cancel', kind: 'rule', sig: "inv_mul_cancel a : a⁻¹ * a = 1", en: "a⁻¹ is a left inverse (an axiom).", de: "a⁻¹ ist linksinvers (ein Axiom)." },
@@ -5222,7 +5240,7 @@
   // drawing without putting back is a multi-stage experiment (each draw depends on the ones before). Since
   // 2026-12-07 (later) Binomial comes first, with Sequences in it; the side way in the middle column under
   // [0, 1], the user)
-  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms', 'Galois'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'CRT': ['Fields', 'Lattices'] }
+  const PREDS = { 'Sets': [], 'Functions': ['Sets'], 'Orders': ['Functions'], 'Lattices': ['Orders'], 'Complete': ['Lattices'], 'Galois': ['Complete'], 'Insertions': ['Galois'], 'GroupAxioms': [], 'Groups': ['GroupAxioms'], 'Homomorphisms': ['Groups'], 'Subgroups': ['Homomorphisms', 'Galois'], 'Rings': ['Groups'], 'Fields': ['Rings'], 'CRT': ['Fields', 'Lattices'] }
   // (Hypergeometric straight under Binomial since 2026-12-10, the user)
   // (the rings beside the subgroups, from the groups on; the extra world right after Galois Connections, beside
   // it, from the complete lattices: at the end its line ran past all of the algebra, the user 2026-12-26)
@@ -5290,7 +5308,7 @@
       // (the worlds before chance have no number: a sign of their own)
       const sign = /Circuits\/$/.test(w.path) ? '∧' : /Discrete\/$/.test(w.path) ? 'P' : /ENNReal\/$/.test(w.path) ? '∞' : /Unit-Interval\/$/.test(w.path) ? 'I' : '•'
       // (the worlds of chance: a sign of their own too; a two-stage tree for the stages, a ring for the coin)
-      const SIGNS = { 'Sets': '∩', 'Functions': '↦', 'Orders': '≤', 'Lattices': '⊔', 'Complete': '⊤', 'Galois': '⇄', 'GroupAxioms': '⁻¹', 'Groups': '·', 'Homomorphisms': '→', 'Subgroups': 'H', 'Rings': '+', 'Fields': '÷', 'CRT': '≡' }
+      const SIGNS = { 'Sets': '∩', 'Functions': '↦', 'Orders': '≤', 'Lattices': '⊔', 'Complete': '⊤', 'Galois': '⇄', 'Insertions': '↪', 'GroupAxioms': '⁻¹', 'Groups': '·', 'Homomorphisms': '→', 'Subgroups': 'H', 'Rings': '+', 'Fields': '÷', 'CRT': '≡' }
       const ws = slug(w)
       if (ws === 'Bernoulli') g.append(svg('circle', { cx: x, cy: y, r: r - 4, class: 'pg-map-coin' }))
       g.append(svg('text', { x, y: y + 5.5, 'text-anchor': 'middle', class: 'pg-map-n' + (/^Discrete$/.test(ws) ? ' pg-map-bf' : '') }, SIGNS[ws] ?? (/^Discrete$/.test(ws) ? 'P' : w.num || sign)))

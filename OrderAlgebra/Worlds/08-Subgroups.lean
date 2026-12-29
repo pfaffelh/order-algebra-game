@@ -345,7 +345,7 @@ exact hx
 :::
 ::::
 
-::::leanonly (label := "map_sup_subgroups") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.monotone_u, apply, exact")
+::::leanonly (label := "map_sup_subgroups") (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) (H K : Subgroup G) : (H ⊔ K).map f = H.map f ⊔ K.map f") (new := "") (uses := "GaloisConnection.l_sup, Subgroup.gc_map_comap, gc_def, Subgroup.comap_mono, GaloisInsertion.l_sSup_u_image, GaloisConnection.toGaloisInsertion, apply, exact")
 :::en
 *The image of a supremum.*
 :::
@@ -367,7 +367,7 @@ exact Subgroup.gc_map_comap f
 :::
 ::::
 
-::::leanonly (label := "le_or_exists_not_mem") (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ≤ K ∨ ∃ a ∈ H, a ∉ K") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, Subgroup.gc_map_comap, Subgroup.comap_mono, Set.image_preimage, GaloisConnection.l_sup, by_cases, exact, exfalso, intro, left, right")
+::::leanonly (label := "le_or_exists_not_mem") (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ≤ K ∨ ∃ a ∈ H, a ∉ K") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, Subgroup.gc_map_comap, Subgroup.comap_mono, GaloisInsertion.l_sSup_u_image, GaloisConnection.toGaloisInsertion, by_cases, exact, exfalso, intro, left, right")
 :::en
 *Inside, or an element outside.* `by_cases h : P` splits the proof in two cases: one with `h : P`, one with `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
 :::

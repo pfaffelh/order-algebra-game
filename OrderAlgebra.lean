@@ -6,6 +6,7 @@ import OrderAlgebra.Worlds.«01-Orders»
 import OrderAlgebra.Worlds.«02-Lattices»
 import OrderAlgebra.Worlds.«03-Complete»
 import OrderAlgebra.Worlds.«04-Galois»
+import OrderAlgebra.Worlds.«04b-Insertions»
 import OrderAlgebra.Worlds.«05-GroupAxioms»
 import OrderAlgebra.Worlds.«06-Groups»
 import OrderAlgebra.Worlds.«07-Homomorphisms»
@@ -38,7 +39,7 @@ authors := []
 *Goal.* Orders, lattices and the algebraic hierarchy are axiomatic: a few rules are given, and everything
 else is derived. In this game you derive it yourself. Each lemma you prove goes into your inventory,
 under the name it has in Mathlib, and later levels build on it: from sets and functions, element by element, to partial orders to the fixed point
-theorem of Knaster and Tarski and to Galois connections, from three group axioms to groups,
+theorem of Knaster and Tarski and to Galois connections and insertions, from three group axioms to groups,
 homomorphisms and subgroups, and on to rings, fields and ideals.
 :::
 
@@ -46,7 +47,7 @@ homomorphisms and subgroups, and on to rings, fields and ideals.
 *Ziel.* Ordnungen, Verbände und die algebraische Hierarchie sind axiomatisch: Wenige Regeln sind gegeben,
 alles Weitere wird hergeleitet. In diesem Spiel leitest du es selbst her. Jedes Lemma, das du beweist,
 kommt in dein Inventar, unter dem Namen, den es in Mathlib hat, und spätere Level bauen darauf auf: von
-Mengen und Funktionen, Element für Element, zu Halbordnungen zum Fixpunktsatz von Knaster und Tarski und zu Galois-Verbindungen, von drei
+Mengen und Funktionen, Element für Element, zu Halbordnungen zum Fixpunktsatz von Knaster und Tarski und zu Galois-Verbindungen und -Insertionen, von drei
 Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen, Körpern und Idealen.
 :::
 
@@ -256,6 +257,8 @@ dein Spielstand bleibt in deinem Browser.
 {include 1 OrderAlgebra.Worlds.«03-Complete»}
 
 {include 1 OrderAlgebra.Worlds.«04-Galois»}
+
+{include 1 OrderAlgebra.Worlds.«04b-Insertions»}
 
 {include 1 OrderAlgebra.Worlds.«05-GroupAxioms»}
 

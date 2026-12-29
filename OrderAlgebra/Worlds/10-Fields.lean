@@ -202,7 +202,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, le_bot_iff, div_mul_cancel₀, OrderHom.monotone, le_top, Antitone.comp, apply, constructor, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, le_bot_iff, div_mul_cancel₀, GaloisInsertion.u_le_u_iff, GaloisInsertion.le_l_u, OrderHom.monotone, apply, constructor, exact, intro, obtain, rw, use")
 :::en
 *Above a nonzero ideal.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
 :::
