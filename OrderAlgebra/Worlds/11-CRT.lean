@@ -55,7 +55,7 @@ decide
 :::
 ::::
 
-::::leanonly (label := "coprime_ideals_sum_one") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) : ∃ a ∈ I, ∃ b ∈ J, a + b = 1") (new := "Submodule.mem_sup") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, div_eq_mul_inv, div_mul_cancel₀, mul_comm, mul_inv_cancel₀, exact, have, rw")
+::::leanonly (label := "coprime_ideals_sum_one") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) : ∃ a ∈ I, ∃ b ∈ J, a + b = 1") (new := "Submodule.mem_sup") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, div_eq_mul_inv, div_mul_cancel₀, mul_comm, inv_mul_cancel₀, exact, have, rw")
 :::en
 *Coprime ideals.*
 :::

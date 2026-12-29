@@ -141,7 +141,7 @@ Some levels are lemmas of Mathlib, under the name given. Level by level:
   - Level 9, *Your reward: the tactic `ring`*: MIL 2.2
   - Level 14, *Boss: a Boolean ring is commutative*: a classic of algebra
 - *Fields and Ideals*
-  - Level 10, *Boss: a field has only two ideals*: Mathlib `Ideal.eq_bot_or_top`
+  - Level 11, *Boss: a field has only two ideals*: Mathlib `Ideal.eq_bot_or_top`
 :::
 ::::
 
@@ -226,7 +226,7 @@ Einige Level sind Lemmas aus Mathlib, unter dem angegebenen Namen. Level für Le
   - Level 9, *Deine Belohnung: die Taktik `ring`*: MIL 2.2
   - Level 14, *Boss: Ein Boolescher Ring ist kommutativ*: ein Klassiker der Algebra
 - *Körper und Ideale*
-  - Level 10, *Boss: Ein Körper hat nur zwei Ideale*: Mathlib `Ideal.eq_bot_or_top`
+  - Level 11, *Boss: Ein Körper hat nur zwei Ideale*: Mathlib `Ideal.eq_bot_or_top`
 :::
 ::::
 

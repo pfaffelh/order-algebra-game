@@ -1630,75 +1630,83 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 :::
 
 :::en
-*Level 2.* *Unique.*
+*Level 2.* *The inverse from the left.*
 :::
 
 :::de
-*Level 2.* *Eindeutig.*
+*Level 2.* *Das Inverse von links.*
 :::
 
 :::en
-*Level 3.* *Dividing and multiplying.*
+*Level 3.* *Unique.*
 :::
 
 :::de
-*Level 3.* *Dividieren und multiplizieren.*
+*Level 3.* *Eindeutig.*
 :::
 
 :::en
-*Level 4.* *No zero divisors.* Two cases: `by_cases ha : a = 0`.
+*Level 4.* *Dividing and multiplying.*
 :::
 
 :::de
-*Level 4.* *Keine Nullteiler.* Zwei Fälle: `by_cases ha : a = 0`.
+*Level 4.* *Dividieren und multiplizieren.*
 :::
 
 :::en
-*Level 5.* *In the ideal, zero in the quotient.*
+*Level 5.* *No zero divisors.* Two cases: `by_cases ha : a = 0`.
 :::
 
 :::de
-*Level 5.* *Im Ideal, null im Quotienten.*
+*Level 5.* *Keine Nullteiler.* Zwei Fälle: `by_cases ha : a = 0`.
 :::
 
 :::en
-*Level 6.* *The quotient map is a homomorphism.*
+*Level 6.* *In the ideal, zero in the quotient.*
 :::
 
 :::de
-*Level 6.* *Die Quotientenabbildung ist ein Homomorphismus.*
+*Level 6.* *Im Ideal, null im Quotienten.*
 :::
 
 :::en
-*Level 7.* *Computing in `ZMod 7`.* `decide` computes it.
+*Level 7.* *The quotient map is a homomorphism.*
 :::
 
 :::de
-*Level 7.* *Rechnen in `ZMod 7`.* `decide` rechnet es aus.
+*Level 7.* *Die Quotientenabbildung ist ein Homomorphismus.*
 :::
 
 :::en
-*Level 8.* *Above a nonzero ideal.*
+*Level 8.* *Computing in `ZMod 7`.* `decide` computes it.
 :::
 
 :::de
-*Level 8.* *Über einem Ideal ungleich null.*
+*Level 8.* *Rechnen in `ZMod 7`.* `decide` rechnet es aus.
 :::
 
 :::en
-*Level 9.* *An ideal with a unit.*
+*Level 9.* *Above a nonzero ideal.*
 :::
 
 :::de
-*Level 9.* *Ein Ideal mit einer Einheit.*
+*Level 9.* *Über einem Ideal ungleich null.*
 :::
 
 :::en
-*Level 10.* *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
+*Level 10.* *An ideal with a unit.*
 :::
 
 :::de
-*Level 10.* *Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`.
+*Level 10.* *Ein Ideal mit einer Einheit.*
+:::
+
+:::en
+*Level 11.* *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
+:::
+
+:::de
+*Level 11.* *Boss: Ein Körper hat nur zwei Ideale.* Ein Ideal mit einem Element `x ≠ 0` enthält `x⁻¹ * x = 1`.
 :::
 
 :::en

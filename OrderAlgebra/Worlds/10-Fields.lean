@@ -50,7 +50,36 @@ exact ha
 :::
 ::::
 
-::::leanonly (label := "field_inv_unique") (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "mul_comm") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
+::::leanonly (proof := "{K : Type} [Field K] {a : K} (h : a ≠ 0) : a⁻¹ * a = 1") (lemma := "inv_mul_cancel₀") (new := "mul_comm") (uses := "mul_comm, mul_inv_cancel₀, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, apply, exact, rw")
+:::en
+*The inverse from the left.*
+:::
+
+:::de
+*Das Inverse von links.*
+:::
+
+:::solution
+```
+rw [mul_comm]
+exact mul_inv_cancel₀ h
+```
+:::
+:::solution
+```
+rw [mul_comm, mul_inv_cancel₀ h]
+```
+:::
+:::solution
+```
+rw [mul_comm]
+apply mul_inv_cancel₀
+exact h
+```
+:::
+::::
+
+::::leanonly (label := "field_inv_unique") (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
 :::en
 *Unique.*
 :::
@@ -138,7 +167,7 @@ exact Or.inr h2
 :::
 ::::
 
-::::leanonly (label := "quotient_mk_of_mem") (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, Subgroup.sup_eq_closure, Subgroup.closure_eq, Subgroup.subset_closure, exact, rw")
+::::leanonly (label := "quotient_mk_of_mem") (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, inv_mul_cancel₀, Subgroup.sup_eq_closure, Subgroup.closure_eq, exact, rw")
 :::en
 *In the ideal, zero in the quotient.*
 :::
@@ -160,7 +189,7 @@ exact Ideal.Quotient.eq_zero_iff_mem.mpr hr
 :::
 ::::
 
-::::leanonly (label := "quotient_mk_mul") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b : R) : Ideal.Quotient.mk I (a * b) = Ideal.Quotient.mk I a * Ideal.Quotient.mk I b") (new := "") (uses := "map_mul, div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, exact, rw")
+::::leanonly (label := "quotient_mk_mul") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b : R) : Ideal.Quotient.mk I (a * b) = Ideal.Quotient.mk I a * Ideal.Quotient.mk I b") (new := "") (uses := "map_mul, div_mul_cancel₀, inv_mul_cancel₀, map_add, map_zero, exact, rw")
 :::en
 *The quotient map is a homomorphism.*
 :::
@@ -181,7 +210,7 @@ exact map_mul _ a b
 :::
 ::::
 
-::::leanonly (label := "zmod7_three_times_five") (proof := ": (3 : ZMod 7) * 5 = 1") (new := "decide") (uses := "div_mul_cancel₀, map_add, map_zero, MonoidHom.comp_apply, decide, rfl")
+::::leanonly (label := "zmod7_three_times_five") (proof := ": (3 : ZMod 7) * 5 = 1") (new := "decide") (uses := "div_mul_cancel₀, inv_mul_cancel₀, map_add, map_zero, decide, rfl")
 :::en
 *Computing in `ZMod 7`.* `decide` computes it.
 :::
@@ -202,7 +231,7 @@ rfl
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, le_bot_iff, div_mul_cancel₀, GaloisInsertion.u_le_u_iff, GaloisInsertion.le_l_u, OrderHom.monotone, apply, constructor, exact, intro, obtain, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, le_bot_iff, div_mul_cancel₀, inv_mul_cancel₀, GaloisInsertion.u_le_u_iff, GaloisInsertion.le_l_u, apply, constructor, exact, intro, obtain, rw, use")
 :::en
 *Above a nonzero ideal.*
 :::
@@ -237,7 +266,7 @@ exact le_bot_iff.mp hIJ
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) (hx : x ∈ I) (h : y * x = 1) : I = ⊤") (lemma := "Ideal.eq_top_of_unit_mem") (new := "Ideal.eq_top_iff_one, Ideal.mul_mem_left") (uses := "Ideal.eq_top_iff_one, Ideal.mul_mem_left, div_mul_cancel₀, ne_bot_of_le_ne_bot, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, exact, have, rw")
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) (hx : x ∈ I) (h : y * x = 1) : I = ⊤") (lemma := "Ideal.eq_top_of_unit_mem") (new := "Ideal.eq_top_iff_one, Ideal.mul_mem_left") (uses := "Ideal.eq_top_iff_one, Ideal.mul_mem_left, div_mul_cancel₀, inv_mul_cancel₀, ne_bot_of_le_ne_bot, Ideal.Quotient.eq_zero_iff_mem, exact, have, rw")
 :::en
 *An ideal with a unit.*
 :::
@@ -262,7 +291,7 @@ exact h1
 :::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Or.inl, Or.inr, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, div_mul_cancel₀, ne_bot_of_le_ne_bot, apply, by_cases, exact, have, left, obtain, right, rw")
+::::leanonly (proof := "{K : Type} [Field K] (I : Ideal K) : I = ⊥ ∨ I = ⊤") (lemma := "Ideal.eq_bot_or_top") (new := "") (uses := "Submodule.ne_bot_iff, Ideal.eq_top_iff_one, mul_inv_cancel₀, mul_comm, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Or.inl, inv_mul_cancel₀, Or.inr, Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, ne_bot_of_le_ne_bot, div_eq_mul_inv, apply, by_cases, exact, have, left, obtain, right, rw")
 :::en
 *Boss: a field has only two ideals.* An ideal with an element `x ≠ 0` contains `x⁻¹ * x = 1`.
 :::
@@ -315,6 +344,18 @@ right
 rw [Submodule.ne_bot_iff] at h
 obtain ⟨x, hx, hx0⟩ := h
 rw [Ideal.eq_top_iff_one, ← mul_inv_cancel₀ hx0, mul_comm]
+exact Ideal.mul_mem_left I x⁻¹ hx
+```
+:::
+:::solution
+```
+by_cases h : I = ⊥
+left
+exact h
+right
+rw [Submodule.ne_bot_iff] at h
+obtain ⟨x, hx, hx0⟩ := h
+rw [Ideal.eq_top_iff_one, ← inv_mul_cancel₀ hx0]
 exact Ideal.mul_mem_left I x⁻¹ hx
 ```
 :::
