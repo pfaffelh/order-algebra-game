@@ -324,7 +324,7 @@ exact h2
 :::
 ::::
 
-::::leanonly (label := "chinese_remainder_theorem") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, (Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y) ∧ ∀ z', Ideal.Quotient.mk I z' = Ideal.Quotient.mk I x → Ideal.Quotient.mk J z' = Ideal.Quotient.mk J y → z' - z ∈ I ⊓ J") (new := "") (uses := "chinese_remainder_exists, chinese_remainder_unique, Submodule.mem_inf, Ideal.Quotient.eq, le_sInf, sInf_le, inf_le_inf_left, inf_le_left, apply, constructor, exact, have, intro, obtain, rfl, rw, use")
+:::::leanonly (label := "chinese_remainder_theorem") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, (Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y) ∧ ∀ z', Ideal.Quotient.mk I z' = Ideal.Quotient.mk I x → Ideal.Quotient.mk J z' = Ideal.Quotient.mk J y → z' - z ∈ I ⊓ J") (new := "") (uses := "chinese_remainder_exists, chinese_remainder_unique, Submodule.mem_inf, Ideal.Quotient.eq, le_sInf, sInf_le, inf_le_inf_left, inf_le_left, apply, constructor, exact, have, intro, obtain, rfl, rw, use")
 ::::hint (anchor := "solved")
 :::en
 *Congratulations!* You have reached the end of the game. You started with sets and functions, then came orders, lattices, complete lattices and Galois connections, which kept coming back: in Galois insertions, and in subgroups and the subgroups they generate. From the group axioms you went on to homomorphisms, subgroups, rings, fields and ideals, up to the Chinese Remainder Theorem: for coprime ideals `I` and `J`, every pair of remainders comes from one element, unique modulo `I ⊓ J`. Every step was checked by Lean.
@@ -385,4 +385,4 @@ rw [Submodule.mem_inf, ← Ideal.Quotient.eq, ← Ideal.Quotient.eq, h3, h4, h1,
 exact ⟨rfl, rfl⟩
 ```
 :::
-::::
+:::::

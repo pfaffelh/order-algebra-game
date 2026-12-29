@@ -86,7 +86,7 @@ def world(f, de):
             first = f'*{word} {n}.* ' + ' '.join(texts[lang][:1])
             out.append(para(lang, '\n\n'.join([first.strip()] + texts[lang][1:])))
         for anchor, parts in tips:
-            if not parts:
+            if not parts or anchor == "solved":   # (the closing text of the game is no tip)
                 continue
             out += [para(k, '- ' + t.replace('\n', '\n  ') if '```' not in t else t) if k != 'code' else t + '\n'
                     for k, t in parts]
