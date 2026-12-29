@@ -52,11 +52,11 @@ exact ha
 
 ::::leanonly (label := "field_inv_unique") (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "mul_comm") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
 :::en
-*Unique.* `b` is `1 * b`.
+*Unique.*
 :::
 
 :::de
-*Eindeutig.* `b` ist `1 * b`.
+*Eindeutig.*
 :::
 
 :::solution
