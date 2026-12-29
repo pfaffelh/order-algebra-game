@@ -228,11 +228,11 @@ rw [add_comm (a * b), ← add_mul, neg_add_cancel, zero_mul]
 
 ::::leanonly (label := "add_sub_cancel_ring") (proof := "{R : Type} [Ring R] (a b : R) : a + b - a = b") (new := "sub_eq_add_neg") (uses := "sub_eq_add_neg, add_comm, add_assoc, neg_add_cancel, add_zero, zero_add, neg_eq_of_add_eq_zero_right, add_mul, zero_mul, mul_add, rw")
 :::en
-*Subtracting.* This holds in every commutative group, written with `+`.
+*Subtracting.* Subtraction is new here, and it is a definition: `a - b` means `a + -b`, and `sub_eq_add_neg` unfolds it. The statement holds in every commutative group, written with `+`.
 :::
 
 :::de
-*Abziehen.* Das gilt in jeder kommutativen Gruppe, mit `+` geschrieben.
+*Abziehen.* Die Subtraktion ist hier neu, und sie ist eine Definition: `a - b` bedeutet `a + -b`, und `sub_eq_add_neg` entfaltet das. Die Aussage gilt in jeder kommutativen Gruppe, mit `+` geschrieben.
 :::
 
 :::solution
