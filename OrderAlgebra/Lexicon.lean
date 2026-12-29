@@ -130,19 +130,19 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 3.* *Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
+*Level 3.* *Intersection.*
 :::
 
 :::de
-*Level 3.* *Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
+*Level 3.* *Durchschnitt.*
 :::
 
 :::en
-*Level 4.* *Union.* `Set.mem_union : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t`. For a goal `A ∨ B`, `left` leaves `A`.
+*Level 4.* *Union.*
 :::
 
 :::de
-*Level 4.* *Vereinigung.* `Set.mem_union : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t`. Bei einem Ziel `A ∨ B` lässt `left` das Ziel `A`.
+*Level 4.* *Vereinigung.*
 :::
 
 :::en
@@ -154,27 +154,27 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 6.* *Out of the union.* An assumption `h : A ∨ B` gives two cases: `obtain h | h := h`.
+*Level 6.* *Out of the union.*
 :::
 
 :::de
-*Level 6.* *Aus der Vereinigung.* Eine Annahme `h : A ∨ B` gibt zwei Fälle: `obtain h | h := h`.
+*Level 6.* *Aus der Vereinigung.*
 :::
 
 :::en
-*Level 7.* *Difference.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
+*Level 7.* *Difference.*
 :::
 
 :::de
-*Level 7.* *Differenz.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
+*Level 7.* *Differenz.*
 :::
 
 :::en
-*Level 8.* *Complement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
+*Level 8.* *Complement.*
 :::
 
 :::de
-*Level 8.* *Komplement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
+*Level 8.* *Komplement.*
 :::
 
 :::en
@@ -194,67 +194,67 @@ x ∈ ⋃₀ S   : ∃ t ∈ S, x ∈ t
 :::
 
 :::en
-*Level 11.* *Twice the complement.* `not_not : ¬¬a ↔ a`. Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
+*Level 11.* *Twice the complement.* Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
 :::
 
 :::de
-*Level 11.* *Zweimal das Komplement.* `not_not : ¬¬a ↔ a`. Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
+*Level 11.* *Zweimal das Komplement.* Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
 :::
 
 :::en
-*Level 12.* *Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
+*Level 12.* *Empty.*
 :::
 
 :::de
-*Level 12.* *Leer.* `Set.notMem_empty x : x ∉ ∅`. Aus `x ∈ ∅` folgt alles: `exfalso` macht das Ziel zu `False`.
+*Level 12.* *Leer.*
 :::
 
 :::en
-*Level 13.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+*Level 13.* *De Morgan.*
 :::
 
 :::de
-*Level 13.* *De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+*Level 13.* *De Morgan.*
 :::
 
 :::en
-*Level 14.* *Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+*Level 14.* *Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart.
 :::
 
 :::de
-*Level 14.* *Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+*Level 14.* *Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander.
 :::
 
 :::en
-*Level 15.* *Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
+*Level 15.* *Everything, or no exception.*
 :::
 
 :::de
-*Level 15.* *Alles, oder keine Ausnahme.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` behält `h x` als Annahme.
+*Level 15.* *Alles, oder keine Ausnahme.*
 :::
 
 :::en
-*Level 16.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. For a goal `∃ t, P t`, `use t` names the `t`.
+*Level 16.* *The union of a family.* `⋃₀ S` is the union of all sets in `S`.
 :::
 
 :::de
-*Level 16.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. Bei einem Ziel `∃ t, P t` nennt `use t` das `t`.
+*Level 16.* *Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`.
 :::
 
 :::en
-*Level 17.* *An indexed union.* `⋃ i, s i` is the union of the sets `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+*Level 17.* *An indexed union.* `⋃ i, s i` is the union of the sets `s i`.
 :::
 
 :::de
-*Level 17.* *Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+*Level 17.* *Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`.
 :::
 
 :::en
-*Level 18.* *In some interval `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
+*Level 18.* *In some interval `[0, n]`.*
 :::
 
 :::de
-*Level 18.* *In einem Intervall `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` schreibt um wie `rw`, auch unter einem gebundenen Namen wie dem `n` in `∃ n, …`.
+*Level 18.* *In einem Intervall `[0, n]`.*
 :::
 
 :::en
@@ -290,11 +290,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 ```
 
 :::en
-*Level 1.* *Preimage.* `f ⁻¹' U` is the set of all `x` with `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
+*Level 1.* *Preimage.* `f ⁻¹' U` is the set of all `x` with `f x ∈ U`.
 :::
 
 :::de
-*Level 1.* *Urbild.* `f ⁻¹' U` ist die Menge aller `x` mit `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
+*Level 1.* *Urbild.* `f ⁻¹' U` ist die Menge aller `x` mit `f x ∈ U`.
 :::
 
 :::en
@@ -314,19 +314,19 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 4.* *Preimage of a composition.* `Function.comp_apply : (g ∘ f) x = g (f x)`.
+*Level 4.* *Preimage of a composition.*
 :::
 
 :::de
-*Level 4.* *Urbild einer Verkettung.* `Function.comp_apply : (g ∘ f) x = g (f x)`.
+*Level 4.* *Urbild einer Verkettung.*
 :::
 
 :::en
-*Level 5.* *Image.* `f '' s` is the set of all `f x` with `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` takes the `x` and puts `f x` for `y` everywhere.
+*Level 5.* *Image.* `f '' s` is the set of all `f x` with `x ∈ s`.
 :::
 
 :::de
-*Level 5.* *Bild.* `f '' s` ist die Menge aller `f x` mit `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` nimmt das `x` und setzt überall `f x` für `y` ein.
+*Level 5.* *Bild.* `f '' s` ist die Menge aller `f x` mit `x ∈ s`.
 :::
 
 :::en
@@ -346,11 +346,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 8.* *Image of the preimage.* `Set.range f` is the set of all values: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
+*Level 8.* *Image of the preimage.* `Set.range f` is the set of all values.
 :::
 
 :::de
-*Level 8.* *Bild des Urbilds.* `Set.range f` ist die Menge aller Werte: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
+*Level 8.* *Bild des Urbilds.* `Set.range f` ist die Menge aller Werte.
 :::
 
 :::en
@@ -418,11 +418,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 :::
 
 :::en
-*Level 17.* *The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+*Level 17.* *The successor.* Injective, but `0` is no value.
 :::
 
 :::de
-*Level 17.* *Der Nachfolger.* Injektiv, aber `0` ist kein Wert. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+*Level 17.* *Der Nachfolger.* Injektiv, aber `0` ist kein Wert.
 :::
 
 :::en
@@ -530,19 +530,19 @@ Antitone f  : ∀ a b, a ≤ b → f b ≤ f a
 :::
 
 :::en
-*Level 9.* *An example in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
+*Level 9.* *An example in ℕ.*
 :::
 
 :::de
-*Level 9.* *Ein Beispiel in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
+*Level 9.* *Ein Beispiel in ℕ.*
 :::
 
 :::en
-*Level 10.* *Complements.* On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
+*Level 10.* *Complements.* On sets, `≤` is `⊆`. Mathlib calls this lemma `compl_antitone (Set X)`.
 :::
 
 :::de
-*Level 10.* *Komplemente.* Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
+*Level 10.* *Komplemente.* Auf Mengen ist `≤` dasselbe wie `⊆`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
 :::
 
 :::en
@@ -810,11 +810,11 @@ OrderHom.monotone f : a ≤ b → f a ≤ f b
 :::
 
 :::en
-*Level 12.* *Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Level 12.* *Iterating.* `f^[n]` is `f` applied `n` times.
 :::
 
 :::de
-*Level 12.* *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Level 12.* *Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt.
 :::
 
 :::en
@@ -926,11 +926,11 @@ gc_def : GaloisConnection l u ↔ ∀ a b, l a ≤ b ↔ a ≤ u b
 :::
 
 :::en
-*Level 11.* *Multiplying and dividing in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
+*Level 11.* *Multiplying and dividing in ℕ.*
 :::
 
 :::de
-*Level 11.* *Multiplizieren und Dividieren in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
+*Level 11.* *Multiplizieren und Dividieren in ℕ.*
 :::
 
 :::en
@@ -974,11 +974,11 @@ structure GaloisInsertion (l : α → β) (u : β → α) where
 :::
 
 :::en
-*Level 1.* *The identity.* `GaloisConnection.toGaloisInsertion : GaloisConnection l u → (∀ b, b ≤ l (u b)) → GaloisInsertion l u`.
+*Level 1.* *The identity.*
 :::
 
 :::de
-*Level 1.* *Die Identität.* `GaloisConnection.toGaloisInsertion : GaloisConnection l u → (∀ b, b ≤ l (u b)) → GaloisInsertion l u`.
+*Level 1.* *Die Identität.*
 :::
 
 :::en
@@ -1100,7 +1100,7 @@ inv_mul_cancel : a⁻¹ * a = 1
 :::
 
 :::en
-*Level 6.* *A bad group.* What if `1` is only neutral on the right? In `BadGroup` the elements are `true` (that is `1`) and `false`; `a * b` is `a`, and every `a⁻¹` is `1`. Then `a * b * c = a * (b * c)`, `a * 1 = a` and `a⁻¹ * a = 1` hold, but `1` is not neutral on the left. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
+*Level 6.* *A bad group.* What if `1` is only neutral on the right? In `BadGroup` the elements are `true` (that is `1`) and `false`; `a * b` is `a`, and every `a⁻¹` is `1`. Then `a * b * c = a * (b * c)`, `a * 1 = a` and `a⁻¹ * a = 1` hold, but `1` is not neutral on the left.
 
 ```
 def BadGroup := Bool
@@ -1114,7 +1114,7 @@ instance : Inv BadGroup :=
 :::
 
 :::de
-*Level 6.* *Eine schlechte Gruppe.* Was, wenn `1` nur von rechts neutral ist? In `BadGroup` sind die Elemente `true` (das ist `1`) und `false`; `a * b` ist `a`, und jedes `a⁻¹` ist `1`. Dann gelten `a * b * c = a * (b * c)`, `a * 1 = a` und `a⁻¹ * a = 1`, aber `1` ist nicht von links neutral. `bad_mul : a * b = a`, `bad_exists : ∃ a, a ≠ 1`.
+*Level 6.* *Eine schlechte Gruppe.* Was, wenn `1` nur von rechts neutral ist? In `BadGroup` sind die Elemente `true` (das ist `1`) und `false`; `a * b` ist `a`, und jedes `a⁻¹` ist `1`. Dann gelten `a * b * c = a * (b * c)`, `a * 1 = a` und `a⁻¹ * a = 1`, aber `1` ist nicht von links neutral.
 
 ```
 def BadGroup := Bool
@@ -1269,11 +1269,11 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 :::
 
 :::en
-*Level 4.* *Powers.* `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+*Level 4.* *Powers.*
 :::
 
 :::de
-*Level 4.* *Potenzen.* `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+*Level 4.* *Potenzen.*
 :::
 
 :::en
@@ -1285,11 +1285,11 @@ MonoidHom.ext : (∀ x, φ x = ψ x) → φ = ψ
 :::
 
 :::en
-*Level 6.* *Composing with the identity.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
+*Level 6.* *Composing with the identity.*
 :::
 
 :::de
-*Level 6.* *Verkettung mit der Identität.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
+*Level 6.* *Verkettung mit der Identität.*
 :::
 
 :::en
@@ -1323,11 +1323,11 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 ```
 
 :::en
-*Level 1.* *The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
+*Level 1.* *The smallest and the largest subgroup.*
 :::
 
 :::de
-*Level 1.* *Die kleinste und die größte Untergruppe.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
+*Level 1.* *Die kleinste und die größte Untergruppe.*
 :::
 
 :::en
@@ -1387,19 +1387,19 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::
 
 :::en
-*Level 9.* *The preimage is monotone.* For `f : G →* N` and a subgroup `S` of `N`, `S.comap f` is the preimage of `S`: the subgroup of `G` of all `x` with `f x ∈ S` (comap, the map against the direction of `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*Level 9.* *The preimage is monotone.* For `f : G →* N` and a subgroup `S` of `N`, `S.comap f` is the preimage of `S`: the subgroup of `G` of all `x` with `f x ∈ S` (comap, the map against the direction of `f`).
 :::
 
 :::de
-*Level 9.* *Das Urbild ist monoton.* Für `f : G →* N` und eine Untergruppe `S` von `N` ist `S.comap f` das Urbild von `S`: die Untergruppe von `G` aus allen `x` mit `f x ∈ S` (comap, die Abbildung gegen die Richtung von `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*Level 9.* *Das Urbild ist monoton.* Für `f : G →* N` und eine Untergruppe `S` von `N` ist `S.comap f` das Urbild von `S`: die Untergruppe von `G` aus allen `x` mit `f x ∈ S` (comap, die Abbildung gegen die Richtung von `f`).
 :::
 
 :::en
-*Level 10.* *Image and preimage of subgroups.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
+*Level 10.* *Image and preimage of subgroups.*
 :::
 
 :::de
-*Level 10.* *Bild und Urbild von Untergruppen.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
+*Level 10.* *Bild und Urbild von Untergruppen.*
 :::
 
 :::en
@@ -1411,19 +1411,19 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::
 
 :::en
-*Level 12.* *The generated subgroup.* `Subgroup.closure s` is the smallest subgroup that contains the set `s`. `Subgroup.closure_le H : closure s ≤ H ↔ s ⊆ H`.
+*Level 12.* *The generated subgroup.* `Subgroup.closure s` is the smallest subgroup that contains the set `s`.
 :::
 
 :::de
-*Level 12.* *Die erzeugte Untergruppe.* `Subgroup.closure s` ist die kleinste Untergruppe, die die Menge `s` enthält. `Subgroup.closure_le H : closure s ≤ H ↔ s ⊆ H`.
+*Level 12.* *Die erzeugte Untergruppe.* `Subgroup.closure s` ist die kleinste Untergruppe, die die Menge `s` enthält.
 :::
 
 :::en
-*Level 13.* *The generated subgroup, a Galois insertion.* `Subgroup.subset_closure : s ⊆ closure s`.
+*Level 13.* *The generated subgroup, a Galois insertion.*
 :::
 
 :::de
-*Level 13.* *Die erzeugte Untergruppe, eine Galois-Insertion.* `Subgroup.subset_closure : s ⊆ closure s`.
+*Level 13.* *Die erzeugte Untergruppe, eine Galois-Insertion.*
 :::
 
 :::en
@@ -1443,11 +1443,11 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 :::
 
 :::en
-*Level 16.* *Inside, or an element outside.* `by_cases h : P` splits the proof in two cases: one with `h : P`, one with `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+*Level 16.* *Inside, or an element outside.*
 :::
 
 :::de
-*Level 16.* *Enthalten, oder ein Element außerhalb.* `by_cases h : P` teilt den Beweis in zwei Fälle: einen mit `h : P`, einen mit `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+*Level 16.* *Enthalten, oder ein Element außerhalb.*
 :::
 
 :::en
@@ -1560,19 +1560,19 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 10.* *A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
+*Level 10.* *A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. Then `ring`.
 :::
 
 :::de
-*Level 10.* *Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; dann `ring`.
+*Level 10.* *Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. Dann `ring`.
 :::
 
 :::en
-*Level 11.* *Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
+*Level 11.* *Ring homomorphisms.* `f : R →+* S` respects `+` and `*`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
 :::
 
 :::de
-*Level 11.* *Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`: `map_add f a b : f (a + b) = f a + f b`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
+*Level 11.* *Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
 :::
 
 :::en
@@ -1630,11 +1630,11 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 :::
 
 :::en
-*Level 2.* *Unique.* `b` is `1 * b`.
+*Level 2.* *Unique.*
 :::
 
 :::de
-*Level 2.* *Eindeutig.* `b` ist `1 * b`.
+*Level 2.* *Eindeutig.*
 :::
 
 :::en
@@ -1654,11 +1654,11 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 :::
 
 :::en
-*Level 5.* *In the ideal, zero in the quotient.* `Ideal.Quotient.eq_zero_iff_mem : Ideal.Quotient.mk I a = 0 ↔ a ∈ I`.
+*Level 5.* *In the ideal, zero in the quotient.*
 :::
 
 :::de
-*Level 5.* *Im Ideal, null im Quotienten.* `Ideal.Quotient.eq_zero_iff_mem : Ideal.Quotient.mk I a = 0 ↔ a ∈ I`.
+*Level 5.* *Im Ideal, null im Quotienten.*
 :::
 
 :::en
@@ -1678,19 +1678,19 @@ div_eq_mul_inv  : a / b = a * b⁻¹
 :::
 
 :::en
-*Level 8.* *Above a nonzero ideal.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+*Level 8.* *Above a nonzero ideal.*
 :::
 
 :::de
-*Level 8.* *Über einem Ideal ungleich null.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+*Level 8.* *Über einem Ideal ungleich null.*
 :::
 
 :::en
-*Level 9.* *An ideal with a unit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Level 9.* *An ideal with a unit.*
 :::
 
 :::de
-*Level 9.* *Ein Ideal mit einer Einheit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Level 9.* *Ein Ideal mit einer Einheit.*
 :::
 
 :::en
@@ -1731,27 +1731,27 @@ Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J
 :::
 
 :::en
-*Level 2.* *Coprime ideals.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
+*Level 2.* *Coprime ideals.*
 :::
 
 :::de
-*Level 2.* *Teilerfremde Ideale.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
+*Level 2.* *Teilerfremde Ideale.*
 :::
 
 :::en
-*Level 3.* *Equal modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
+*Level 3.* *Equal modulo `I`.*
 :::
 
 :::de
-*Level 3.* *Gleich modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
+*Level 3.* *Gleich modulo `I`.*
 :::
 
 :::en
-*Level 4.* *Zero modulo both.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
+*Level 4.* *Zero modulo both.*
 :::
 
 :::de
-*Level 4.* *Null modulo beiden.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
+*Level 4.* *Null modulo beiden.*
 :::
 
 :::en
@@ -1771,11 +1771,11 @@ Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J
 :::
 
 :::en
-*Level 7.* *(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, and `y ∣ x` means `∃ c, x = y * c`.
+*Level 7.* *(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`.
 :::
 
 :::de
-*Level 7.* *(3) und (5) sind teilerfremd.* `Ideal.span {y}` ist das Ideal der Vielfachen von `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, und `y ∣ x` heißt `∃ c, x = y * c`.
+*Level 7.* *(3) und (5) sind teilerfremd.* `Ideal.span {y}` ist das Ideal der Vielfachen von `y`.
 :::
 
 :::en

@@ -3089,6 +3089,11 @@
     } },
       'rw rewrites only parts without a bound name (the x in ∀ x, ∃ x, fun x => …). So rw may not see a part that stands there. Take one case first, have hx := h x, or rewrite with simp_rw, once you have it.',
       'rw schreibt nur Teile ohne gebundenen Namen um (das x in ∀ x, ∃ x, fun x => …). Deshalb sieht rw einen Teil nicht, auch wenn er dasteht. Nimm erst einen Fall, have hx := h x, oder schreib mit simp_rw um, sobald du es hast.'],
+    // (rw [Submodule.ne_bot_iff] at h with h : ¬I = ⊥ from by_cases: the rule has I ≠ ⊥, the same for Lean's exact,
+    // not for rw, which looks at the signs, the user 2026-12-29)
+    [{ test: m => /Did not find an occurrence of the pattern\s*[^\n]*≠[\s\S]*in the target expression[\s\S]*¬/.test(m) },
+      'The rule has a ≠ b, the hypothesis ¬a = b: the same for Lean, but rw looks at the signs. Take the rule with .mp instead, as (Submodule.ne_bot_iff I).mp h.',
+      'Die Regel hat a ≠ b, die Annahme ¬a = b: für Lean dasselbe, aber rw schaut auf die Zeichen. Nimm die Regel stattdessen mit .mp, wie (Submodule.ne_bot_iff I).mp h.'],
     [/Did not find an occurrence of the pattern/, 'The left side of the rule does not occur in the goal as it stands.',
       'Die linke Seite der Regel kommt im Ziel so nicht vor.'],
     [/motive is not type correct/, 'rw cannot rewrite here: another part of the goal depends on this one. simp_rw can rewrite there.', 'rw kann hier nicht umschreiben: Ein anderer Teil des Ziels hängt von diesem ab. simp_rw kann dort umschreiben.'],

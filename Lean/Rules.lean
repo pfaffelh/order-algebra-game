@@ -104,6 +104,12 @@ elab "game_hovers" : tactic => do
 
 end OrderAlgebra.Hovers
 
+/-- `by_cases h : a = b`: the second case gets `h : a ≠ b`, not `h : ¬a = b` (the user, 2026-12-29: a rule with
+`≠`, as `Submodule.ne_bot_iff`, then rewrites `h`; `rw` does not see `¬a = b` as `a ≠ b`). -/
+macro_rules
+  | `(tactic| by_cases $h:ident : $a = $b) =>
+    `(tactic| open Classical in refine (dite ($a = $b) (fun $h : $a = $b => ?pos) (fun $h : $a ≠ $b => ?neg)))
+
 /-- On a goal `Monoid G`, `Group G` or `Subgroup G`: one goal per field with a proof (the game's `constructor`
 there, the user, 2026-12-28; Lean's own finds no constructor, or one for `toSubmonoid`). Fails on other goals. -/
 syntax "game_fields" : tactic

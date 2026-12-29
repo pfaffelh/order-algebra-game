@@ -306,4 +306,16 @@ rw [mul_comm, mul_inv_cancel₀ hx0] at h1
 exact h1
 ```
 :::
+:::solution
+```
+by_cases h : I = ⊥
+left
+exact h
+right
+rw [Submodule.ne_bot_iff] at h
+obtain ⟨x, hx, hx0⟩ := h
+rw [Ideal.eq_top_iff_one, ← mul_inv_cancel₀ hx0, mul_comm]
+exact Ideal.mul_mem_left I x⁻¹ hx
+```
+:::
 ::::
