@@ -3121,6 +3121,21 @@
     [/unexpected token|unexpected end of input|^expected /, 'Lean cannot read this line: a typo?', 'Lean kann diese Zeile nicht lesen: ein Tippfehler?'],
   ]
   const advice = (m, c) => { const a = ADVICE.find(([r, , , w]) => r.test(m) && (!w || (c && w(c)))); return a ? (LANG === 'de' ? a[2] : a[1]) : '' }
+  // (apply add_left_cancel (a := (-a)) before intro a, the goal ∀ a, …: "Lean does not know this name" said
+  // nothing, the user 2026-12-29: the name is bound in the goal, not yet one of the player's)
+  const bound = (m, goal) => {
+    const n = /unknown identifier [`'‘]([^`'’]+)[`'’]/i.exec(m)?.[1]
+    if (!n || /\./.test(n)) return ''
+    const t = String(goal ?? '').split('⊢').slice(1).join('⊢').trim()
+    const nm = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), w = `(?<![\\p{L}\\p{N}_'])${nm}(?![\\p{L}\\p{N}_'])`
+    if (new RegExp(`^∀\\s*[^,]*?${w}`, 'u').test(t)) return LANG === 'de'
+      ? `${n} gibt es hier noch nicht: Im Ziel ist ${n} nur gebunden, durch ∀ ${n}. Erst intro ${n} macht es zu deinem.`
+      : `There is no ${n} here yet: in the goal, ${n} is only bound, by ∀ ${n}. intro ${n} first makes it yours.`
+    if (new RegExp(`(∀|∃!?|fun|λ|⋃|⋂|∑|∏)\\s*[^,=]*?${w}`, 'u').test(t)) return LANG === 'de'
+      ? `${n} gibt es hier nicht: Im Ziel ist ${n} nur gebunden und steht nur innen, nicht als eigener Name.`
+      : `There is no ${n} here: in the goal, ${n} is only bound and stands only inside, not as a name of its own.`
+    return ''
+  }
   Object.assign(DE, { 'What Lean says': 'Was Lean sagt', 'Rows and masses': 'Zeilen und Massen' })
 
   // On a phone the proof is played without the keyboard (it would cover the screen): the input line is
@@ -4210,7 +4225,7 @@
       if (this.error) {
         // (the types of the hypotheses the failed line names, for the sentence)
         const used = new Set((this.failed ?? '').match(/[\p{L}_][\p{L}\p{N}_'₀-₉]*/gu) ?? [])
-        const msg = leanText(this.error), say = advice(msg, { types: this.vars().filter(v => used.has(v.name)).map(v => String(v.type)) })
+        const msg = leanText(this.error), say = bound(msg, this.goals?.[0]) || advice(msg, { types: this.vars().filter(v => used.has(v.name)).map(v => String(v.type)) })
         if (say) {
           const d = el('details'), sm = el('summary', '', tr('What Lean says'))
           d.append(sm, el('pre', '', msg))
