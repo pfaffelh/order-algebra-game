@@ -3845,6 +3845,13 @@
       // (an assumption h : A ∧ B or A ↔ B: also its parts, h.1 and h.2, as in exact h.2, Hypergeometric)
       const hv = this.vars().find(x => x.name === n)
       if (hv && /∧|↔/.test(hv.type)) names = projections(n, hv.type)
+      // (a rule T.f of the inventory with an assumption gi : T …: also gi.f, as in have gc := gi.gc; the user 2026-12-29:
+      // statements belong to the inventory, not to the keys of the names)
+      { const k = n.lastIndexOf('.')
+        if (!hv && k > 0) {
+          const head = n.slice(0, k), dot = this.vars().filter(x => usable(x.name) && String(x.type).trim().split(/\s/)[0] === head).map(x => `${x.name}.${n.slice(k + 1)}`)
+          if (dot.length) names = [...dot, ...names]
+        } }
       // (a theorem at a point too, `point: true`, mass_not P b: the places P {b} of the goal, so that the
       // player says where it goes; plain rw [mass_not] takes the first it finds)
       if (it.point) {
@@ -4054,16 +4061,9 @@
       // (and one whose type is the goal: gi : GaloisInsertion l u offered no exact, the user 2026-12-29)
       const target = goal.slice(goal.indexOf('⊢') + 1).trim()
       const facts = new Set(this.vars().filter(v => isFact(v.type) || String(v.type).trim() === target).map(v => v.name))
-      // (the fields and dot rules of an assumption, gi.gc, gi.le_l_u for gi : GaloisInsertion l u: a key each, from the
-      // rules of this level named after its type; gi.gc could not be had by taps, the user 2026-12-29)
-      // (each with what its card says, as its title: the user, "they bring nothing without a docstring")
-      const dots = [], tips = Object.fromEntries(this.vars().map(v => [v.name, `${v.name} : ${v.type}`]))
-      for (const v of this.vars().filter(v => usable(v.name))) {
-        const head = String(v.type).trim().split(/\s/)[0]
-        if (!/^[A-Z][\w.]*$/.test(head)) continue
-        for (const i of INVENTORY) if (i.kind !== 'tactic' && i.name.startsWith(head + '.') && !i.name.slice(head.length + 1).includes('.') && this.available(i) && (!this.uses || this.uses.has(i.name))) { const d = `${v.name}.${i.name.slice(head.length + 1)}`; dots.push(d); facts.add(d); tips[d] = `${d} = ${i.name} ${v.name}\n${i.sig ?? ''}\n${(LANG === 'de' ? i.de : i.en) ?? ''}`.trim() }
-      }
-      for (const n of [...names, ...dots, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
+      // (a name with its type, as its title)
+      const tips = Object.fromEntries(this.vars().map(v => [v.name, `${v.name} : ${v.type}`]))
+      for (const n of [...names, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
         if (!facts.has(n)) { key(n, tips[n] ?? n, () => this.putTerm(n), ' pg-key-name'); continue }
         const kb = key(n, tips[n] ?? n, () => this.tapRule({ name: n }), ' pg-key-name pg-key-fact')
         // (its choice: on a phone a line of its own under the keys; else over what is below, as at an item
