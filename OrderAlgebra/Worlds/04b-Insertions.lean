@@ -185,7 +185,7 @@ exact ⟨u b, gi.l_u_eq b⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) {a b : β} : u a ≤ u b ↔ a ≤ b") (lemma := "GaloisInsertion.u_le_u_iff") (new := "") (uses := "GaloisInsertion.gc, GaloisInsertion.le_l_u, GaloisConnection.monotone_u, gc_def, le_trans, GaloisConnection.monotone_l, GaloisConnection.toGaloisInsertion, GaloisInsertion.l_surjective, GaloisInsertion.u_injective, Set.image_preimage, apply, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{α β : Type} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) {a b : β} : u a ≤ u b ↔ a ≤ b") (lemma := "GaloisInsertion.u_le_u_iff") (new := "") (uses := "GaloisInsertion.gc, GaloisInsertion.le_l_u, GaloisConnection.monotone_u, GaloisConnection.l_u_le, gc_def, le_trans, GaloisConnection.monotone_l, GaloisConnection.le_u_l, GaloisConnection.toGaloisInsertion, GaloisInsertion.l_surjective, GaloisInsertion.u_injective, Set.image_preimage, apply, constructor, exact, have, intro, rw")
 :::en
 *`u` keeps and reflects the order.*
 :::
@@ -218,6 +218,27 @@ exact h
 intro h
 apply gi.gc.monotone_u
 exact h
+```
+:::
+:::solution
+```
+constructor
+intro h
+apply le_trans (GaloisInsertion.le_l_u gi a)
+apply le_trans (GaloisConnection.monotone_l gi.gc h)
+exact GaloisConnection.l_u_le gi.gc b
+intro h
+exact GaloisConnection.monotone_u gi.gc h
+```
+:::
+:::solution
+```
+constructor
+intro h
+have h2 := GaloisConnection.monotone_l gi.gc h
+exact le_trans (gi.le_l_u a) (le_trans h2 (gi.gc.l_u_le b))
+intro h
+exact gi.gc.monotone_u h
 ```
 :::
 ::::

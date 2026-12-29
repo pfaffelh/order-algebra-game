@@ -4056,15 +4056,16 @@
       const facts = new Set(this.vars().filter(v => isFact(v.type) || String(v.type).trim() === target).map(v => v.name))
       // (the fields and dot rules of an assumption, gi.gc, gi.le_l_u for gi : GaloisInsertion l u: a key each, from the
       // rules of this level named after its type; gi.gc could not be had by taps, the user 2026-12-29)
-      const dots = []
+      // (each with what its card says, as its title: the user, "they bring nothing without a docstring")
+      const dots = [], tips = Object.fromEntries(this.vars().map(v => [v.name, `${v.name} : ${v.type}`]))
       for (const v of this.vars().filter(v => usable(v.name))) {
         const head = String(v.type).trim().split(/\s/)[0]
         if (!/^[A-Z][\w.]*$/.test(head)) continue
-        for (const i of INVENTORY) if (i.kind !== 'tactic' && i.name.startsWith(head + '.') && !i.name.slice(head.length + 1).includes('.') && this.available(i) && (!this.uses || this.uses.has(i.name))) { const d = `${v.name}.${i.name.slice(head.length + 1)}`; dots.push(d); facts.add(d) }
+        for (const i of INVENTORY) if (i.kind !== 'tactic' && i.name.startsWith(head + '.') && !i.name.slice(head.length + 1).includes('.') && this.available(i) && (!this.uses || this.uses.has(i.name))) { const d = `${v.name}.${i.name.slice(head.length + 1)}`; dots.push(d); facts.add(d); tips[d] = `${d} = ${i.name} ${v.name}\n${i.sig ?? ''}\n${(LANG === 'de' ? i.de : i.en) ?? ''}`.trim() }
       }
       for (const n of [...names, ...dots, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
-        if (!facts.has(n)) { key(n, n, () => this.putTerm(n), ' pg-key-name'); continue }
-        const kb = key(n, n, () => this.tapRule({ name: n }), ' pg-key-name pg-key-fact')
+        if (!facts.has(n)) { key(n, tips[n] ?? n, () => this.putTerm(n), ' pg-key-name'); continue }
+        const kb = key(n, tips[n] ?? n, () => this.tapRule({ name: n }), ' pg-key-name pg-key-fact')
         // (its choice: on a phone a line of its own under the keys; else over what is below, as at an item
         // of the inventory, so that nothing moves, an agent who played it through by mouse)
         if (this.choice?.from === n) {
