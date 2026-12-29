@@ -27,6 +27,8 @@ sigs = dict(re.findall(r"\{ name: '([^']+)', kind: '(?:rule|lemma)', sig: '((?:[
 _seq = {t for t, g in sigs.items() if 'iidSequence' in g}
 NOT_EXTRA = {}
 # Only where the statement speaks of it (the user, 2026-12-28: bad_mul is no use outside the bad group's levels)
+# The type of a field, for Lean's dot after it: gi.gc.l_u_le
+FIELD_TYPE = {'GaloisInsertion.gc': 'GaloisConnection'}
 ONLY_WITH = {'bad_mul': 'BadGroup', 'bad_exists': 'BadGroup'}
 # (and a theorem Nat.… only where the statement has ℕ: Nat.add_right_cancel in a ring misleads, as it holds there too, the user 2026-12-29)
 # The natural partners of a theorem: shown with it (when earned)
@@ -96,6 +98,18 @@ for n, L in enumerate(levels):
     if L['kind'] != 'quiz' and L['has_sol'] and not L['hand']:
         text = L['sol']
         used = []
+        # (Lean's dot after a hypothesis of the statement, gi.gc.l_u_le with gi : GaloisInsertion l u: the theorems
+        # GaloisInsertion.gc and, by the type of that field, GaloisConnection.l_u_le; they were missed, 2026-12-29)
+        btype = {n: m.group(2) for m in re.finditer(r"\(([^():]+?) : ([A-Z][\w.]*)", L['proof']) for n in m.group(1).split()}
+        for t in re.findall(r"[A-Za-z_][\w'₀-₉]*(?:\.[A-Za-z_][\w'₀-₉]*)+", text):
+            ps = t.split('.')
+            if ps[0] not in btype: continue
+            ty = btype[ps[0]]
+            for q in ps[1:]:
+                if f'{ty}.{q}' not in theorems: break
+                if f'{ty}.{q}' not in used: used.append(f'{ty}.{q}')
+                ty = FIELD_TYPE.get(f'{ty}.{q}')
+                if not ty: break
         for t in re.findall(r"[A-Za-z_][\w.'₀-₉]*", text):
             # (a rule with a dot after it, le_bot_iff.mp h or foo.symm: the rule; it was missed, 2026-12-26)
             while t not in theorems and '.' in t: t = t.rsplit('.', 1)[0]

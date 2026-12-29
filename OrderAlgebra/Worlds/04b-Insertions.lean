@@ -102,7 +102,7 @@ exact hx
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [Preorder α] [PartialOrder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (b : β) : l (u b) = b") (lemma := "GaloisInsertion.l_u_eq") (new := "GaloisInsertion.gc, GaloisInsertion.le_l_u") (uses := "le_antisymm, GaloisConnection.l_u_le, GaloisInsertion.gc, GaloisInsertion.le_l_u, GaloisConnection.le_u_l, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.l_sup, GaloisConnection.monotone_u, apply, exact")
+::::leanonly (proof := "{α β : Type} [Preorder α] [PartialOrder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (b : β) : l (u b) = b") (lemma := "GaloisInsertion.l_u_eq") (new := "GaloisInsertion.gc, GaloisInsertion.le_l_u") (uses := "GaloisInsertion.gc, GaloisConnection.l_u_le, GaloisInsertion.le_l_u, le_antisymm, GaloisConnection.le_u_l, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.l_sup, GaloisConnection.monotone_u, apply, exact")
 :::en
 *Up and down, unchanged.* The fields: `gi.gc : GaloisConnection l u` and `gi.le_l_u : ∀ b, b ≤ l (u b)`.
 :::
@@ -161,7 +161,7 @@ rw [← GaloisInsertion.l_u_eq gi a, h, GaloisInsertion.l_u_eq gi b]
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [Preorder α] [PartialOrder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) : Function.Surjective l") (lemma := "GaloisInsertion.l_surjective") (new := "") (uses := "GaloisInsertion.u_injective, GaloisInsertion.l_u_eq, GaloisInsertion.gc, GaloisInsertion.le_l_u, exact, intro, use")
+::::leanonly (proof := "{α β : Type} [Preorder α] [PartialOrder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) : Function.Surjective l") (lemma := "GaloisInsertion.l_surjective") (new := "") (uses := "GaloisInsertion.l_u_eq, GaloisInsertion.u_injective, GaloisInsertion.gc, GaloisInsertion.le_l_u, GaloisConnection.toGaloisInsertion, exact, intro, use")
 :::en
 *`l` is surjective.*
 :::
@@ -185,7 +185,7 @@ exact ⟨u b, gi.l_u_eq b⟩
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) {a b : β} : u a ≤ u b ↔ a ≤ b") (lemma := "GaloisInsertion.u_le_u_iff") (new := "") (uses := "gc_def, le_trans, GaloisInsertion.le_l_u, GaloisInsertion.l_surjective, GaloisInsertion.u_injective, GaloisConnection.toGaloisInsertion, apply, constructor, exact, have, intro, rw")
+::::leanonly (proof := "{α β : Type} [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) {a b : β} : u a ≤ u b ↔ a ≤ b") (lemma := "GaloisInsertion.u_le_u_iff") (new := "") (uses := "GaloisInsertion.gc, GaloisInsertion.le_l_u, GaloisConnection.monotone_u, gc_def, le_trans, GaloisConnection.monotone_l, GaloisConnection.toGaloisInsertion, GaloisInsertion.l_surjective, GaloisInsertion.u_injective, Set.image_preimage, apply, constructor, exact, have, intro, rw")
 :::en
 *`u` keeps and reflects the order.*
 :::
@@ -222,7 +222,7 @@ exact h
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [Lattice α] [Lattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (a b : β) : l (u a ⊔ u b) = a ⊔ b") (lemma := "GaloisInsertion.l_sup_u") (new := "") (uses := "GaloisConnection.l_sup, GaloisInsertion.gc, GaloisInsertion.l_u_eq, GaloisConnection.toGaloisInsertion, gc_def, GaloisInsertion.u_le_u_iff, GaloisInsertion.l_surjective, rw")
+::::leanonly (proof := "{α β : Type} [Lattice α] [Lattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (a b : β) : l (u a ⊔ u b) = a ⊔ b") (lemma := "GaloisInsertion.l_sup_u") (new := "") (uses := "GaloisInsertion.gc, GaloisConnection.l_sup, GaloisInsertion.l_u_eq, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, rw")
 :::en
 *The supremum above, from below.*
 :::
@@ -249,7 +249,7 @@ rw [GaloisConnection.l_sup (GaloisInsertion.gc gi), GaloisInsertion.l_u_eq gi a,
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [CompleteLattice α] [CompleteLattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (s : Set β) : l (sSup (u '' s)) = sSup s") (lemma := "GaloisInsertion.l_sSup_u_image") (new := "") (uses := "le_antisymm, gc_def, sSup_le, le_sSup, le_trans, GaloisInsertion.u_le_u_iff, GaloisConnection.toGaloisInsertion, GaloisConnection.l_sup, GaloisInsertion.l_sup_u, apply, exact, have, intro, obtain, rfl, rw")
+::::leanonly (proof := "{α β : Type} [CompleteLattice α] [CompleteLattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (s : Set β) : l (sSup (u '' s)) = sSup s") (lemma := "GaloisInsertion.l_sSup_u_image") (new := "") (uses := "GaloisInsertion.gc, GaloisConnection.monotone_u, GaloisInsertion.l_u_eq, GaloisConnection.monotone_l, GaloisConnection.l_u_le, le_antisymm, gc_def, sSup_le, le_sSup, le_trans, GaloisConnection.le_u_l, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.l_sup, GaloisInsertion.l_sup_u, apply, exact, have, intro, obtain, rfl, rw")
 :::en
 *Boss: suprema above, from below.* This is how Mathlib gets a complete lattice on `β` from one on `α`.
 :::
