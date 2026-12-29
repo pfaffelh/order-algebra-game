@@ -186,6 +186,14 @@ theorem add_self_eq_zero_of_mul_self {R : Type*} [Ring R] (hsq : ∀ a : R, a * 
 
 /-! ## The Chinese Remainder Theorem -/
 
+/-- Half of the solution (a level of *The Chinese Remainder Theorem*). -/
+theorem chinese_remainder_half {R : Type*} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) :
+    Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x := by
+  rw [Ideal.Quotient.eq]
+  have e : x * b + y * a - x = (y - x) * a + x * (a + b - 1) := by ring
+  rw [e, hab, sub_self, mul_zero, add_zero]
+  exact Ideal.mul_mem_left I (y - x) ha
+
 /-- Existence (a level of *The Chinese Remainder Theorem*). -/
 theorem chinese_remainder_exists {R : Type*} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) :
     ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y := by

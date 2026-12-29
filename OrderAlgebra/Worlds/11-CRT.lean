@@ -133,7 +133,7 @@ rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem]
 :::
 ::::
 
-::::leanonly (label := "half_of_the_solution") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self, eq_sub_of_add_eq', eq_sub_of_add_eq, Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, eq_sub_of_add_eq', Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right, zero_mul, zero_add, eq_sub_of_add_eq, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, sub_eq_zero, apply, exact, have, ring, rw")
+::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (lemma := "chinese_remainder_half") (new := "sub_self, eq_sub_of_add_eq', eq_sub_of_add_eq, Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, eq_sub_of_add_eq', Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right, zero_mul, zero_add, eq_sub_of_add_eq, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, sub_eq_zero, apply, exact, have, ring, rw")
 :::en
 *Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
 :::
@@ -189,7 +189,7 @@ exact Ideal.mul_mem_right y I ha
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, eq_sub_of_add_eq', Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right, eq_sub_of_add_eq, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, apply, constructor, exact, have, obtain, ring, rw, simp_rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, eq_sub_of_add_eq', Ideal.add_mem, Ideal.neg_mem_iff, Ideal.mul_mem_right, eq_sub_of_add_eq, chinese_remainder_half, add_comm, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, apply, constructor, exact, have, obtain, ring, rw, simp_rw, use")
 :::en
 *Existence.*
 :::
@@ -264,9 +264,22 @@ rw [Ideal.neg_mem_iff]
 exact Ideal.mul_mem_right y J hb
 ```
 :::
+:::solution
+```
+rw [Ideal.eq_top_iff_one, Submodule.mem_sup] at h
+obtain ⟨a, ha, b, hb, hab⟩ := h
+use x * b + y * a
+constructor
+exact chinese_remainder_half I a b x y ha hab
+rw [add_comm]
+apply chinese_remainder_half J b a y x hb
+rw [add_comm]
+exact hab
+```
+:::
 ::::
 
-::::leanonly (label := "coprime_three_five") (proof := ": Ideal.span {(3 : ℤ)} ⊔ Ideal.span {5} = ⊤") (new := "Ideal.mem_span_singleton") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.mem_span_singleton, chinese_remainder_exists, Ideal.Quotient.eq, div_eq_mul_inv, div_mul_cancel₀, constructor, exact, rfl, rw, use")
+::::leanonly (label := "coprime_three_five") (proof := ": Ideal.span {(3 : ℤ)} ⊔ Ideal.span {5} = ⊤") (new := "Ideal.mem_span_singleton") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.mem_span_singleton, chinese_remainder_exists, chinese_remainder_half, div_eq_mul_inv, div_mul_cancel₀, constructor, exact, rfl, rw, use")
 :::en
 *(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`.
 :::
@@ -297,7 +310,7 @@ exact ⟨6, Ideal.mem_span_singleton.mpr ⟨2, rfl⟩, -5, Ideal.mem_span_single
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) {z z' : R} (h1 : Ideal.Quotient.mk I z = Ideal.Quotient.mk I z') (h2 : Ideal.Quotient.mk J z = Ideal.Quotient.mk J z') : z - z' ∈ I ⊓ J") (lemma := "chinese_remainder_unique") (new := "") (uses := "Submodule.mem_inf, Ideal.Quotient.eq, chinese_remainder_exists, le_sInf, sInf_le, inf_le_inf_left, constructor, exact, rw")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) {z z' : R} (h1 : Ideal.Quotient.mk I z = Ideal.Quotient.mk I z') (h2 : Ideal.Quotient.mk J z = Ideal.Quotient.mk J z') : z - z' ∈ I ⊓ J") (lemma := "chinese_remainder_unique") (new := "") (uses := "Submodule.mem_inf, Ideal.Quotient.eq, chinese_remainder_exists, chinese_remainder_half, le_sInf, sInf_le, constructor, exact, rw")
 :::en
 *Uniqueness.*
 :::
@@ -327,13 +340,13 @@ exact h2
 :::::leanonly (label := "chinese_remainder_theorem") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, (Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y) ∧ ∀ z', Ideal.Quotient.mk I z' = Ideal.Quotient.mk I x → Ideal.Quotient.mk J z' = Ideal.Quotient.mk J y → z' - z ∈ I ⊓ J") (new := "") (uses := "chinese_remainder_exists, chinese_remainder_unique, Submodule.mem_inf, Ideal.Quotient.eq, le_sInf, sInf_le, inf_le_inf_left, inf_le_left, apply, constructor, exact, have, intro, obtain, rfl, rw, use")
 ::::hint (anchor := "solved")
 :::en
-*Congratulations!* You have reached the end of the game. You started with sets and functions, then came orders, lattices, complete lattices and Galois connections, which kept coming back: in Galois insertions, and in subgroups and the subgroups they generate. From the group axioms you went on to homomorphisms, subgroups, rings, fields and ideals, up to the Chinese Remainder Theorem: for coprime ideals `I` and `J`, every pair of remainders comes from one element, unique modulo `I ⊓ J`. Every step was checked by Lean.
+*Congratulations!* You have reached the end of the game. Every step was checked by Lean.
 
 Thank you for playing!
 :::
 
 :::de
-*Glückwunsch!* Du bist am Ende des Spiels angekommen. Du hast mit Mengen und Abbildungen begonnen, dann kamen Ordnungen, Verbände, vollständige Verbände und Galois-Verbindungen, die immer wieder auftauchten: in Galois-Insertionen und bei Untergruppen und den Untergruppen, die sie erzeugen. Von den Gruppenaxiomen ging es weiter zu Homomorphismen, Untergruppen, Ringen, Körpern und Idealen, bis zum Chinesischen Restsatz: Für teilerfremde Ideale `I` und `J` kommt jedes Paar von Resten von einem Element, eindeutig modulo `I ⊓ J`. Jeden Schritt hat Lean geprüft.
+*Glückwunsch!* Du bist am Ende des Spiels angekommen. Jeden Schritt hat Lean geprüft.
 
 Danke fürs Spielen!
 :::
