@@ -2945,7 +2945,7 @@
   }
   // (and a statement by its name, gc : GaloisConnection l u or h : Tendsto f l₁ l₂: rw [gc_def] at gc by
   // taps too; without it the choice had no `rw at gc`, the user 2026-12-26)
-  const isFact = type => /[=≠≤≥<>↔∧∨¬∃∀∈∉⊆]|\bTrue\b|\bFalse\b|^IsProbabilityMeasure\b|\.Nodup\b|^(?:Filter\.)?(?:GaloisConnection|Monotone|Antitone|StrictMono|StrictAnti|MonotoneOn|AntitoneOn|Function\.(?:Injective|Surjective|Bijective|LeftInverse|RightInverse)|Tendsto|Continuous|ContinuousAt|ContinuousOn|IsLUB|IsGLB|IsLeast|IsGreatest|IsOpen|IsClosed|IsCompact|Odd|Even|Nat\.Prime|Prime)\b/.test(String(type).replace(/ℝ≥0∞?/g, '').trim())
+  const isFact = type => /[=≠≤≥<>↔∧∨¬∃∀∈∉⊆]|\bTrue\b|\bFalse\b|^IsProbabilityMeasure\b|\.Nodup\b|^(?:Filter\.)?(?:GaloisConnection|GaloisInsertion|Monotone|Antitone|StrictMono|StrictAnti|MonotoneOn|AntitoneOn|Function\.(?:Injective|Surjective|Bijective|LeftInverse|RightInverse)|Tendsto|Continuous|ContinuousAt|ContinuousOn|IsLUB|IsGLB|IsLeast|IsGreatest|IsOpen|IsClosed|IsCompact|Odd|Even|Nat\.Prime|Prime)\b/.test(String(type).replace(/ℝ≥0∞?/g, '').trim())
   const leanText = m => m.replace(/MeasureTheory\.(?:DiscreteMeasure\.|Measure\.)?/g, '').replace(/OrderAlgebra\./g, '').replace(/↑I/g, 'I')
   // Hovering over a part of a goal (or tapping it) shows what Lean knows about it, as in VS Code: its
   // type, its form with the implicit arguments, and the docstring of its constant. The bridge sends the
@@ -4049,7 +4049,9 @@
       const nums = numType ? [...new Set(['0', '1', '2', ...(goal.match(/(?<![\w₀-₉.])\d+(?![\w₀-₉])/g) ?? [])])].slice(0, 5) : [...new Set(goal.match(/(?<![\w₀-₉.^\[])\d+(?![\w₀-₉\]])/g) ?? [])].slice(0, 3)
       // (a name of a fact, a hypothesis as h : P true = Q true, is used as a theorem of the inventory:
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
-      const facts = new Set(this.vars().filter(v => isFact(v.type)).map(v => v.name))
+      // (and one whose type is the goal: gi : GaloisInsertion l u offered no exact, the user 2026-12-29)
+      const target = goal.slice(goal.indexOf('⊢') + 1).trim()
+      const facts = new Set(this.vars().filter(v => isFact(v.type) || String(v.type).trim() === target).map(v => v.name))
       for (const n of [...names, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
         if (!facts.has(n)) { key(n, n, () => this.putTerm(n), ' pg-key-name'); continue }
         const kb = key(n, n, () => this.tapRule({ name: n }), ' pg-key-name pg-key-fact')
