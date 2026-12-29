@@ -1544,11 +1544,11 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 8.* *Subtracting.* This holds in every commutative group, written with `+`.
+*Level 8.* *Subtracting.* Subtraction is new here, and it is a definition: `a - b` means `a + -b`, and `sub_eq_add_neg` unfolds it. The statement holds in every commutative group, written with `+`.
 :::
 
 :::de
-*Level 8.* *Abziehen.* Das gilt in jeder kommutativen Gruppe, mit `+` geschrieben.
+*Level 8.* *Abziehen.* Die Subtraktion ist hier neu, und sie ist eine Definition: `a - b` bedeutet `a + -b`, und `sub_eq_add_neg` entfaltet das. Die Aussage gilt in jeder kommutativen Gruppe, mit `+` geschrieben.
 :::
 
 :::en
@@ -1584,11 +1584,11 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 13.* *Boss: a Boolean ring.* Look at `(a + a) * (a + a)` and `(a + b) * (a + b)`. Without `ring`: it knows only commutative rings.
+*Level 13.* *Boss: a Boolean ring.* Without `ring`: it knows only commutative rings.
 :::
 
 :::de
-*Level 13.* *Boss: ein Boolescher Ring.* Schau dir `(a + a) * (a + a)` und `(a + b) * (a + b)` an. Ohne `ring`: Es kennt nur kommutative Ringe.
+*Level 13.* *Boss: ein Boolescher Ring.* Ohne `ring`: Es kennt nur kommutative Ringe.
 :::
 
 :::en

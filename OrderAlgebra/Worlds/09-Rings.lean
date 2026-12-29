@@ -346,7 +346,7 @@ exact h2
 :::
 ::::
 
-::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw, +add_comm")
+::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw, -ring, +add_comm")
 :::en
 *Boss: a Boolean ring.* Without `ring`: it knows only commutative rings.
 :::
@@ -395,6 +395,30 @@ rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (
 apply add_right_cancel (b := b * a)
 rw [two (b * a)]
 exact h2
+```
+:::
+:::solution
+```
+constructor
+intro a
+have h1 := hsq (a + a)
+rw [add_mul, mul_add, hsq a] at h1
+apply add_left_cancel (a := a + a)
+rw [h1, add_zero]
+intro a b
+have h3 := hsq (a * b + a * b)
+rw [add_mul, mul_add, hsq (a * b)] at h3
+have hab : a * b + a * b = 0
+apply add_left_cancel (a := a * b + a * b)
+rw [h3, add_zero]
+have h1 := hsq (a + b)
+rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
+have h2 : a * b + b * a = 0
+apply add_left_cancel (a := a)
+apply add_right_cancel (b := b)
+rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
+apply add_left_cancel (a := a * b)
+rw [hab, h2]
 ```
 :::
 ::::
