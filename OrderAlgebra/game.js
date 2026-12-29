@@ -3895,7 +3895,14 @@
       { const k = n.lastIndexOf('.')
         if (!hv && k > 0) {
           const head = n.slice(0, k), dot = this.vars().filter(x => usable(x.name) && String(x.type).trim().split(/\s/)[0] === head).map(x => `${x.name}.${n.slice(k + 1)}`)
-          if (dot.length) names = [...dot, ...names]
+          // (and a proved rule of that type in the inventory, Subgroup.gi G : GaloisInsertion …, as its argument:
+          // rw [GaloisInsertion.l_sup_u (Subgroup.gi G)]; a second rule tapped went in after a comma, the user 2026-12-29)
+          const vs = new Set(this.vars().map(x => x.name))
+          const args = INVENTORY.filter(i => i.kind !== 'tactic' && i.name !== n && i.sig && this.available(i) && (!this.uses || this.uses.has(i.name))).flatMap(i => {
+            const m = /^(.+?)\s+:\s+(\S+)/.exec(i.sig), toks = m ? m[1].trim().split(/\s+/) : []
+            return m && m[2] === head && toks[0] === i.name && toks.slice(1).every(t => vs.has(t)) ? [toks.length > 1 ? `${n} (${toks.join(' ')})` : `${n} ${i.name}`] : []
+          })
+          names = [...dot, ...args, ...names]
         } }
       // (a theorem at a point too, `point: true`, mass_not P b: the places P {b} of the goal, so that the
       // player says where it goes; plain rw [mass_not] takes the first it finds)
