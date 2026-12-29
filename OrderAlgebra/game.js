@@ -2836,6 +2836,10 @@
     const used = new Set(taken), names = [], bound = []
     const pick = (...want) => freshIn(used, ...want)
     let t = type.trim()
+    // (y ∈ f '' s and y ∈ Set.range f are an ∃ underneath: ⟨x, hx, rfl⟩ and ⟨x, rfl⟩; the tap said there was nothing to take
+    // apart, the user 2026-12-29)
+    { const img = /^(\S+)\s*∈\s*.+\s''\s*.+$/.exec(t), rng = /^(\S+)\s*∈\s*Set\.range\b/.exec(t)
+      if (img || rng) { const x = pick('x', 'c', 'y', 'z'), hx = pick('h' + x), e = pick('h' + x + '2', 'he'); return img ? [`⟨${x}, ${hx}, rfl⟩`, `⟨${x}, ${hx}, ${e}⟩`] : [`⟨${x}, rfl⟩`, `⟨${x}, ${e}⟩`] } }
     // (an ∨: one case each, obtain h | h := h, the assumption's own name for both; an equation with a name
     // on one side also rfl, as in obtain rfl | hx := hx, the agent who played it through)
     const or = topSplit(t, '∨')

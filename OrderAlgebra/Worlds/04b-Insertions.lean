@@ -270,7 +270,7 @@ rw [GaloisConnection.l_sup (GaloisInsertion.gc gi), GaloisInsertion.l_u_eq gi a,
 :::
 ::::
 
-::::leanonly (proof := "{α β : Type} [CompleteLattice α] [CompleteLattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (s : Set β) : l (sSup (u '' s)) = sSup s") (lemma := "GaloisInsertion.l_sSup_u_image") (new := "") (uses := "GaloisInsertion.gc, GaloisConnection.monotone_u, GaloisInsertion.l_u_eq, GaloisConnection.monotone_l, GaloisConnection.l_u_le, le_antisymm, gc_def, sSup_le, le_sSup, le_trans, GaloisConnection.le_u_l, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.l_sup, GaloisInsertion.l_sup_u, apply, exact, have, intro, obtain, rfl, rw")
+::::leanonly (proof := "{α β : Type} [CompleteLattice α] [CompleteLattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (s : Set β) : l (sSup (u '' s)) = sSup s") (lemma := "GaloisInsertion.l_sSup_u_image") (new := "") (uses := "GaloisInsertion.gc, GaloisConnection.monotone_u, GaloisInsertion.l_u_eq, GaloisConnection.monotone_l, GaloisConnection.l_u_le, le_antisymm, gc_def, sSup_le, le_sSup, le_trans, Set.mem_image, GaloisConnection.le_u_l, Set.mem_preimage, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.l_sup, GaloisInsertion.l_sup_u, apply, exact, have, intro, obtain, rfl, rw")
 :::en
 *Boss: suprema above, from below.*
 :::
@@ -309,6 +309,28 @@ apply sSup_le
 intro b hb
 rw [← gi.l_u_eq b]
 apply gi.gc.monotone_l
+apply le_sSup
+exact ⟨b, hb, rfl⟩
+```
+:::
+:::solution
+```
+apply le_antisymm
+have h2 := gi.gc
+rw [gc_def] at h2
+rw [h2]
+apply sSup_le
+intro b hb
+rw [← h2]
+apply le_sSup
+rw [Set.mem_image] at hb
+obtain ⟨c, hc, rfl⟩ := hb
+rw [GaloisInsertion.l_u_eq gi c]
+exact hc
+apply sSup_le
+intro b hb
+rw [← GaloisInsertion.l_u_eq gi b]
+apply GaloisConnection.monotone_l gi.gc
 apply le_sSup
 exact ⟨b, hb, rfl⟩
 ```
