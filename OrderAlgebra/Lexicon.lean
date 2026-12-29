@@ -1030,11 +1030,11 @@ structure GaloisInsertion (l : α → β) (u : β → α) where
 :::
 
 :::en
-*Level 8.* *Boss: suprema above, from below.* This is how Mathlib gets a complete lattice on `β` from one on `α`.
+*Level 8.* *Boss: suprema above, from below.*
 :::
 
 :::de
-*Level 8.* *Boss: Suprema oben, von unten.* So bekommt Mathlib einen vollständigen Verband auf `β` aus einem auf `α`.
+*Level 8.* *Boss: Suprema oben, von unten.*
 :::
 
 :::en

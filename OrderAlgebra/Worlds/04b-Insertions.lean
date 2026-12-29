@@ -272,11 +272,11 @@ rw [GaloisConnection.l_sup (GaloisInsertion.gc gi), GaloisInsertion.l_u_eq gi a,
 
 ::::leanonly (proof := "{α β : Type} [CompleteLattice α] [CompleteLattice β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) (s : Set β) : l (sSup (u '' s)) = sSup s") (lemma := "GaloisInsertion.l_sSup_u_image") (new := "") (uses := "GaloisInsertion.gc, GaloisConnection.monotone_u, GaloisInsertion.l_u_eq, GaloisConnection.monotone_l, GaloisConnection.l_u_le, le_antisymm, gc_def, sSup_le, le_sSup, le_trans, GaloisConnection.le_u_l, GaloisConnection.toGaloisInsertion, Set.image_preimage, GaloisConnection.l_sup, GaloisInsertion.l_sup_u, apply, exact, have, intro, obtain, rfl, rw")
 :::en
-*Boss: suprema above, from below.* This is how Mathlib gets a complete lattice on `β` from one on `α`.
+*Boss: suprema above, from below.*
 :::
 
 :::de
-*Boss: Suprema oben, von unten.* So bekommt Mathlib einen vollständigen Verband auf `β` aus einem auf `α`.
+*Boss: Suprema oben, von unten.*
 :::
 
 :::solution
