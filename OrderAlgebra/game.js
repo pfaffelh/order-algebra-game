@@ -3182,6 +3182,10 @@
       c => c.types.some(t => /\s[≤⊆]\s/.test(t))],
     [/declaration has metavariables/, 'Lean cannot fill in everything in this line: an argument is missing, or one stands where Lean finds it itself. The statement of the rule (Show statements) says which arguments come in front.',
       'Lean kann in dieser Zeile nicht alles ausfüllen: Ein Argument fehlt, oder eines steht dort, wo Lean es selbst findet. Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen.'],
+    // (rw [GaloisInsertion.l_sup_u]: its left side starts with the map l, unknown to Lean until the rule gets its
+    // insertion; Lean's "pattern is a metavariable" said nothing, the user 2026-12-29)
+    [/pattern to be substituted is a metavariable/, 'Lean does not know which map the rule is about: give it its Galois connection or insertion, as in rw [GaloisConnection.l_sup gc].',
+      'Lean weiß nicht, um welche Abbildung es in der Regel geht: Gib ihr ihre Galois-Verbindung oder -Insertion mit, wie in rw [GaloisConnection.l_sup gc].'],
     [/unexpected token|unexpected end of input|^expected /, 'Lean cannot read this line: a typo?', 'Lean kann diese Zeile nicht lesen: ein Tippfehler?'],
   ]
   const advice = (m, c) => { const a = ADVICE.find(([r, , , w]) => r.test(m) && (!w || (c && w(c)))); return a ? (LANG === 'de' ? a[2] : a[1]) : '' }

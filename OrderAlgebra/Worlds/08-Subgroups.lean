@@ -458,7 +458,7 @@ exact Subgroup.subset_closure hx
 :::
 ::::
 
-::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ⊔ K = Subgroup.closure ((H : Set G) ∪ (K : Set G))") (lemma := "Subgroup.sup_eq_closure") (new := "") (uses := "GaloisInsertion.l_sup_u, Subgroup.gi, Subgroup.subset_closure, Subgroup.closure_le, Subgroup.mem_map, Subgroup.mem_comap, rw")
+::::leanonly (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ⊔ K = Subgroup.closure ((H : Set G) ∪ (K : Set G))") (lemma := "Subgroup.sup_eq_closure") (new := "") (uses := "GaloisInsertion.l_sup_u, Subgroup.gi, GaloisConnection.l_sup, Subgroup.gc_closure_coe, Subgroup.closure_eq, Subgroup.subset_closure, Subgroup.closure_le, Subgroup.mem_map, Subgroup.mem_comap, rw")
 :::en
 *The supremum of two subgroups.*
 :::
@@ -475,6 +475,17 @@ rw [← GaloisInsertion.l_sup_u (Subgroup.gi G) H K]
 :::solution
 ```
 rw [← GaloisInsertion.l_sup_u (Subgroup.gi G)]
+```
+:::
+:::solution
+```
+rw [GaloisInsertion.l_sup_u (Subgroup.gi G)]
+```
+:::
+:::solution
+```
+rw [GaloisConnection.l_sup Subgroup.gc_closure_coe]
+rw [Subgroup.closure_eq, Subgroup.closure_eq]
 ```
 :::
 ::::
