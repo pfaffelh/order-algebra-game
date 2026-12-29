@@ -138,7 +138,7 @@ exact Or.inr h2
 :::
 ::::
 
-::::leanonly (label := "quotient_mk_of_mem") (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, Subgroup.mem_map, Subgroup.mem_comap, Subgroup.comap_mono, exact, rw")
+::::leanonly (label := "quotient_mk_of_mem") (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, Subgroup.sup_eq_closure, Subgroup.closure_eq, Subgroup.subset_closure, exact, rw")
 :::en
 *In the ideal, zero in the quotient.* `Ideal.Quotient.eq_zero_iff_mem : Ideal.Quotient.mk I a = 0 ↔ a ∈ I`.
 :::

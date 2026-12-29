@@ -130,7 +130,7 @@ Some levels are lemmas of Mathlib, under the name given. Level by level:
   - Level 7, *The kernel, closed under inverses*: FM 7.2
   - Level 8, *Build the kernel*: FM 7.2
   - Level 9, *The preimage is monotone*: FM 7.2, MIL 9.1
-  - Level 13, *Boss: a union of two subgroups*: a classic of algebra
+  - Level 17, *Boss: a union of two subgroups*: a classic of algebra
 - *Rings*
   - Level 1, *Zero on the right*: MIL 2.2
   - Level 2, *Cancelling*: MIL 2.2
@@ -215,7 +215,7 @@ Einige Level sind Lemmas aus Mathlib, unter dem angegebenen Namen. Level für Le
   - Level 7, *Der Kern, abgeschlossen unter Inversen*: FM 7.2
   - Level 8, *Bau den Kern*: FM 7.2
   - Level 9, *Das Urbild ist monoton*: FM 7.2, MIL 9.1
-  - Level 13, *Boss: eine Vereinigung zweier Untergruppen*: ein Klassiker der Algebra
+  - Level 17, *Boss: eine Vereinigung zweier Untergruppen*: ein Klassiker der Algebra
 - *Ringe*
   - Level 1, *Null von rechts*: MIL 2.2
   - Level 2, *Kürzen*: MIL 2.2

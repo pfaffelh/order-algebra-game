@@ -106,7 +106,7 @@ rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
 :::
 ::::
 
-::::leanonly (label := "zero_modulo_both") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (z : R) : Ideal.Quotient.mk I z = 0 ∧ Ideal.Quotient.mk J z = 0 ↔ z ∈ I ⟦⊓ ‖ ⊓, ⊔⟧ J") (new := "Submodule.mem_inf") (uses := "Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq, Subgroup.mem_map, rw")
+::::leanonly (label := "zero_modulo_both") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (z : R) : Ideal.Quotient.mk I z = 0 ∧ Ideal.Quotient.mk J z = 0 ↔ z ∈ I ⟦⊓ ‖ ⊓, ⊔⟧ J") (new := "Submodule.mem_inf") (uses := "Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq, Subgroup.sup_eq_closure, rw")
 :::en
 *Zero modulo both.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
 :::
@@ -133,7 +133,7 @@ rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.eq_zero_iff_mem]
 :::
 ::::
 
-::::leanonly (label := "half_of_the_solution") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, sub_eq_zero, exact, have, ring, rw")
+::::leanonly (label := "half_of_the_solution") (proof := "{R : Type} [CommRing R] (I : Ideal R) (a b x y : R) (ha : a ∈ I) (hab : a + b = 1) : Ideal.Quotient.mk I (x * b + y * a) = Ideal.Quotient.mk I x") (new := "sub_self") (uses := "Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, sub_eq_zero, exact, have, ring, rw")
 :::en
 *Half of the solution.* `have e : A = B` takes the equation as a goal of its own first.
 :::
@@ -165,7 +165,7 @@ exact Ideal.mul_mem_left I (y - x) ha
 :::
 ::::
 
-::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.mem_map, constructor, exact, have, obtain, ring, rw, use")
+::::leanonly (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) (x y : R) : ∃ z, Ideal.Quotient.mk I z = Ideal.Quotient.mk I x ∧ Ideal.Quotient.mk J z = Ideal.Quotient.mk J y") (lemma := "chinese_remainder_exists") (new := "") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.Quotient.eq, sub_self, mul_zero, add_zero, Ideal.mul_mem_left, zero_mul, zero_add, sub_eq_zero, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq_zero_iff_mem, Subgroup.sup_eq_closure, constructor, exact, have, obtain, ring, rw, use")
 :::en
 *Existence.*
 :::
