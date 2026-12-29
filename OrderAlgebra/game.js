@@ -3738,7 +3738,9 @@
           const ns = introNames(tgt, this.vars().map(v => v.name))
           return this.put(`intro ${ns.length ? ns.join(' ') : this.fresh('h', 'h2', 'h3')}`)
         }
-        case 'have': return this.put(`have ${this.fresh('h2', 'h3', 'h4')} := `)
+        // (both forms, have h2 : P (P a goal of its own) and have h2 := t: the tap gave only :=, and have hb : b = 1 - a
+        // was not to be had by taps, the user 2026-12-29)
+        case 'have': { const n = this.fresh('h2', 'h3', 'h4'); return ask([`have ${n} : `, `have ${n} := `], o => o + '…') }
         // (a name not taken, h or h2, …: by_cases h with an h of the statement hid it, the user 2026-12-28)
         case 'by_cases': return this.put(`by_cases ${this.fresh('h', 'h2', 'h3', 'h4')} : `)
         case 'rw': return this.put('rw [')
