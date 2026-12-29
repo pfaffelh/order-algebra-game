@@ -265,11 +265,11 @@ ring
 
 ::::leanonly (label := "sum_odd_eq_sq") (proof := "(n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2") (new := "Finset.sum_range_zero, Finset.sum_range_succ") (uses := "Finset.sum_range_zero, Finset.sum_range_succ, sub_eq_add_neg, neg_mul, neg_neg, neg_eq_of_add_eq_zero_right, induction', rfl, ring, rw")
 :::en
-*A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; then `ring`.
+*A finite sum.* `∑ i ∈ Finset.range n, a i` is `a 0 + … + a (n - 1)`. Then `ring`.
 :::
 
 :::de
-*Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. `Finset.sum_range_zero : ∑ i ∈ Finset.range 0, a i = 0`, `Finset.sum_range_succ : ∑ i ∈ Finset.range (n + 1), a i = ∑ i ∈ Finset.range n, a i + a n`; dann `ring`.
+*Eine endliche Summe.* `∑ i ∈ Finset.range n, a i` ist `a 0 + … + a (n - 1)`. Dann `ring`.
 :::
 
 :::solution
@@ -293,11 +293,11 @@ ring
 
 ::::leanonly (proof := "{R S : Type} [Ring R] [Ring S] (f : R →+* S) : f 0 = 0") (lemma := "map_zero") (new := "map_add") (uses := "add_left_cancel, map_add, add_zero, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, rw")
 :::en
-*Ring homomorphisms.* `f : R →+* S` respects `+` and `*`: `map_add f a b : f (a + b) = f a + f b`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
+*Ring homomorphisms.* `f : R →+* S` respects `+` and `*`. That it sends `0` to `0` follows, as for `1` in *Homomorphisms*.
 :::
 
 :::de
-*Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`: `map_add f a b : f (a + b) = f a + f b`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
+*Ringhomomorphismen.* `f : R →+* S` respektiert `+` und `*`. Dass er `0` auf `0` schickt, folgt daraus, wie bei `1` in *Homomorphismen*.
 :::
 
 :::solution

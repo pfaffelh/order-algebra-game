@@ -80,11 +80,11 @@ exact hx
 
 ::::leanonly (proof := "{α : Type} {s t : Set α} : s ∩ t ⊆ s") (lemma := "Set.inter_subset_left") (new := "rw, Set.mem_inter_iff") (uses := "Set.mem_inter_iff, Set.Subset.trans, Set.Subset.refl, exact, intro, rw")
 :::en
-*Intersection.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
+*Intersection.*
 :::
 
 :::de
-*Durchschnitt.* `Set.mem_inter_iff : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t`.
+*Durchschnitt.*
 :::
 
 :::solution
@@ -104,11 +104,11 @@ exact hx.1
 
 ::::leanonly (proof := "{α : Type} {s t : Set α} : s ⊆ s ∪ t") (lemma := "Set.subset_union_left") (new := "left, right, Set.mem_union") (uses := "Set.mem_union, Set.inter_subset_left, Set.Subset.trans, Set.mem_inter_iff, Set.Subset.refl, exact, intro, left, rw")
 :::en
-*Union.* `Set.mem_union : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t`. For a goal `A ∨ B`, `left` leaves `A`.
+*Union.*
 :::
 
 :::de
-*Vereinigung.* `Set.mem_union : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t`. Bei einem Ziel `A ∨ B` lässt `left` das Ziel `A`.
+*Vereinigung.*
 :::
 
 :::solution
@@ -164,11 +164,11 @@ exact h2 hx
 
 ::::leanonly (proof := "{α : Type} {s t u : Set α} (h1 : s ⊆ u) (h2 : t ⊆ u) : s ∪ t ⊆ u") (lemma := "Set.union_subset") (new := "obtain") (uses := "Set.mem_union, Set.subset_inter, Set.subset_union_left, Set.mem_inter_iff, Set.inter_subset_left, apply, exact, intro, obtain, rw")
 :::en
-*Out of the union.* An assumption `h : A ∨ B` gives two cases: `obtain h | h := h`.
+*Out of the union.*
 :::
 
 :::de
-*Aus der Vereinigung.* Eine Annahme `h : A ∨ B` gibt zwei Fälle: `obtain h | h := h`.
+*Aus der Vereinigung.*
 :::
 
 :::solution
@@ -202,11 +202,11 @@ exact h
 
 ::::leanonly (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ s") (lemma := "Set.sdiff_subset") (new := "Set.mem_sdiff") (uses := "Set.mem_sdiff, Set.union_subset, Set.subset_inter, Set.mem_union, Set.subset_union_left, exact, intro, obtain, rw")
 :::en
-*Difference.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
+*Difference.*
 :::
 
 :::de
-*Differenz.* `Set.mem_sdiff x : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t`.
+*Differenz.*
 :::
 
 :::solution
@@ -233,11 +233,11 @@ exact h1
 
 ::::leanonly (label := "sdiff_subset_compl") (proof := "{α : Type} {s t : Set α} : s \\ t ⊆ tᶜ") (new := "Set.mem_compl_iff") (uses := "Set.mem_sdiff, Set.mem_compl_iff, Set.sdiff_subset, Set.union_subset, Set.subset_inter, Set.mem_union, exact, intro, obtain, rw")
 :::en
-*Complement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
+*Complement.*
 :::
 
 :::de
-*Komplement.* `Set.mem_compl_iff s x : x ∈ sᶜ ↔ x ∉ s`.
+*Komplement.*
 :::
 
 :::solution
@@ -340,11 +340,11 @@ exact h.2 hx
 
 ::::leanonly (proof := "{α : Type} (s : Set α) : sᶜᶜ = s") (lemma := "compl_compl") (new := "not_not") (uses := "Set.mem_compl_iff, not_not, Set.Subset.antisymm_iff, Set.sdiff_subset, Set.mem_sdiff, Set.union_subset, exact, ext, rw")
 :::en
-*Twice the complement.* `not_not : ¬¬a ↔ a`. Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
+*Twice the complement.* Mathlib's `compl_compl` holds in every Boolean algebra; you prove it for sets.
 :::
 
 :::de
-*Zweimal das Komplement.* `not_not : ¬¬a ↔ a`. Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
+*Zweimal das Komplement.* Mathlibs `compl_compl` gilt in jeder booleschen Algebra; du beweist es für Mengen.
 :::
 
 :::solution
@@ -370,11 +370,11 @@ exact not_not
 
 ::::leanonly (label := "eq_empty_iff_subset_empty") (proof := "{α : Type} (s : Set α) : s = ∅ ↔ s ⊆ ∅") (new := "exfalso, Set.notMem_empty") (uses := "Set.notMem_empty, Set.Subset.antisymm_iff, compl_compl, not_not, Set.mem_compl_iff, Set.mem_sdiff, constructor, exact, exfalso, ext, intro, rw")
 :::en
-*Empty.* `Set.notMem_empty x : x ∉ ∅`. From `x ∈ ∅` anything follows: `exfalso` makes the goal `False`.
+*Empty.*
 :::
 
 :::de
-*Leer.* `Set.notMem_empty x : x ∉ ∅`. Aus `x ∈ ∅` folgt alles: `exfalso` macht das Ziel zu `False`.
+*Leer.*
 :::
 
 :::solution
@@ -410,11 +410,11 @@ exact Set.notMem_empty x hx
 
 ::::leanonly (proof := "{α : Type} (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ") (lemma := "Set.compl_union") (new := "not_or") (uses := "Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union, not_or, compl_compl, Set.Subset.antisymm_iff, Set.notMem_empty, not_not, exact, ext, rw")
 :::en
-*De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+*De Morgan.*
 :::
 
 :::de
-*De Morgan.* `not_or : ¬(a ∨ b) ↔ ¬a ∧ ¬b`.
+*De Morgan.*
 :::
 
 :::solution
@@ -440,11 +440,11 @@ exact not_or
 
 ::::leanonly (proof := "{α : Type} (s t u : Set α) : s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u") (lemma := "Set.inter_union_distrib_left") (new := "Or.inl, Or.inr") (uses := "Or.inl, Or.inr, Set.mem_inter_iff, Set.mem_union, Set.compl_union, compl_compl, not_or, Set.notMem_empty, constructor, exact, ext, intro, left, obtain, right, rw")
 :::en
-*Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+*Distributive.* `obtain ⟨hs, ht | hu⟩ := h` takes an `∧` with an `∨` inside apart.
 :::
 
 :::de
-*Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander. `Or.inl : a → a ∨ b`, `Or.inr : b → a ∨ b`.
+*Distributiv.* `obtain ⟨hs, ht | hu⟩ := h` nimmt ein `∧` mit einem `∨` darin auseinander.
 :::
 
 :::solution
@@ -504,11 +504,11 @@ exact ⟨h.1, Or.inr h.2⟩
 
 ::::leanonly (label := "forall_mem_iff_not_exists_compl") (proof := "{α : Type} (s : Set α) : (∀ x, x ∈ s) ↔ ¬∃ x, x ∈ sᶜ") (new := "have, not_exists") (uses := "Set.mem_compl_iff, not_exists, not_not, compl_compl, Set.inter_union_distrib_left, Set.compl_union, Or.inl, Or.inr, constructor, exact, have, intro, obtain, rw")
 :::en
-*Everything, or no exception.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` keeps `h x` as an assumption.
+*Everything, or no exception.*
 :::
 
 :::de
-*Alles, oder keine Ausnahme.* `not_exists : (¬∃ x, p x) ↔ ∀ x, ¬p x`. `have hx := h x` behält `h x` als Annahme.
+*Alles, oder keine Ausnahme.*
 :::
 
 :::solution
@@ -556,11 +556,11 @@ exact hx
 
 ::::leanonly (proof := "{α : Type} {S : Set (Set α)} {s : Set α} (h : s ∈ S) : s ⊆ ⋃₀ S") (lemma := "Set.subset_sUnion_of_mem") (new := "Set.mem_sUnion, use") (uses := "Set.mem_sUnion, Set.inter_union_distrib_left, Set.compl_union, not_exists, Or.inl, exact, intro, rw, use")
 :::en
-*The union of a family.* `⋃₀ S` is the union of all sets in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. For a goal `∃ t, P t`, `use t` names the `t`.
+*The union of a family.* `⋃₀ S` is the union of all sets in `S`.
 :::
 
 :::de
-*Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`: `Set.mem_sUnion : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t`. Bei einem Ziel `∃ t, P t` nennt `use t` das `t`.
+*Die Vereinigung einer Familie.* `⋃₀ S` ist die Vereinigung aller Mengen in `S`.
 :::
 
 :::solution
@@ -587,11 +587,11 @@ use s
 
 ::::leanonly (proof := "{α ι : Type} (s : ι → Set α) (i : ι) : s i ⊆ ⋃ i, s i") (lemma := "Set.subset_iUnion") (new := "Set.mem_iUnion") (uses := "Set.mem_iUnion, Set.subset_sUnion_of_mem, Set.inter_union_distrib_left, Set.mem_sUnion, not_exists, exact, intro, rw, use")
 :::en
-*An indexed union.* `⋃ i, s i` is the union of the sets `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+*An indexed union.* `⋃ i, s i` is the union of the sets `s i`.
 :::
 
 :::de
-*Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`: `Set.mem_iUnion : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i`.
+*Eine indizierte Vereinigung.* `⋃ i, s i` ist die Vereinigung der Mengen `s i`.
 :::
 
 :::solution
@@ -618,11 +618,11 @@ exact Set.mem_iUnion.mpr ⟨i, hx⟩
 
 ::::leanonly (label := "exists_nat_mem_Icc") (proof := "(x : ℝ) (hx : x ∈ Set.Ici 0) : ∃ n : ℕ, x ∈ Set.Icc (0 : ℝ) n") (new := "Set.mem_Icc, Set.mem_Ici, exists_nat_ge, simp_rw") (uses := "Set.mem_Ici, exists_nat_ge, Set.mem_Icc, Set.subset_iUnion, Set.subset_sUnion_of_mem, Set.mem_iUnion, Set.mem_sUnion, exact, obtain, rw, simp_rw, use")
 :::en
-*In some interval `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Every real number lies below a natural one: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` rewrites like `rw`, also under a bound name such as the `n` in `∃ n, …`.
+*In some interval `[0, n]`.*
 :::
 
 :::de
-*In einem Intervall `[0, n]`.* `Set.mem_Icc : x ∈ Set.Icc a b ↔ a ≤ x ∧ x ≤ b`, `Set.mem_Ici : x ∈ Set.Ici a ↔ a ≤ x`. Jede reelle Zahl liegt unter einer natürlichen: `exists_nat_ge x : ∃ n : ℕ, x ≤ n`. `simp_rw [h]` schreibt um wie `rw`, auch unter einem gebundenen Namen wie dem `n` in `∃ n, …`.
+*In einem Intervall `[0, n]`.*
 :::
 
 :::solution

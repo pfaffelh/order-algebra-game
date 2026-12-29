@@ -32,11 +32,11 @@ Function.Surjective f : ∀ y, ∃ x, f x = y
 
 ::::leanonly (proof := "{α β : Type} (f : α → β) (U V : Set β) : f ⁻¹' (U ∩ V) = f ⁻¹' U ⟦∩ ‖ ∩, ∪⟧ f ⁻¹' V") (lemma := "Set.preimage_inter") (new := "Set.mem_preimage") (uses := "Set.mem_preimage, Set.mem_inter_iff, constructor, exact, ext, intro, rfl, rw")
 :::en
-*Preimage.* `f ⁻¹' U` is the set of all `x` with `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
+*Preimage.* `f ⁻¹' U` is the set of all `x` with `f x ∈ U`.
 :::
 
 :::de
-*Urbild.* `f ⁻¹' U` ist die Menge aller `x` mit `f x ∈ U`: `Set.mem_preimage : x ∈ f ⁻¹' U ↔ f x ∈ U`.
+*Urbild.* `f ⁻¹' U` ist die Menge aller `x` mit `f x ∈ U`.
 :::
 
 :::solution
@@ -130,11 +130,11 @@ exact hx
 
 ::::leanonly (proof := "{α β γ : Type} {f : α → β} {g : β → γ} (W : Set γ) : (g ∘ f) ⁻¹' W = f ⁻¹' (g ⁻¹' W)") (lemma := "Set.preimage_comp") (new := "Function.comp_apply") (uses := "Set.mem_preimage, Function.comp_apply, Set.preimage_union, Set.preimage_inter, Set.preimage_mono, Set.mem_union, constructor, exact, ext, intro, rfl, rw")
 :::en
-*Preimage of a composition.* `Function.comp_apply : (g ∘ f) x = g (f x)`.
+*Preimage of a composition.*
 :::
 
 :::de
-*Urbild einer Verkettung.* `Function.comp_apply : (g ∘ f) x = g (f x)`.
+*Urbild einer Verkettung.*
 :::
 
 :::solution
@@ -163,11 +163,11 @@ rfl
 
 ::::leanonly (proof := "{α β : Type} {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⟦⊆ ‖ ⊆, =, ⊇⟧ f '' t") (lemma := "Set.image_mono") (new := "Set.mem_image") (uses := "Set.mem_image, Set.mem_preimage, Set.preimage_mono, Set.preimage_union, Set.preimage_inter, Set.preimage_comp, exact, intro, obtain, rfl, rw, use")
 :::en
-*Image.* `f '' s` is the set of all `f x` with `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` takes the `x` and puts `f x` for `y` everywhere.
+*Image.* `f '' s` is the set of all `f x` with `x ∈ s`.
 :::
 
 :::de
-*Bild.* `f '' s` ist die Menge aller `f x` mit `x ∈ s`: `Set.mem_image : y ∈ f '' s ↔ ∃ x ∈ s, f x = y`. `obtain ⟨x, hx, rfl⟩ := hy` nimmt das `x` und setzt überall `f x` für `y` ein.
+*Bild.* `f '' s` ist die Menge aller `f x` mit `x ∈ s`.
 :::
 
 :::solution
@@ -294,11 +294,11 @@ rfl
 
 ::::leanonly (proof := "{α β : Type} (f : α → β) (U : Set β) : f '' (f ⁻¹' U) = U ⟦∩ ‖ ∩, ∪⟧ Set.range f") (lemma := "Set.image_preimage_eq_inter_range") (new := "Set.mem_range") (uses := "Set.mem_image, Set.mem_inter_iff, Set.mem_range, Set.mem_preimage, Set.image_mono, Set.preimage_comp, Set.preimage_mono, Set.preimage_union, constructor, exact, ext, intro, obtain, rfl, rw, use")
 :::en
-*Image of the preimage.* `Set.range f` is the set of all values: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
+*Image of the preimage.* `Set.range f` is the set of all values.
 :::
 
 :::de
-*Bild des Urbilds.* `Set.range f` ist die Menge aller Werte: `Set.mem_range : y ∈ Set.range f ↔ ∃ x, f x = y`.
+*Bild des Urbilds.* `Set.range f` ist die Menge aller Werte.
 :::
 
 :::solution
@@ -604,11 +604,11 @@ exact h y
 
 ::::leanonly (label := "succ_injective_not_surjective") (proof := ": Function.Injective (fun n : ℕ ↦ n + 1) ∧ ¬ Function.Surjective (fun n : ℕ ↦ n + 1)") (new := "Nat.add_right_cancel, Nat.succ_ne_zero") (uses := "Nat.add_right_cancel, Nat.succ_ne_zero, Function.RightInverse.surjective, Function.LeftInverse.injective, Function.Surjective.of_comp, Function.Injective.of_comp, apply, constructor, exact, have, intro, obtain")
 :::en
-*The successor.* Injective, but `0` is no value. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+*The successor.* Injective, but `0` is no value.
 :::
 
 :::de
-*Der Nachfolger.* Injektiv, aber `0` ist kein Wert. `Nat.add_right_cancel : n + m = k + m → n = k`, `Nat.succ_ne_zero n : n + 1 ≠ 0`.
+*Der Nachfolger.* Injektiv, aber `0` ist kein Wert.
 :::
 
 :::solution

@@ -113,11 +113,11 @@ rw [mul_one, mul_one, map_mul, map_inv]
 
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (f : G →* H) (a : G) (n : ℕ) : f (a ^ n) = f a ^ n") (lemma := "map_pow") (new := "pow_zero, pow_succ") (uses := "pow_zero, map_one, pow_succ, map_mul, map_inv, Function.iterate_zero_apply, Nat.add_right_cancel, Nat.succ_ne_zero, exact, induction', rw")
 :::en
-*Powers.* `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+*Powers.*
 :::
 
 :::de
-*Potenzen.* `pow_zero a : a ^ 0 = 1`, `pow_succ a n : a ^ (n + 1) = a ^ n * a`.
+*Potenzen.*
 :::
 
 :::solution
@@ -161,11 +161,11 @@ exact h g
 
 ::::leanonly (proof := "{G H : Type} [Group G] [Group H] (φ : G →* H) : φ.comp (MonoidHom.id G) = φ") (lemma := "MonoidHom.comp_id") (new := "MonoidHom.comp_apply, MonoidHom.id_apply") (uses := "MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.ext, map_pow, map_inv, map_mul, map_one, apply, ext, intro, rfl, rw")
 :::en
-*Composing with the identity.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
+*Composing with the identity.*
 :::
 
 :::de
-*Verkettung mit der Identität.* `MonoidHom.comp_apply : (ψ.comp φ) x = ψ (φ x)`, `MonoidHom.id_apply : (MonoidHom.id G) x = x`.
+*Verkettung mit der Identität.*
 :::
 
 :::solution

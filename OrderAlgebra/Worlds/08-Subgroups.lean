@@ -30,11 +30,11 @@ inv_mem   : a ∈ H → a⁻¹ ∈ H
 
 ::::leanonly (label := "mem_bot_and_mem_top") (proof := "{G : Type} [Group G] (a : G) (ha : a ∈ (⊥ : Subgroup G)) : a = 1 ∧ a ∈ (⊤ : Subgroup G)") (new := "Subgroup.mem_bot, Subgroup.mem_top") (uses := "Subgroup.mem_bot, Subgroup.mem_top, Set.subset_sUnion_of_mem, constructor, exact, rw")
 :::en
-*The smallest and the largest subgroup.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
+*The smallest and the largest subgroup.*
 :::
 
 :::de
-*Die kleinste und die größte Untergruppe.* `Subgroup.mem_bot : a ∈ ⊥ ↔ a = 1`, `Subgroup.mem_top a : a ∈ ⊤`.
+*Die kleinste und die größte Untergruppe.*
 :::
 
 :::solution
@@ -258,11 +258,11 @@ exact ker_inv_mem f
 
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) {S T : Subgroup N} (h : S ≤ T) : S.comap f ≤ T.comap f") (lemma := "Subgroup.comap_mono") (new := "Subgroup.mem_comap") (uses := "Subgroup.mem_comap, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, exact, intro, rw")
 :::en
-*The preimage is monotone.* For `f : G →* N` and a subgroup `S` of `N`, `S.comap f` is the preimage of `S`: the subgroup of `G` of all `x` with `f x ∈ S` (comap, the map against the direction of `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*The preimage is monotone.* For `f : G →* N` and a subgroup `S` of `N`, `S.comap f` is the preimage of `S`: the subgroup of `G` of all `x` with `f x ∈ S` (comap, the map against the direction of `f`).
 :::
 
 :::de
-*Das Urbild ist monoton.* Für `f : G →* N` und eine Untergruppe `S` von `N` ist `S.comap f` das Urbild von `S`: die Untergruppe von `G` aus allen `x` mit `f x ∈ S` (comap, die Abbildung gegen die Richtung von `f`). `Subgroup.mem_comap : x ∈ S.comap f ↔ f x ∈ S`.
+*Das Urbild ist monoton.* Für `f : G →* N` und eine Untergruppe `S` von `N` ist `S.comap f` das Urbild von `S`: die Untergruppe von `G` aus allen `x` mit `f x ∈ S` (comap, die Abbildung gegen die Richtung von `f`).
 :::
 
 :::solution
@@ -291,11 +291,11 @@ exact h hx
 
 ::::leanonly (proof := "{G N : Type} [Group G] [Group N] (f : G →* N) : GaloisConnection (Subgroup.map f) (Subgroup.comap f)") (lemma := "Subgroup.gc_map_comap") (new := "Subgroup.mem_map") (uses := "gc_def, Subgroup.mem_comap, Subgroup.mem_map, ker_inv_mem, ker_mul_mem, Subgroup.ext, Subgroup.mul_mem_cancel_left, apply, constructor, exact, have, intro, obtain, rfl, rw, use")
 :::en
-*Image and preimage of subgroups.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
+*Image and preimage of subgroups.*
 :::
 
 :::de
-*Bild und Urbild von Untergruppen.* `Subgroup.mem_map : y ∈ H.map f ↔ ∃ x ∈ H, f x = y`.
+*Bild und Urbild von Untergruppen.*
 :::
 
 :::solution
@@ -369,11 +369,11 @@ exact Subgroup.gc_map_comap f
 
 ::::leanonly (label := "gc_closure_coe") (proof := "{G : Type} [Group G] : GaloisConnection (Subgroup.closure : Set G → Subgroup G) (↑)") (new := "Subgroup.closure_le") (uses := "gc_def, Subgroup.closure_le, Subgroup.gc_map_comap, Subgroup.comap_mono, GaloisInsertion.l_sSup_u_image, GaloisConnection.toGaloisInsertion, exact, intro, rw")
 :::en
-*The generated subgroup.* `Subgroup.closure s` is the smallest subgroup that contains the set `s`. `Subgroup.closure_le H : closure s ≤ H ↔ s ⊆ H`.
+*The generated subgroup.* `Subgroup.closure s` is the smallest subgroup that contains the set `s`.
 :::
 
 :::de
-*Die erzeugte Untergruppe.* `Subgroup.closure s` ist die kleinste Untergruppe, die die Menge `s` enthält. `Subgroup.closure_le H : closure s ≤ H ↔ s ⊆ H`.
+*Die erzeugte Untergruppe.* `Subgroup.closure s` ist die kleinste Untergruppe, die die Menge `s` enthält.
 :::
 
 :::solution
@@ -393,11 +393,11 @@ exact Subgroup.closure_le H
 
 ::::leanonly (proof := "(G : Type) [Group G] : GaloisInsertion (Subgroup.closure : Set G → Subgroup G) (↑)") (lemma := "Subgroup.gi") (new := "Subgroup.subset_closure") (uses := "GaloisConnection.toGaloisInsertion, gc_def, Subgroup.closure_le, Subgroup.subset_closure, Subgroup.gc_map_comap, Subgroup.comap_mono, GaloisInsertion.l_sSup_u_image, Subgroup.mem_map, apply, exact, intro, rw")
 :::en
-*The generated subgroup, a Galois insertion.* `Subgroup.subset_closure : s ⊆ closure s`.
+*The generated subgroup, a Galois insertion.*
 :::
 
 :::de
-*Die erzeugte Untergruppe, eine Galois-Insertion.* `Subgroup.subset_closure : s ⊆ closure s`.
+*Die erzeugte Untergruppe, eine Galois-Insertion.*
 :::
 
 :::solution
@@ -473,11 +473,11 @@ rw [← GaloisInsertion.l_sup_u (Subgroup.gi G)]
 
 ::::leanonly (label := "le_or_exists_not_mem") (proof := "{G : Type} [Group G] (H K : Subgroup G) : H ≤ K ∨ ∃ a ∈ H, a ∉ K") (new := "by_cases, exists_of_not_le") (uses := "exists_of_not_le, Or.inl, Or.inr, Subgroup.sup_eq_closure, Subgroup.closure_eq, Subgroup.subset_closure, Subgroup.gi, by_cases, exact, exfalso, intro, left, right")
 :::en
-*Inside, or an element outside.* `by_cases h : P` splits the proof in two cases: one with `h : P`, one with `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+*Inside, or an element outside.*
 :::
 
 :::de
-*Enthalten, oder ein Element außerhalb.* `by_cases h : P` teilt den Beweis in zwei Fälle: einen mit `h : P`, einen mit `h : ¬P`. `exists_of_not_le : ¬ H ≤ K → ∃ a ∈ H, a ∉ K`.
+*Enthalten, oder ein Element außerhalb.*
 :::
 
 :::solution

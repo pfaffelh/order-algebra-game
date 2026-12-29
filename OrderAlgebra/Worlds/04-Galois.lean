@@ -380,11 +380,11 @@ exact hy
 
 ::::leanonly (label := "gc_mul_div_nat") (proof := "(k : ℕ) (hk : 0 < k) : GaloisConnection (fun n : ℕ ↦ n * k) (fun n : ℕ ↦ n / k)") (new := "Nat.le_div_iff_mul_le") (uses := "gc_def, Nat.le_div_iff_mul_le, Set.image_preimage, GaloisConnection.monotone_u, GaloisConnection.monotone_l, GaloisConnection.l_u_le, intro, rw")
 :::en
-*Multiplying and dividing in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
+*Multiplying and dividing in ℕ.*
 :::
 
 :::de
-*Multiplizieren und Dividieren in ℕ.* `Nat.le_div_iff_mul_le : 0 < k → (x ≤ y / k ↔ x * k ≤ y)`.
+*Multiplizieren und Dividieren in ℕ.*
 :::
 
 :::solution

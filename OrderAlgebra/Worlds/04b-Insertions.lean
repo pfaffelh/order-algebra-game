@@ -40,11 +40,11 @@ structure GaloisInsertion (l : α → β) (u : β → α) where
 
 ::::leanonly (label := "gi_id") (proof := "{α : Type} [PartialOrder α] : GaloisInsertion (id : α → α) id") (new := "GaloisConnection.toGaloisInsertion") (uses := "GaloisConnection.toGaloisInsertion, gc_def, le_refl, Set.image_preimage, GaloisConnection.l_sup, GaloisConnection.monotone_u, GaloisConnection.monotone_l, apply, exact, intro, rfl, rw")
 :::en
-*The identity.* `GaloisConnection.toGaloisInsertion : GaloisConnection l u → (∀ b, b ≤ l (u b)) → GaloisInsertion l u`.
+*The identity.*
 :::
 
 :::de
-*Die Identität.* `GaloisConnection.toGaloisInsertion : GaloisConnection l u → (∀ b, b ≤ l (u b)) → GaloisInsertion l u`.
+*Die Identität.*
 :::
 
 :::solution

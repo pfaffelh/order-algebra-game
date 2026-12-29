@@ -360,11 +360,11 @@ rfl
 
 ::::leanonly (label := "iterate_le_of_map_le") (proof := "{α : Type} [CompleteLattice α] (f : α →o α) (a : α) (h : f a ≤ a) (n : ℕ) : f^[n] a ≤ a") (new := "induction', Function.iterate_zero_apply, Function.iterate_succ_apply', OrderHom.monotone") (uses := "Function.iterate_zero_apply, Function.iterate_succ_apply', le_trans, OrderHom.monotone, le_refl, le_bot_iff, le_top, Antitone.comp, Monotone.comp, apply, exact, induction', rw")
 :::en
-*Iterating.* `f^[n]` is `f` applied `n` times. `induction' n with n ih` gives the case `0` and the step; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Iterating.* `f^[n]` is `f` applied `n` times.
 :::
 
 :::de
-*Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt. `induction' n with n ih` gibt den Fall `0` und den Schritt; `Function.iterate_zero_apply : f^[0] x = x`, `Function.iterate_succ_apply' : f^[n + 1] x = f (f^[n] x)`.
+*Iterieren.* `f^[n]` ist `f`, `n`-mal angewandt.
 :::
 
 :::solution

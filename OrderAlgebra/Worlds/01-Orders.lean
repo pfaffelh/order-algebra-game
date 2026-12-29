@@ -230,11 +230,11 @@ exact h hx
 
 ::::leanonly (label := "monotone_two_mul") (proof := ": Monotone (fun n : ℕ ↦ 2 * n)") (new := "Nat.mul_le_mul_left") (uses := "Nat.mul_le_mul_left, Monotone.comp, monotone_const, monotone_id, le_refl, apply, exact, intro")
 :::en
-*An example in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
+*An example in ℕ.*
 :::
 
 :::de
-*Ein Beispiel in ℕ.* `Nat.mul_le_mul_left k : m ≤ n → k * m ≤ k * n`.
+*Ein Beispiel in ℕ.*
 :::
 
 :::solution
@@ -254,11 +254,11 @@ exact h
 
 ::::leanonly (proof := "{X : Type} : Antitone (fun s : Set X ↦ sᶜ)") (lemma := "compl_antitone") (new := "Set.compl_subset_compl") (uses := "Set.compl_subset_compl, Monotone.comp, monotone_const, monotone_id, le_refl, exact, intro, rw")
 :::en
-*Complements.* On sets, `≤` is `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib calls this lemma `compl_antitone (Set X)`.
+*Complements.* On sets, `≤` is `⊆`. Mathlib calls this lemma `compl_antitone (Set X)`.
 :::
 
 :::de
-*Komplemente.* Auf Mengen ist `≤` dasselbe wie `⊆`. `Set.compl_subset_compl : sᶜ ⊆ tᶜ ↔ t ⊆ s`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
+*Komplemente.* Auf Mengen ist `≤` dasselbe wie `⊆`. Mathlib nennt dieses Lemma `compl_antitone (Set X)`.
 :::
 
 :::solution

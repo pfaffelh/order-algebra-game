@@ -140,11 +140,11 @@ exact Or.inr h2
 
 ::::leanonly (label := "quotient_mk_of_mem") (proof := "{R : Type} [CommRing R] (I : Ideal R) (r : R) (hr : r ∈ I) : Ideal.Quotient.mk I r = 0") (new := "Ideal.Quotient.eq_zero_iff_mem") (uses := "Ideal.Quotient.eq_zero_iff_mem, div_mul_cancel₀, Subgroup.sup_eq_closure, Subgroup.closure_eq, Subgroup.subset_closure, exact, rw")
 :::en
-*In the ideal, zero in the quotient.* `Ideal.Quotient.eq_zero_iff_mem : Ideal.Quotient.mk I a = 0 ↔ a ∈ I`.
+*In the ideal, zero in the quotient.*
 :::
 
 :::de
-*Im Ideal, null im Quotienten.* `Ideal.Quotient.eq_zero_iff_mem : Ideal.Quotient.mk I a = 0 ↔ a ∈ I`.
+*Im Ideal, null im Quotienten.*
 :::
 
 :::solution
@@ -204,11 +204,11 @@ rfl
 
 ::::leanonly (proof := "{R : Type} [CommRing R] {I J : Ideal R} (hI : I ≠ ⊥) (hIJ : I ≤ J) : J ≠ ⊥") (lemma := "ne_bot_of_le_ne_bot") (new := "Submodule.ne_bot_iff") (uses := "Submodule.ne_bot_iff, le_bot_iff, div_mul_cancel₀, GaloisInsertion.u_le_u_iff, GaloisInsertion.le_l_u, OrderHom.monotone, apply, constructor, exact, intro, obtain, rw, use")
 :::en
-*Above a nonzero ideal.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+*Above a nonzero ideal.*
 :::
 
 :::de
-*Über einem Ideal ungleich null.* `Submodule.ne_bot_iff I : I ≠ ⊥ ↔ ∃ x ∈ I, x ≠ 0`.
+*Über einem Ideal ungleich null.*
 :::
 
 :::solution
@@ -239,11 +239,11 @@ exact le_bot_iff.mp hIJ
 
 ::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) (hx : x ∈ I) (h : y * x = 1) : I = ⊤") (lemma := "Ideal.eq_top_of_unit_mem") (new := "Ideal.eq_top_iff_one, Ideal.mul_mem_left") (uses := "Ideal.eq_top_iff_one, Ideal.mul_mem_left, div_mul_cancel₀, ne_bot_of_le_ne_bot, Ideal.Quotient.eq_zero_iff_mem, div_eq_mul_inv, exact, have, rw")
 :::en
-*An ideal with a unit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*An ideal with a unit.*
 :::
 
 :::de
-*Ein Ideal mit einer Einheit.* `Ideal.eq_top_iff_one I : I = ⊤ ↔ 1 ∈ I`, `Ideal.mul_mem_left I a : b ∈ I → a * b ∈ I`.
+*Ein Ideal mit einer Einheit.*
 :::
 
 :::solution

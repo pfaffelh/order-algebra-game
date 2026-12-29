@@ -57,11 +57,11 @@ decide
 
 ::::leanonly (label := "coprime_ideals_sum_one") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (h : I ⊔ J = ⊤) : ∃ a ∈ I, ∃ b ∈ J, a + b = 1") (new := "Submodule.mem_sup") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, div_eq_mul_inv, div_mul_cancel₀, mul_comm, mul_inv_cancel₀, exact, have, rw")
 :::en
-*Coprime ideals.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
+*Coprime ideals.*
 :::
 
 :::de
-*Teilerfremde Ideale.* `Submodule.mem_sup : x ∈ I ⊔ J ↔ ∃ y ∈ I, ∃ z ∈ J, y + z = x`.
+*Teilerfremde Ideale.*
 :::
 
 :::solution
@@ -87,11 +87,11 @@ exact h
 
 ::::leanonly (proof := "{R : Type} [CommRing R] (I : Ideal R) (x y : R) : Ideal.Quotient.mk I x = Ideal.Quotient.mk I y ↔ ⟦x - y ‖ x - y, x + y⟧ ∈ I") (lemma := "Ideal.Quotient.eq") (new := "sub_eq_zero, map_sub") (uses := "sub_eq_zero, map_sub, Ideal.Quotient.eq_zero_iff_mem, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, add_self_eq_zero_of_mul_self, add_right_cancel, rw")
 :::en
-*Equal modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
+*Equal modulo `I`.*
 :::
 
 :::de
-*Gleich modulo `I`.* `sub_eq_zero : a - b = 0 ↔ a = b`, `map_sub f a b : f (a - b) = f a - f b`.
+*Gleich modulo `I`.*
 :::
 
 :::solution
@@ -108,11 +108,11 @@ rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
 
 ::::leanonly (label := "zero_modulo_both") (proof := "{R : Type} [CommRing R] (I J : Ideal R) (z : R) : Ideal.Quotient.mk I z = 0 ∧ Ideal.Quotient.mk J z = 0 ↔ z ∈ I ⟦⊓ ‖ ⊓, ⊔⟧ J") (new := "Submodule.mem_inf") (uses := "Ideal.Quotient.eq_zero_iff_mem, Submodule.mem_inf, Ideal.mul_mem_left, Ideal.eq_top_of_unit_mem, Ideal.Quotient.eq, Subgroup.sup_eq_closure, rw")
 :::en
-*Zero modulo both.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
+*Zero modulo both.*
 :::
 
 :::de
-*Null modulo beiden.* `Submodule.mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J`.
+*Null modulo beiden.*
 :::
 
 :::solution
@@ -217,11 +217,11 @@ exact Ideal.mul_mem_left J (x - y) hb
 
 ::::leanonly (label := "coprime_three_five") (proof := ": Ideal.span {(3 : ℤ)} ⊔ Ideal.span {5} = ⊤") (new := "Ideal.mem_span_singleton") (uses := "Ideal.eq_top_iff_one, Submodule.mem_sup, Ideal.mem_span_singleton, chinese_remainder_exists, Ideal.Quotient.eq, div_eq_mul_inv, div_mul_cancel₀, constructor, exact, rfl, rw, use")
 :::en
-*(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, and `y ∣ x` means `∃ c, x = y * c`.
+*(3) and (5) are coprime.* `Ideal.span {y}` is the ideal of the multiples of `y`.
 :::
 
 :::de
-*(3) und (5) sind teilerfremd.* `Ideal.span {y}` ist das Ideal der Vielfachen von `y`: `Ideal.mem_span_singleton : x ∈ Ideal.span {y} ↔ y ∣ x`, und `y ∣ x` heißt `∃ c, x = y * c`.
+*(3) und (5) sind teilerfremd.* `Ideal.span {y}` ist das Ideal der Vielfachen von `y`.
 :::
 
 :::solution
