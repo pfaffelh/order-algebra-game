@@ -139,7 +139,7 @@ Some levels are lemmas of Mathlib, under the name given. Level by level:
   - Level 5, *The negative is unique*: MIL 2.2
   - Level 6, *Twice negated*: MIL 2.2
   - Level 9, *Your reward: the tactic `ring`*: MIL 2.2
-  - Level 13, *Boss: a Boolean ring*: a classic of algebra
+  - Level 14, *Boss: a Boolean ring is commutative*: a classic of algebra
 - *Fields and Ideals*
   - Level 10, *Boss: a field has only two ideals*: Mathlib `Ideal.eq_bot_or_top`
 :::
@@ -224,7 +224,7 @@ Einige Level sind Lemmas aus Mathlib, unter dem angegebenen Namen. Level für Le
   - Level 5, *Das Negative ist eindeutig*: MIL 2.2
   - Level 6, *Zweimal negiert*: MIL 2.2
   - Level 9, *Deine Belohnung: die Taktik `ring`*: MIL 2.2
-  - Level 13, *Boss: ein Boolescher Ring*: ein Klassiker der Algebra
+  - Level 14, *Boss: Ein Boolescher Ring ist kommutativ*: ein Klassiker der Algebra
 - *Körper und Ideale*
   - Level 10, *Boss: Ein Körper hat nur zwei Ideale*: Mathlib `Ideal.eq_bot_or_top`
 :::

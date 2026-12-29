@@ -346,71 +346,44 @@ exact h2
 :::
 ::::
 
-::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) : (∀ a : R, a + a = 0) ∧ ∀ a b : R, a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, constructor, exact, have, intro, rw, -ring, +add_comm")
+::::leanonly (label := "boolean_add_self") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (a : R) : a + a = 0") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_zero, add_right_cancel, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, have, rw, -ring")
 :::en
-*Boss: a Boolean ring.* Without `ring`: it knows only commutative rings.
+*A Boolean ring.* Without `ring`: it knows only commutative rings.
 :::
 
 :::de
-*Boss: ein Boolescher Ring.* Ohne `ring`: Es kennt nur kommutative Ringe.
+*Ein Boolescher Ring.* Ohne `ring`: Es kennt nur kommutative Ringe.
 :::
 
 :::solution
 ```
-have two : ∀ x : R, x + x = 0
-intro x
-have h1 := hsq (x + x)
-rw [add_mul, mul_add, hsq x] at h1
-apply add_left_cancel (a := x + x)
-rw [h1, add_zero]
-constructor
-exact two
-intro a b
-have h1 := hsq (a + b)
-rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
-have h2 : a * b + b * a = 0
-apply add_left_cancel (a := a)
-apply add_right_cancel (b := b)
-rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
-rw [← neg_eq_of_add_eq_zero_right h2, neg_eq_of_add_eq_zero_right (two (a * b))]
-```
-:::
-:::solution
-```
-have two : ∀ x : R, x + x = 0
-intro x
-have h1 := hsq (x + x)
-rw [add_mul, mul_add, hsq x] at h1
-apply add_right_cancel (b := x + x)
-rw [h1, zero_add]
-constructor
-exact two
-intro a b
-have h1 := hsq (a + b)
-rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
-have h2 : a * b + b * a = 0
-apply add_left_cancel (a := a)
-apply add_right_cancel (b := b)
-rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
-apply add_right_cancel (b := b * a)
-rw [two (b * a)]
-exact h2
-```
-:::
-:::solution
-```
-constructor
-intro a
 have h1 := hsq (a + a)
 rw [add_mul, mul_add, hsq a] at h1
 apply add_left_cancel (a := a + a)
 rw [h1, add_zero]
-intro a b
-have h3 := hsq (a * b + a * b)
-rw [add_mul, mul_add, hsq (a * b)] at h3
-have hab : a * b + a * b = 0
-apply add_left_cancel (a := a * b + a * b)
-rw [h3, add_zero]
+```
+:::
+:::solution
+```
+have h1 := hsq (a + a)
+rw [add_mul, mul_add, hsq a] at h1
+apply add_right_cancel (b := a + a)
+rw [h1, zero_add]
+```
+:::
+::::
+
+::::leanonly (label := "boolean_ring") (proof := "{R : Type} [Ring R] (hsq : ∀ a : R, a * a = a) (hadd : ∀ a : R, a + a = 0) (a b : R) : a * b = b * a") (new := "") (uses := "add_mul, mul_add, add_left_cancel, add_right_cancel, add_zero, add_assoc, neg_eq_of_add_eq_zero_right, zero_add, Finset.sum_range_zero, sub_eq_add_neg, neg_mul, neg_neg, apply, exact, have, rw, -ring, +add_comm")
+:::en
+*Boss: a Boolean ring is commutative.* `hadd` is the level before.
+:::
+
+:::de
+*Boss: Ein Boolescher Ring ist kommutativ.* `hadd` ist das Level davor.
+:::
+
+:::solution
+```
 have h1 := hsq (a + b)
 rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
 have h2 : a * b + b * a = 0
@@ -418,7 +391,31 @@ apply add_left_cancel (a := a)
 apply add_right_cancel (b := b)
 rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
 apply add_left_cancel (a := a * b)
-rw [hab, h2]
+rw [hadd (a * b), h2]
+```
+:::
+:::solution
+```
+have h1 := hsq (a + b)
+rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
+have h2 : a * b + b * a = 0
+apply add_left_cancel (a := a)
+apply add_right_cancel (b := b)
+rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
+rw [← neg_eq_of_add_eq_zero_right h2, neg_eq_of_add_eq_zero_right (hadd (a * b))]
+```
+:::
+:::solution
+```
+have h1 := hsq (a + b)
+rw [add_mul, mul_add, mul_add, hsq a, hsq b] at h1
+have h2 : a * b + b * a = 0
+apply add_left_cancel (a := a)
+apply add_right_cancel (b := b)
+rw [add_zero, ← h1, ← add_assoc (a + a * b) (b * a) b, add_assoc a (a * b) (b * a)]
+apply add_right_cancel (b := b * a)
+rw [hadd (b * a)]
+exact h2
 ```
 :::
 ::::

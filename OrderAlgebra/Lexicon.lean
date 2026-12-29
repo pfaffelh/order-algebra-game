@@ -1584,11 +1584,19 @@ sub_eq_add_neg : a - b = a + -b
 :::
 
 :::en
-*Level 13.* *Boss: a Boolean ring.* Without `ring`: it knows only commutative rings.
+*Level 13.* *A Boolean ring.* Without `ring`: it knows only commutative rings.
 :::
 
 :::de
-*Level 13.* *Boss: ein Boolescher Ring.* Ohne `ring`: Es kennt nur kommutative Ringe.
+*Level 13.* *Ein Boolescher Ring.* Ohne `ring`: Es kennt nur kommutative Ringe.
+:::
+
+:::en
+*Level 14.* *Boss: a Boolean ring is commutative.* `hadd` is the level before.
+:::
+
+:::de
+*Level 14.* *Boss: Ein Boolescher Ring ist kommutativ.* `hadd` ist das Level davor.
 :::
 
 :::en

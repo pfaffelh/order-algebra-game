@@ -30,7 +30,7 @@ namespace `WeakGroup`.
 | 6 | Groups | 8 | `g * g = 1` for all `g` makes a group commutative (then the tactic `group`) |
 | 7 | Homomorphisms | 7 | injective exactly when the kernel is trivial |
 | 8 | Subgroups | 17 | a union of two subgroups closed under `*`: one contains the other |
-| 9 | Rings | 13 | a Boolean ring is commutative (`ring` on the way) |
+| 9 | Rings | 14 | a Boolean ring is commutative (`ring` on the way) |
 | 10 | Fields and Ideals | 10 | a field has only the ideals `⊥` and `⊤` |
 | 11 | The Chinese Remainder Theorem | 9 | coprime ideals: every pair of remainders comes from one element, unique up to I ⊓ J |
 
