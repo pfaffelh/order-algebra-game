@@ -28,14 +28,6 @@ authors := []
 %%%
 
 :::en
-*In development. This game is not finished: levels may still change, and new ones will be added.*
-:::
-
-:::de
-*In Entwicklung. Dieses Spiel ist noch nicht fertig: Level können sich noch ändern, und neue kommen hinzu.*
-:::
-
-:::en
 *Goal.* Orders, lattices and the algebraic hierarchy are axiomatic: a few rules are given, and everything
 else is derived. In this game you derive it yourself. Each lemma you prove goes into your inventory,
 under the name it has in Mathlib, and later levels build on it: from sets and functions, element by element, to partial orders to the fixed point
