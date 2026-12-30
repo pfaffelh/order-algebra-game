@@ -572,7 +572,14 @@ class Session:
                 index.append(i)
         tactics = tuple(tactics)
         tails = tuple((['game_hovers'] if hovers else []) + ([info] if info else []))
-        res = self.lean(tactics, tails, deadline)
+        # (a line that ends where its term has not ended, `apply`, `exact foo ≤`, `rw [h,`: Lean reads the next line, a
+        # tail of ours, as the rest of it, and took the line with no word, a playthrough 2026-12-30; not sent to Lean)
+        cut = next((k for k, t in enumerate(tactics) if INCOMPLETE.search(t)), None)
+        if cut is None:
+            res = self.lean(tactics, tails, deadline)
+        else:
+            res = dict(self.lean(tactics[:cut], tails, deadline))
+            res['errors'] = {**res['errors'], cut: ['unexpected end of input: this line is not finished']} if cut not in res['errors'] else res['errors']
         goals = lambda gs: [{'goal': {'text': g}, 'hints': []} for g in gs]
         steps = [{'line': 0, 'goals': goals(self.start['goals']), 'diags': []}]
         cur = self.start['goals']
@@ -600,6 +607,10 @@ class Session:
         extras(len(tactics))
         return {'steps': steps, 'diagnostics': [], 'completed': not cur and not res['sorry']}
 
+
+# a tactic line that is not finished: a tactic that needs a term, bare, or a line ending in a sign that needs one after it
+INCOMPLETE = re.compile(r'^(apply|exact|refine|use|exists|rw|rewrite|simp_rw|nth_rw|obtain|have|show|specialize|change|calc|by_cases)$'
+                        r'|(?<!\bat )\*$|[≤<=≠+\-/∧∨↔→∘⊔⊓∪∩∈∉⊆,(\[⟨←|]$|:=$|<;>$')
 
 # where a new piece of a file begins: a line that starts a top-level command (comments before it go with it)
 PIECE = re.compile(r'(example|theorem|lemma|def|instance|structure|class|inductive|abbrev|noncomputable|private|protected|'
