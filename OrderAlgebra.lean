@@ -44,13 +44,21 @@ Gruppenaxiomen zu Gruppen, Homomorphismen und Untergruppen, und weiter zu Ringen
 :::
 
 :::en
-*Prerequisites.* The tactics of the Natural Number Game (`intro`, `exact`, `apply`, `rw`, `constructor`,
-`obtain`, `induction`, `left`, `right`, `exfalso`, …).
+*Prerequisites.* None in Lean: the tactics come one by one in the first worlds. Sets and functions are
+practised first; a first course in algebra helps.
 :::
 
 :::de
-*Voraussetzungen.* Die Taktiken des Natural Number Game (`intro`, `exact`, `apply`, `rw`, `constructor`,
-`obtain`, `induction`, `left`, `right`, `exfalso`, …).
+*Voraussetzungen.* Keine in Lean: Die Taktiken kommen einzeln in den ersten Welten. Mengen und Funktionen
+werden zuerst geübt; eine erste Algebra-Vorlesung hilft.
+:::
+
+:::en
+*Difficulty.* Mathematics ●●○ medium, Lean ●○○ entry.
+:::
+
+:::de
+*Schwierigkeit.* Mathematik ●●○ mittel, Lean ●○○ Einstieg.
 :::
 
 ::::en
