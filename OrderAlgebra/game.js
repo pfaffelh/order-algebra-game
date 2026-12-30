@@ -2887,7 +2887,8 @@
       return out
     }
     for (let m; (m = /^∃\s*\(?([^,]*?)\)?\s*,\s*/.exec(t)); t = t.slice(m[0].length).trim()) {
-      const b = m[1].trim(), mem = /^(\S+)\s*∈/.exec(b)
+      // (∃ δ > 0, …: δ and hδ, as for ∈; it gave ⟨δ, >, 0, h⟩, a playthrough 2026-12-30)
+      const b = m[1].trim(), mem = /^(\S+)\s*(?:∈|∉|>|<|≥|≤|≠|⊆)/.exec(b)
       // (Lean's a_1 for a name taken: x, y, z read better)
       if (mem) { const x = /_\d+$/.test(mem[1]) ? pick('x', 'y', 'z', mem[1]) : pick(mem[1], mem[1] + "'"); bound.push(mem[1]); names.push({ name: x }, { name: pick('h' + x, 'h' + x + "'") }) }
       else for (const x of b.replace(/\s*:.*$/, '').split(/\s+/).filter(Boolean)) { bound.push(x); names.push({ name: pick(x, x + "'") }) }
@@ -3984,7 +3985,11 @@
       // (a rule with arguments of its own, after a rule in the line: an argument of that one, in parentheses with the caret
       // inside, have h2 := mul_mem (inv_mem ▏); without them it stood there bare, mul_mem inv_mem ha, the user 2026-12-28)
       if (!hv && names.length === 1 && takesArgs(n) && /^(apply|exact|have\b.*:=|exists)\s+\S/.test(seg) && !/:=$/.test(t)) return arg(t, '')
-      if (/:=$/.test(t) || /^exists$/.test(seg) || /^(apply|exact|have|exists)\b/.test(seg)) return set(x => t + ' ' + x)
+      // (a theorem A ↔ B: also its directions .2 and .1 for exact, apply and have, exact neg_lt_zero.2 hε; without them only
+      // a detour by rw at, a playthrough 2026-12-30)
+      const iffSig = !hv && INVENTORY.find(i => i.name === n && i.kind !== 'tactic')?.sig
+      const withIff = xs => iffSig && /↔/.test(iffSig) ? [...xs, ...xs.flatMap(x => /\s/.test(x) ? [`(${x}).2`, `(${x}).1`] : [`${x}.2`, `${x}.1`])] : xs
+      if (/:=$/.test(t) || /^exists$/.test(seg) || /^(apply|exact|have|exists)\b/.test(seg)) { names = withIff(names); return set(x => t + ' ' + x) }
       // (simp [rule]: here, since a tapped simp runs right away)
       const ways = [['rw', x => `rw [${x}]`], ['simp_rw', x => `simp_rw [${x}]`], ['simp', x => `simp [${x}]`], ['apply', x => `apply ${x}`], ['exact', x => `exact ${x}`]]
         .filter(([k]) => { const i = INVENTORY.find(x => x.name === k); return i && this.available(i) })
@@ -4006,7 +4011,7 @@
         if (j >= 0) ways.splice(j + 1, 0, ...this.vars().filter(v => usable(v.name) && isFact(v.type)).map(f => [`simp at ${f.name}`, x => `simp [${x}] at ${f.name}`])) }
       // (first the tactic, then, for a theorem about a distribution, which one)
       const opt = ([label, make]) => {
-        const nm = /^(rw|simp_rw)\b/.test(label) ? fill(/ ←(\s|$)/.test(label)) : names
+        const nm = /^(rw|simp_rw)\b/.test(label) ? fill(/ ←(\s|$)/.test(label)) : /^(apply|exact)$/.test(label) ? withIff(names) : names
         return nm.length > 1 ? { label, next: nm.map(x => ({ label: x, text: make(x) })) } : { label, text: make(nm[0]) }
       }
       if (ways.length > 1) { this.choice = { from: n, options: ways.map(opt) }; return this.render() }
@@ -4099,7 +4104,12 @@
       // (the keys only grow within a level, beside the proof: a row more moved the inventory under the mouse, and the
       // next tap hit another rule; a playthrough 2026-12-30)
       if (WIDE.matches && this.keysH) box.style.minHeight = this.keysH + 'px'
-      requestAnimationFrame(() => { if (WIDE.matches && box.isConnected && !box.querySelector('.pg-chip-pop')) this.keysH = Math.max(this.keysH ?? 0, box.offsetHeight) })
+      // (and room for three rows from the start: it still grew under the mouse row by row, a playthrough 2026-12-30)
+      requestAnimationFrame(() => {
+        if (!WIDE.matches || !box.isConnected || box.querySelector('.pg-chip-pop')) return
+        const k = box.querySelector('.pg-key'), three = k ? 3 * k.offsetHeight + 2 * (parseFloat(getComputedStyle(box).rowGap) || 0) : 0
+        this.keysH = Math.max(this.keysH ?? 0, three, box.offsetHeight); box.style.minHeight = this.keysH + 'px'
+      })
       const key = (label, title, f, cls = '') => { const b = el('button', 'pg-key' + cls, label); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.disabled = this.busy; b.addEventListener('click', f); box.append(b); return b }
       // (a gap open: the names of the statement, and signs to put a term together)
       const binders = () => [...this.template.matchAll(/\(([^():]+?)\s*:\s*([^()]*)\)/g)].filter(m => !/^Type\b/.test(m[2].trim())).flatMap(m => m[1].trim().split(/\s+/))
@@ -5391,8 +5401,12 @@
     const toc = document.querySelector('#toc'), worlds = worldLinks()
     if (!toc || !worlds.length) return
     const info = w => { try { return JSON.parse(localStorage.getItem(levelsKey(w.path))) } catch { return null } }
-    for (const w of worlds) if (!info(w) && !fetched.has(w.path)) {
+    // (and once per visit anew: the levels of a world kept from before were stale after levels came in, Map 7 of 13 until
+    // the world was opened, a playthrough 2026-12-30)
+    const fresh = w => { try { return sessionStorage.getItem(`ag:fresh:${w.path}`) } catch { return '1' } }
+    for (const w of worlds) if ((!info(w) || !fresh(w)) && !fetched.has(w.path)) {
       fetched.add(w.path)
+      try { sessionStorage.setItem(`ag:fresh:${w.path}`, '1') } catch {}
       fetch(w.a.href.replace(/#.*$/, '')).then(r => r.text()).then(html => {
         const doc = new DOMParser().parseFromString(html, 'text/html')
         const roots = [...doc.querySelectorAll('.pg-level')], ids = levelIds(roots)
