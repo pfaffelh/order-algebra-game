@@ -3434,7 +3434,9 @@
       const hov = r.steps[r.steps.length - 1].hovers ?? null
       const bad = r.steps.flatMap(s => s.diags.filter(d => d.severity === 1).map(d => d.message.text))
       if (bad.length) {
-        this.error = /And\.intro|Iff\.intro/.test(bad[0]) ? tr('constructor splits a goal A ∧ B or A ↔ B, and only such a goal.') : bad[0]
+        // (Lean's word of the last alternative, game_fields: not a monoid…, for constructor on ∃ x, …: said nothing, a playthrough 2026-12-30)
+        const ex = /⊢\s*∃/.test(String(this.goals?.[0] ?? ''))
+        this.error = /And\.intro|Iff\.intro|game_fields: not/.test(bad[0]) ? (ex ? tr('constructor splits a goal A ∧ B or A ↔ B. For a goal ∃ x, … say which x: use x.') : tr('constructor splits a goal A ∧ B or A ↔ B, and only such a goal.')) : bad[0]
         // (restoring saved lines: keep those before the first that fails; step i is the state after line i - 1)
         if (quiet) {
           const i = r.steps.findIndex(st => st.diags.some(d => d.severity === 1)), k = Math.max(1, i < 0 ? r.steps.length : i)
@@ -3951,7 +3953,11 @@
         if (names.length > 1) { this.choice = { from: n, options: names.map(x => ({ label: x, text: make(x), set: true })) }; return this.render() }
         this.input.value = this.typed = make(names[0]); this.render()
       }
+      // (an assumption that is no equation, hx : x ∈ K: no rule of its own, so an argument of the rule before, rw [foo hx];
+      // it went in after a comma, a playthrough 2026-12-30)
+      const noEq = hv && !/=|↔/.test(String(hv.type))
       if (/\[[^\]]*$/.test(v)) {
+        if (noEq && /[^\s\[,←]$/.test(t)) return set(x => t + ' ' + x)
         if (/^\s*(rw|simp_rw|rewrite)\b/.test(t.replace(/^.*<;>\s*/, ''))) names = fill(t.endsWith('←'))
         if (/[\[←]$/.test(t)) return set(x => t + (t.endsWith('←') ? ' ' : '') + x)
         if (/,$/.test(t)) return set(x => t + ' ' + x)
@@ -3965,6 +3971,7 @@
       if (/\[[^\]]*\S[^\]]*\]$/.test(t)) {
         // (an assumption, hl: an argument of the rule before, rw [card_isLeft_mem hl], or a rule of its
         // own, rw [x, h] with h : a = b; the player chooses, the user)
+        if (noEq) return set(x => t.replace(/\s*\]$/, ` ${x}]`))
         if (hv) {
           const last = t.replace(/\s*\]$/, '').split(/[\[,]\s*/).pop()
           this.choice = { from: n, options: names.flatMap(x => [{ label: `${last} ${x}`, text: t.replace(/\s*\]$/, ` ${x}]`), set: true }, { label: x, text: t.replace(/\s*\]$/, `, ${x}]`), set: true }]) }
@@ -4087,6 +4094,10 @@
     // true and false (where the goal is about Bool), ←, and ⌫, clear, ⌨ (the keyboard after all).
     keys() {
       const box = el('div', 'pg-keys')
+      // (the keys only grow within a level, beside the proof: a row more moved the inventory under the mouse, and the
+      // next tap hit another rule; a playthrough 2026-12-30)
+      if (WIDE.matches && this.keysH) box.style.minHeight = this.keysH + 'px'
+      requestAnimationFrame(() => { if (WIDE.matches && box.isConnected && !box.querySelector('.pg-chip-pop')) this.keysH = Math.max(this.keysH ?? 0, box.offsetHeight) })
       const key = (label, title, f, cls = '') => { const b = el('button', 'pg-key' + cls, label); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title); b.disabled = this.busy; b.addEventListener('click', f); box.append(b); return b }
       // (a gap open: the names of the statement, and signs to put a term together)
       const binders = () => [...this.template.matchAll(/\(([^():]+?)\s*:\s*([^()]*)\)/g)].filter(m => !/^Type\b/.test(m[2].trim())).flatMap(m => m[1].trim().split(/\s+/))
@@ -4147,7 +4158,9 @@
       // names went in, and an argument a ⊔ b needed the keyboard, the user and a playtest, 2026-12-27)
       const full = String(this.goals?.[0] ?? this.statement ?? '')
       // (with numbers + - * always, / over ℝ: a witness 3 * 2 or -5, a + 1, ε / 2, a playtest 2026-12-27)
-      const arith = op => numType && ('+-*'.includes(op) || (op === '/' && /ℝ/.test(full + String(this.statement ?? ''))))
+      // (and in a ring: + - * always, use x * z + y * y' in the Chinese Remainder Theorem 6; a playthrough 2026-12-30)
+      const ring = /\b(Comm)?Ring\b|\bField\b/.test(String(this.statement ?? '') + ' ' + String(this.context ?? ''))
+      const arith = op => (numType || ring) && ('+-*'.includes(op) || (op === '/' && /ℝ/.test(full + String(this.statement ?? ''))))
       for (const op of ['+', '-', '*', '/', '⊔', '⊓', '∪', '∩', 'ᶜ', '⁻¹', '≤', '<', '=', '≠', '⊥', '⊤']) if (full.includes(op) || arith(op)) key(op, op, () => this.putTerm(op), ' pg-key-name')
       key('_', tr('A placeholder: Lean finds it'), () => this.putTerm('_'), ' pg-key-name')
       // (out of the parentheses of (…): what is tapped next goes after them)
@@ -4525,7 +4538,7 @@
     
     'Lean did not take the line: see why above the input.': 'Lean hat die Zeile nicht genommen: warum, steht über der Eingabe.',
     'Type a tactic, or tap one in the inventory.': 'Tippe eine Taktik ein, oder tippe eine im Inventar an.', 'One goal left.': 'Noch ein Ziel.', '{n} goals left.': 'Noch {n} Ziele.',
-    'Tips': 'Tipps', 'Types at the arrows': 'Typen an den Pfeilen', 'Types': 'Typen', 'Picture': 'Bild', 'constructor splits a goal A ∧ B or A ↔ B, and only such a goal.': 'constructor teilt ein Ziel A ∧ B oder A ↔ B, und nur ein solches.', 'Signature': 'Unterschrift', 'unknown': 'unbekannt', 'engraving, c. 1865': 'Stich, um 1865', 'photo, 1886': 'Foto, 1886', 'after François Quesnel': 'nach François Quesnel', 'Tip': 'Tipp', 'Got it': 'Verstanden', 'Close': 'Schließen', 'Restart': 'Neu', 'Next': 'Weiter', 'Next ›': 'Weiter ›',
+    'Tips': 'Tipps', 'Types at the arrows': 'Typen an den Pfeilen', 'Types': 'Typen', 'Picture': 'Bild', 'constructor splits a goal A ∧ B or A ↔ B, and only such a goal.': 'constructor teilt ein Ziel A ∧ B oder A ↔ B, und nur ein solches.', 'constructor splits a goal A ∧ B or A ↔ B. For a goal ∃ x, … say which x: use x.': 'constructor teilt ein Ziel A ∧ B oder A ↔ B. Bei einem Ziel ∃ x, … sag, welches x: use x.', 'Signature': 'Unterschrift', 'unknown': 'unbekannt', 'engraving, c. 1865': 'Stich, um 1865', 'photo, 1886': 'Foto, 1886', 'after François Quesnel': 'nach François Quesnel', 'Tip': 'Tipp', 'Got it': 'Verstanden', 'Close': 'Schließen', 'Restart': 'Neu', 'Next': 'Weiter', 'Next ›': 'Weiter ›',
     'Next world ›': 'Nächste Welt ›', 'Show statements': 'Aussagen zeigen', 'simp: the simplifier uses it by itself.': 'simp: der Simplifier benutzt es von selbst.', 'simp: new here, so not yet by itself; give it: simp [{x}].': 'simp: neu hier, daher noch nicht von selbst; gib es mit: simp [{x}].', 'Hide statements': 'Aussagen verbergen', 'Tap {x}, then the Output.': 'Tippe {x} an, dann den Ausgang.', 'No variable in this goal to split with cases.': 'In diesem Ziel gibt es keine Variable, die cases aufteilen könnte.', 'No natural number or list in this goal for induction.': 'In diesem Ziel gibt es keine natürliche Zahl und keine Liste für eine Induktion.',  'No variable in this goal to revert.': 'In diesem Ziel gibt es keine Variable für revert.', 'No assumption ∃ …, A ∧ B or A ∨ B to take apart.': 'Keine Annahme ∃ …, A ∧ B oder A ∨ B zum Auseinandernehmen.', plain: 'ohne', 'This wire belongs to the level; it stays.': 'Diese Leitung gehört zum Level; sie bleibt.', '{x} is wired by the level; it stays so.': '{x} ist vom Level verdrahtet; das bleibt so.', 'World': 'Welt', 'Board': 'Spielfeld', 'Proof ': 'Beweis', 'This world': 'Diese Welt',
     'no goals': 'keine Ziele', '+ {n} more': '+ {n} weitere', 'the statement': 'die Aussage', 'goal 1 of {n}': 'Ziel 1 von {n}',
     '→ {n} goals': '→ {n} Ziele', '✓ goal closed, {n} left': '✓ Ziel geschlossen, noch {n}', 'Remove the proof from this line on': 'Den Beweis ab dieser Zeile entfernen',

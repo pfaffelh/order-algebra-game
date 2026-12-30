@@ -79,7 +79,7 @@ exact h
 :::
 ::::
 
-::::leanonly (label := "field_inv_unique") (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
+::::leanonly (label := "field_inv_unique") (proof := "{K : Type} [Field K] (a b : K) (ha : a ≠ 0) (h : a * b = 1) : b = a⁻¹") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_one, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw, +inv_mul_cancel₀")
 :::en
 *Unique.*
 :::
@@ -107,7 +107,7 @@ rw [← one_mul a⁻¹, ← h, mul_comm a b, mul_assoc, mul_inv_cancel₀ ha, mu
 :::
 ::::
 
-::::leanonly (proof := "{K : Type} [Field K] (a b : K) (hb : b ≠ 0) : a / b * b = a") (lemma := "div_mul_cancel₀") (new := "div_eq_mul_inv") (uses := "div_eq_mul_inv, mul_assoc, mul_comm, mul_inv_cancel₀, mul_one, one_mul, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw")
+::::leanonly (proof := "{K : Type} [Field K] (a b : K) (hb : b ≠ 0) : a / b * b = a") (lemma := "div_mul_cancel₀") (new := "div_eq_mul_inv") (uses := "div_eq_mul_inv, mul_assoc, mul_comm, mul_inv_cancel₀, mul_one, one_mul, injective_iff_map_eq_one, mul_inv_rev, inv_inv, inv_one, rw, +inv_mul_cancel₀")
 :::en
 *Dividing and multiplying.*
 :::
@@ -128,7 +128,7 @@ rw [div_eq_mul_inv, mul_comm a, mul_comm, ← mul_assoc, mul_inv_cancel₀ hb, o
 :::
 ::::
 
-::::leanonly (label := "field_no_zero_divisors") (proof := "{K : Type} [Field K] (a b : K) (h : a * b = 0) : a = 0 ∨ b = 0") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_zero, mul_one, zero_mul, Or.inl, Or.inr, div_eq_mul_inv, injective_iff_map_eq_one, mul_inv_rev, inv_inv, by_cases, exact, have, left, right, rw")
+::::leanonly (label := "field_no_zero_divisors") (proof := "{K : Type} [Field K] (a b : K) (h : a * b = 0) : a = 0 ∨ b = 0") (new := "") (uses := "one_mul, mul_inv_cancel₀, mul_comm, mul_assoc, mul_zero, mul_one, zero_mul, Or.inl, Or.inr, div_eq_mul_inv, injective_iff_map_eq_one, mul_inv_rev, inv_inv, by_cases, exact, have, left, right, rw, +inv_mul_cancel₀")
 :::en
 *No zero divisors.* Two cases: `by_cases ha : a = 0`.
 :::
