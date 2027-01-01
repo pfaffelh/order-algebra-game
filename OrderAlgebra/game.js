@@ -3187,6 +3187,9 @@
     // insertion; Lean's "pattern is a metavariable" said nothing, the user 2026-12-29)
     [/pattern to be substituted is a metavariable/, 'Lean does not know which map the rule is about: give it its Galois connection or insertion, as in rw [GaloisConnection.l_sup gc].',
       'Lean weiß nicht, um welche Abbildung es in der Regel geht: Gib ihr ihre Galois-Verbindung oder -Insertion mit, wie in rw [GaloisConnection.l_sup gc].'],
+    // (rw [ha.1] with ha.1 : a ∈ T, the goal a ∈ T: Lean's "Invalid rewrite argument" said nothing, the user 2027-01-01)
+    [/Invalid rewrite argument|equality or iff proof expected/, 'rw rewrites only with an equation (=) or an equivalence (↔). This term proves a statement itself: if that is the goal, exact closes it.',
+      'rw schreibt nur mit einer Gleichung (=) oder einer Äquivalenz (↔) um. Dieser Term beweist selbst eine Aussage: Ist sie das Ziel, schließt exact es.'],
     // (a line ending where its term has not ended, apply or exact foo ≤: the bridge says so, a playthrough 2026-12-30)
     [/this line is not finished/, 'This line is not finished: something is missing at its end.', 'Diese Zeile ist nicht fertig: An ihrem Ende fehlt noch etwas.'],
     [/unexpected token|unexpected end of input|^expected /, 'Lean cannot read this line: a typo?', 'Lean kann diese Zeile nicht lesen: ein Tippfehler?'],
