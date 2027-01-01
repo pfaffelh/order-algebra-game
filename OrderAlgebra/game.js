@@ -4142,7 +4142,10 @@
       // at the start of a line it asks with which tactic; a name of a thing, P or true, goes in as it is)
       // (and one whose type is the goal: gi : GaloisInsertion l u offered no exact, the user 2026-12-29)
       const target = goal.slice(goal.indexOf('⊢') + 1).trim()
-      const facts = new Set(this.vars().filter(v => isFact(v.type) || String(v.type).trim() === target).map(v => v.name))
+      // (and an assumption about a predicate, hq : Q x with Q : ℕ → Prop: no sign in it, it went in as a name, the user 2027-01-01)
+      const preds = new Set(this.vars().filter(v => /(^|→\s*)Prop\s*$/.test(String(v.type).trim())).map(v => v.name))
+      const isPred = t => { const h = String(t).trim().replace(/^¬\s*/, '').split(/[\s(]/)[0]; return preds.has(h) }
+      const facts = new Set(this.vars().filter(v => isFact(v.type) || isPred(v.type) || String(v.type).trim() === target).map(v => v.name))
       // (a name with its type, as its title)
       const tips = Object.fromEntries(this.vars().map(v => [v.name, `${v.name} : ${v.type}`]))
       for (const n of [...names, ...(bool ? ['true', 'false'] : []), ...nums]) {  // (the * of numbers comes with the signs below; here it came twice, Complete 12)
