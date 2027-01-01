@@ -4000,6 +4000,8 @@
       // (simp [rule]: here, since a tapped simp runs right away)
       const ways = [['rw', x => `rw [${x}]`], ['simp_rw', x => `simp_rw [${x}]`], ['simp', x => `simp [${x}]`], ['apply', x => `apply ${x}`], ['exact', x => `exact ${x}`]]
         .filter(([k]) => { const i = INVENTORY.find(x => x.name === k); return i && this.available(i) })
+        // (an assumption that is no equation, hp : P x: no rw with it, Lean refuses it; it offered rw at each fact, the user 2027-01-01)
+        .filter(([k]) => !(noEq && k === 'rw'))
       // (and backwards, rw [← x] and simp_rw [← x], right after each: without a keyboard, the key ← only
       // starts a rw, the user)
       for (const [k, mk] of [['simp_rw', x => `simp_rw [← ${x}]`], ['rw', x => `rw [← ${x}]`]]) {
