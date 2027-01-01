@@ -2875,6 +2875,10 @@
     // apart, the user 2026-12-29)
     { const img = /^(\S+)\s*∈\s*.+\s''\s*.+$/.exec(t), rng = /^(\S+)\s*∈\s*Set\.range\b/.exec(t)
       if (img || rng) { const x = pick('x', 'c', 'y', 'z'), hx = pick('h' + x), e = pick('h' + x + '2', 'he'); return img ? [`⟨${x}, ${hx}, rfl⟩`, `⟨${x}, ${hx}, ${e}⟩`] : [`⟨${x}, rfl⟩`, `⟨${x}, ${e}⟩`] } }
+    // (x ∈ S ∩ T and x ∈ S ∪ T are an ∧ and an ∨ underneath: ⟨h1, h2⟩ and h | h; the tap offered nothing, the user 2027-01-01)
+    { const mem = /^(\S+)\s*∈\s*(.+)$/.exec(t), cap = mem && topSplit(mem[2], '∩'), cup = mem && !cap && topSplit(mem[2], '∪')
+      if (cap) return [`⟨${pick('h1', "h1'")}, ${pick('h2', "h2'")}⟩`]
+      if (cup) { const n = own ?? pick('h'); return [`${n} | ${n}`] } }
     // (an ∨: one case each, obtain h | h := h, the assumption's own name for both; an equation with a name
     // on one side also rfl, as in obtain rfl | hx := hx, the agent who played it through)
     const or = topSplit(t, '∨')
