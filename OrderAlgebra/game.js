@@ -3173,6 +3173,10 @@
       'Die Regel nimmt hier weniger Argumente: nur die, die in ihrer Aussage vor dem Doppelpunkt stehen (Aussagen zeigen); die anderen findet Lean selbst.'],
     [/Type mismatch[\s\S]*has type[\s\S]*→[\s\S]*but is expected to have type/, 'The rule still waits for an argument: its statement (Show statements) says which ones come in front, in which order.',
       'Die Regel wartet noch auf ein Argument: Ihre Aussage (Aussagen zeigen) sagt, welche vorne stehen, in welcher Reihenfolge.'],
+    // (have h2 := h (mem_atTop b) with h : ∀ s ∈ atTop, …: the set comes first, then its proof; Lean's mismatch said
+    // nothing, the user 2027-01-01)
+    [/has type[\s\S]*∈[\s\S]*but is expected to have type\s+Set\b/, 'The set itself comes first, then the proof that it lies there: h S hS, or h _ hS, with _ for the set Lean finds itself.',
+      'Zuerst kommt die Menge selbst, dann der Beweis, dass sie dort liegt: h S hS, oder h _ hS, mit _ für die Menge, die Lean selbst findet.'],
     [/Application type mismatch|Type mismatch/, 'An argument does not fit where it stands: its statement (Show statements) says which arguments come in front, in which order.',
       'Ein Argument passt nicht an seine Stelle: Die Aussage der Regel (Aussagen zeigen) sagt, welche Argumente vorne stehen, in welcher Reihenfolge.'],
     // (have h2 := hf b 1 with hf : Function.Injective f, whose points are ⦃a₁ a₂⦄: Lean's "(kernel) declaration has
