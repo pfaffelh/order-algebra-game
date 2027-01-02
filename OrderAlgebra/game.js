@@ -5199,7 +5199,8 @@
     const goNext = () => {
       if (toLean()) setView('proof')
       else if (current < levels.length - 1) show(current + 1)
-      else if (nextWorld) location.href = nextWorld.getAttribute('href').replace(/#.*$/, '')
+      // (from the boss: the next world at its first level, with the world's tip, also when it was seen before, the user 2027-01-02)
+      else if (nextWorld) { try { sessionStorage.setItem('worldTip', '1') } catch {} location.href = nextWorld.getAttribute('href').replace(/#.*$/, '') + '#level-1' }
     }
     next.addEventListener('click', goNext)
     // (the Lean line of a board is gone, the user: the inventory of a board are its gates)
@@ -5354,6 +5355,7 @@
       if (ev.key === 'ArrowRight' && !next.disabled) goNext()
     })
     try { localStorage.setItem(levelsKey(location.pathname), JSON.stringify(levels.map(l => [l instanceof LeanOnly ? 2 : l.proof ? 1 : 0, l.root.dataset.id]))) } catch {}
+    try { if (sessionStorage.getItem('worldTip')) { sessionStorage.removeItem('worldTip'); for (const t of ['intro', 'tip', 'proof-tip']) localStorage.removeItem(`${levels[0].key}:${t}`) } } catch {}
     const fromHash = Number(/^#level-(\d+)$/.exec(location.hash)?.[1] ?? 0) - 1
     show(fromHash >= 0 ? fromHash : Math.max(0, levels.findIndex(l => !done(l))))
     // The stage fills the screen below the header; measured again when the window changes, without
